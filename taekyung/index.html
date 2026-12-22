@@ -882,7 +882,7 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
 .board .hcb{min-height:32px;width:100%;padding:2px 4px;font-size:13px;border-radius:999px;background:#ffffff0d;color:#fbf7ffaa;box-shadow:inset 0 0 0 1px #ffffff25;white-space:nowrap}.board .hcb.on{background:#5ec8ff;color:#1f1535;font-weight:800}
 .hcn{color:#5ec8ff;font-weight:800;margin-top:4px}
 .card .meta{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:4px;flex-wrap:wrap}
-.card .meta i{font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:#ffffff14;color:#d9d6e2}
+.card .meta i.est{background:#5ec8ff1f;color:#bfe9ff}.meta i{font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:#ffffff14;color:#d9d6e2}
 .card .meta i.ty0{background:#c8f53c26;color:#c8f53c}.card .meta i.ty1{background:#5ec8ff22;color:#8fd8ff}.card .meta i.ty2{background:#ff6f5926;color:#ff9a8a}.ty3{background:#ff4d9e26;color:#ff8fc4}
 .recb .rt{background:#ff4d9e;color:#fff}.recb .rt2{background:#c8f53c;color:#1f1535}.musall{box-shadow:inset 0 0 0 1px #c8f53c99;color:#e6ffb0}.seg.ntseg{margin:0 0 8px}.seg.ntseg button{flex:1;font-size:13px;padding:6px 8px}.seg.gsubf{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr)}.seg.gsubf button{min-width:0;font-size:13px;padding:8px 4px;line-height:1.25;white-space:normal;word-break:keep-all}.gsubf button small{opacity:.6;font-weight:600;margin-left:2px}.rt3{white-space:nowrap;display:inline-block;font-style:normal;font-size:10px;font-weight:900;padding:1px 5px;border-radius:99px;margin-left:2px;vertical-align:1px;background:#ffb3d9;color:#5a0f35}
 .ghead .gsub{font-size:12px;font-weight:700;color:#a7a1b6;margin-left:4px;font-family:inherit}
@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.141 · 업데이트 141회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 141번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.142 · 업데이트 142회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 142번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.141 · 업데이트 141회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.142 · 업데이트 142회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2001,7 +2001,23 @@ function gmSVG(M,n,o){const c=40,pd=6,Z=n*c+pd*2,cx=i=>pd+(i%n)*c+c/2,cy=i=>pd+M
  const lock=M.key>=0&&!o.got;
  return `<svg viewBox="0 0 ${Z} ${Z}" role="img" aria-label="미로"><rect x="${pd}" y="${pd}" width="${n*c}" height="${n*c}" rx="6" fill="${full?'#ffffff08':'#0d0a1a'}"/>${fog}<rect x="${cx(E)-c/2+4}" y="${cy(E)-c/2+4}" width="${c-8}" height="${c-8}" rx="7" fill="${lock?'#ffffff18':'#c8f53c40'}"/>${em(E,lock?'🔒':'🏁')}${tr}${ky}${o.trail?`<polyline points="${o.trail.map(i=>cx(i)+','+cy(i)).join(' ')}" fill="none" stroke="#ffd23f55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`:''}<rect x="${pd}" y="${pd}" width="${n*c}" height="${n*c}" rx="6" fill="none" stroke="#fbf7ff88" stroke-width="3"/><path d="${p}" stroke="#fbf7ff" stroke-width="4" stroke-linecap="round"/>${pos>=0?`<circle cx="${cx(pos)}" cy="${cy(pos)}" r="${c*.3}" fill="#ff4d5e" stroke="#fff" stroke-width="3"/>`:''}${full?'':em(0,'',1)}</svg>`}
 const LVS={guide:{L:()=>GDL,k:'gdlevel'},taboo:{L:()=>TBL,k:'tblevel'},halfmem:{L:()=>HML,k:'hmlevel'},circle:{L:()=>CRL,k:'crlevel'},color:{L:()=>CML,k:'cmlevel'},eye:{L:()=>EYL,k:'eylevel'},ten:{L:()=>TENL,k:'tnlevel'},hilo:{L:()=>HLL,k:'hllevel'},limit:{L:()=>LML,k:'lmlevel'},ipoker:{L:()=>IPL,k:'iplevel'},boxes:{L:()=>BXL,k:'bxlevel'},cube:{L:()=>CUBE,k:'level'},snap:{L:()=>SNAPL,k:'slevel'},cookie:{L:()=>CKL,k:'cklevel'},clock:{L:()=>CLL,k:'cllevel'},melody:{L:()=>TNL,k:'mllevel'},shop:{L:()=>SHL,k:'shlevel'},spot:{L:()=>SPTL,k:'sptlevel'},baseball:{L:()=>BBL,k:'blevel'},scale:{L:()=>EQL,k:'eqlevel'},next:{L:()=>NXL,k:'nxlevel'}};
-const lvOf=g=>{const d=LVS[g];if(!d)return null;const L=d.L();return L[S[d.k]]||L[g=='snap'||g=='spot'?1:0]};
+const lvRaw=g=>{const d=LVS[g];if(!d)return null;const L=d.L();return L[S[d.k]]||L[g=='snap'||g=='spot'?1:0]};
+const inTour=()=>!!(S.tour&&!S.tour.done);
+const lvAdj=(g,l)=>{if(!l)return l;const T=inTour(),N=S.players.length;let o=null;const set=(k,v,why)=>{o=o||{...l,why:[]};o[k]=v;o.why.push(why)};
+ if(T&&g=='limit'&&l.n>10)set('n',10,'토너먼트라 10라운드로 줄였어요');if(o&&g=='limit')o.short='10라운드';
+ if(T&&g=='boxes'&&l.n>4)set('n',4,'토너먼트라 보통 판(4×4)으로 줄였어요');
+ if(!T&&N>=5&&g=='eye')set('n',l.hard?4:3,`${N}명이라 ${l.hard?4:3}문제로 줄였어요`);
+ if(!T&&N>=5&&g=='hilo')set('turns',2,`${N}명이라 2번씩으로 줄였어요`);
+ return o||l};
+const lvOf=g=>lvAdj(g,lvRaw(g));
+const quizQ=()=>inTour()?5:8;
+const EST={nunchi:[4,.3],cube:[3,0],liar:[6,.8],circle:[1,.4],color:[1,.6],cookie:[4,0],ten:[4,0],clock:[5,0],mafia:[10,1.5],four:[4,0],bomb:[4,.4],snap:[4,0],spot:[2,.7],melody:[2,1],relay:[2,1],shop:[2,1]};
+function estMin(k){const T=inTour(),N=T?2:Math.max(1,S.players.length),l=lvOf(k),tm=S.mode=='team'&&!T,nt=tm?TEAMS().length:0;let m;
+ if(k=='eye')m=1+(l?l.n:4)*.4*N;else if(k=='hilo')m=1+(l?l.turns:3)*.5*N;else if(k=='limit')m=(l?l.n:10)*(l&&l.tm?.9:1.1);
+ else if(k=='ipoker')m=(T?6:(l?l.hands:10))*1.2;else if(k=='scale'||k=='next')m=quizQ()*.6;else if(k=='boxes')m=({3:4,4:6,5:10})[l?l.n:4];
+ else if(k=='baseball')m=l&&l.d==4?8:5;else if(k=='guide')m=tm?nt*2*1.4+1:N*1.3+1;else if(k=='taboo')m=nt?nt*2*1.6+2:6;else if(k=='halfmem')m=nt?nt*2+2:6;
+ else{const e=EST[k]||[4,.3];m=e[0]+e[1]*N}
+ return Math.max(2,Math.round(m))}
 const GMETA={guide:['logic',2],taboo:['mind',1],halfmem:['memory',2],circle:['eye',1],color:['memory',2],eye:['eye',2],ten:['speed',2],hilo:['mind',1],limit:['mind',2],mafia:['mind',2],ipoker:['mind',2],nunchi:['mind',1],cube:['logic',3],liar:['mind',2],relay:['memory',2],cookie:['eye',2],clock:['logic',2],melody:['memory',3],shop:['memory',2],snap:['memory',2],spot:['memory',2],bomb:['speed',1],baseball:['logic',3],scale:['logic',2],next:['logic',3],four:['logic',2],boxes:['logic',2],};
 const GCAT={memory:'기억력',speed:'순발력',logic:'계산·논리',eye:'관찰력',mind:'심리전'},GLV=['','쉬움','보통','어려움'];
 const SNAPL=[
@@ -2686,7 +2702,7 @@ function draw(){
   ${P!='tour'&&S.players.length>1&&!over()?`<div class="ordbar"><span class="ol">차례 순서</span><div class="seg">${[['','등록 순서'],['pw','⚡ 전투력 순']].map(([k,l])=>`<button type="button" data-ord="${k}" class="${(S.pwOrder?'pw':'')==k?'on':''}" aria-pressed="${(S.pwOrder?'pw':'')==k}">${l}</button>`).join('')}</div>
    <div class="olist">${(S.pwOrder?pwOrd():S.players).map((p,i)=>`<span>${i+1}. ${esc(p)}${S.pwOrder?((S.power||{})[p]?` <small>${pwTot(S.power[p])}</small>`:' <small>미측정</small>'):''}</span>`).join('<i>→</i>')}</div>
    ${S.pwOrder?'<p class="hint" style="margin:0">한 명씩 하는 게임은 전투력 <b>낮은 사람부터</b>, 가장 센 사람이 <b>맨 마지막</b>에 해요. 측정 안 한 사람은 맨 앞이에요.</p>':''}</div>`:''}
-  ${showCards?(()=>{const card0=k=>{const sel=P=='set'?S.plan.indexOf(k):-1;return `<button class="card ${sel>=0?'sel':''} ${S.cup&&S.cup.cur&&cupDid(k)?'cdone':''}" type="button" data-game="${k}" ${(P=='single'?S.players.length>=1&&(S.mode=='solo'||teamsOk()):canStart())&&okG(k)?'':'disabled'}>${sel>=0?`<span class="badge">${sel+1}</span>`:''}${S.cup&&S.cup.cur&&cupDid(k)?'<span class="cdidb">✔ 대회에서 함</span>':''}${ICON[k]}${REC1.includes(k)||RECM.includes(k)||G[k].teamOnly||G[k].tmode?`<span class="recb">${G[k].teamOnly?'<em class="rt">👥 팀전 전용</em>':G[k].tmode?`<em class="rt3">🤝 팀전 가능</em>`:''}${REC1.includes(k)?'<em class="r1">🏆 1:1 추천</em>':''}${RECM.includes(k)?`<em class="rm ${BIGT()?'hot':''}">👥 여럿 추천</em>`:''}</span>`:''}${!okG(k)?`<span class="needb">🔒 ${teamOff(k)?'팀전 전용':duelOff(k)?'1:1 전용':G[k].min+'명부터'}</span>`:''}<b>${G[k].name}</b><small>${!okG(k)?(teamOff(k)?(S.mode=='team'?`팀마다 ${G[k].tmin||1}명 이상 필요`:'점수판에서 팀전으로 바꾸면 열려요'):duelOff(k)?'1:1 게임 · 단일 게임·토너먼트에서':G[k].min+'명 이상 필요'):G[k].sub}</small><span class="meta"><i class="ty ty${G[k].teamOnly?3:G[k].duel?2:TURNB.includes(k)?1:0}">${TYP(k)}</i><i class="c-${GMETA[k][0]}">${GCAT[GMETA[k][0]]}</i><i class="lv">${'★'.repeat(GMETA[k][1])}${'☆'.repeat(3-GMETA[k][1])}</i></span></button>`};
+  ${showCards?(()=>{const card0=k=>{const sel=P=='set'?S.plan.indexOf(k):-1;return `<button class="card ${sel>=0?'sel':''} ${S.cup&&S.cup.cur&&cupDid(k)?'cdone':''}" type="button" data-game="${k}" ${(P=='single'?S.players.length>=1&&(S.mode=='solo'||teamsOk()):canStart())&&okG(k)?'':'disabled'}>${sel>=0?`<span class="badge">${sel+1}</span>`:''}${S.cup&&S.cup.cur&&cupDid(k)?'<span class="cdidb">✔ 대회에서 함</span>':''}${ICON[k]}${REC1.includes(k)||RECM.includes(k)||G[k].teamOnly||G[k].tmode?`<span class="recb">${G[k].teamOnly?'<em class="rt">👥 팀전 전용</em>':G[k].tmode?`<em class="rt3">🤝 팀전 가능</em>`:''}${REC1.includes(k)?'<em class="r1">🏆 1:1 추천</em>':''}${RECM.includes(k)?`<em class="rm ${BIGT()?'hot':''}">👥 여럿 추천</em>`:''}</span>`:''}${!okG(k)?`<span class="needb">🔒 ${teamOff(k)?'팀전 전용':duelOff(k)?'1:1 전용':G[k].min+'명부터'}</span>`:''}<b>${G[k].name}</b><small>${!okG(k)?(teamOff(k)?(S.mode=='team'?`팀마다 ${G[k].tmin||1}명 이상 필요`:'점수판에서 팀전으로 바꾸면 열려요'):duelOff(k)?'1:1 게임 · 단일 게임·토너먼트에서':G[k].min+'명 이상 필요'):G[k].sub}</small><span class="meta"><i class="ty ty${G[k].teamOnly?3:G[k].duel?2:TURNB.includes(k)?1:0}">${TYP(k)}</i><i class="est">⏱ 약 ${estMin(k)}분</i><i class="c-${GMETA[k][0]}">${GCAT[GMETA[k][0]]}</i><i class="lv">${'★'.repeat(GMETA[k][1])}${'☆'.repeat(3-GMETA[k][1])}</i></span></button>`};
    const FAV=S.fav||[],HID=S.hide||[],ED=!!S.gedit;
    const card=k=>`<div class="cw ${HID.includes(k)?'hid':''} ${FAV.includes(k)?'fav':''}">${card0(k)}${ED?`<span class="ced"><button type="button" data-fav="${k}" class="${FAV.includes(k)?'on':''}" aria-label="즐겨찾기">${FAV.includes(k)?'★':'☆'}</button><button type="button" data-hide="${k}" class="${HID.includes(k)?'on':''}">${HID.includes(k)?'다시 보기':'숨기기'}</button></span>`:FAV.includes(k)?'<span class="fvm">★</span>':''}</div>`;
    const gv=S.gview||'rec',ks0=Object.keys(G),ks=[...ks0.filter(k=>FAV.includes(k)&&!HID.includes(k)),...ks0.filter(k=>!FAV.includes(k)&&!HID.includes(k)),...(ED||S.showHid?ks0.filter(k=>HID.includes(k)):[])];
@@ -2721,9 +2737,9 @@ function draw(){
   {const k=S.game,txt=(VNARR[k]||[])[i]||S.howTxt;S.howSay=txt;VO.say(txt,()=>{if(S.view=='how'&&S.game==k&&(S.hs||0)==i&&!last)later(()=>{if(S.view=='how'&&S.game==k&&(S.hs||0)==i){S.hs=i+1;view('how')}},700)})}
  }else if(S.view=='level'){
   status('난이도 선택');
-  const LV=LVS[S.game].L(),cur=lvOf(S.game),RC=lvRec(LV.length);
+  const LV=LVS[S.game].L(),cur=lvOf(S.game),RC=inTour()&&S.game=='baseball'?{i:0,why:'토너먼트는 세트가 여러 번이라 세 자리가 알맞아요'}:lvRec(LV.length),ADJ=LV.map(l=>lvAdj(S.game,l)).filter(x=>x.why).map(x=>x.name+': '+x.why[0]);
   sc.innerHTML=`<div class="center"><h2 style="font-size:32px">${g.name} 난이도</h2><p class="hint" style="margin:0">${g.lvHint?g.lvHint:g.duel?'1:1로 겨뤄요. 난이도를 골라 주세요.':g.together?'다 같이 한 화면을 보고, 먼저 맞히는 사람이 점수를 가져가요.':'한 명씩 차례로 해요. 모두 같은 난이도로 겨뤄요.'}</p>
-  <div class="lvls ${LV.length==3?'three':''}">${LV.map((l,i)=>`<button type="button" data-lv="${i}" style="background:${l.c}" class="${l==cur?'cur':''} ${RC&&RC.i==i?'lvrec':''}">${RC&&RC.i==i?'<em class="lvst">⭐ 추천</em>':''}<b>${l.name}</b><small>${l.info}</small></button>`).join('')}</div>${RC?`<p class="lvwhy">⭐ 전투력 기준 추천: <b>${LV[RC.i].name}</b> · ${RC.why}</p>`:''}
+  <div class="lvls ${LV.length==3?'three':''}">${LV.map((l,i)=>`<button type="button" data-lv="${i}" style="background:${l.c}" class="${l.name==cur.name?'cur':''} ${RC&&RC.i==i?'lvrec':''}">${RC&&RC.i==i?'<em class="lvst">⭐ 추천</em>':''}<b>${l.name}</b><small>${l.info}</small></button>`).join('')}</div>${ADJ.length?`<p class="lvwhy" style="color:#9fe0ff">⏱ ${ADJ.join(' · ')}</p>`:''}${S.game=='scale'||S.game=='next'?`<p class="lvwhy" style="color:#9fe0ff">⏱ ${inTour()?'토너먼트라 5문제로 줄였어요':'8문제'}</p>`:''}${RC?`<p class="lvwhy">⭐ ${inTour()&&S.game=='baseball'?'':'전투력 기준 '}추천: <b>${LV[RC.i].name}</b> · ${RC.why}</p>`:''}
   <button class="ghost" type="button" id="quit">돌아가기</button></div>`;
  }else if(S.view=='talk'){
   status('협상 시간');if(!S.bs)g.setup();const B=S.bs,T=S.btalk||180;
@@ -3407,10 +3423,10 @@ const PLAY={
   };
   head();if(TR)trStart(TR,sc,()=>{busy=false;head()});
  },
- scale(sc){const L=lvOf('scale');buzzQuiz(sc,{Q:8,L,title:'저울 추리',make:()=>eqMake(L),
+ scale(sc){const L=lvOf('scale');buzzQuiz(sc,{Q:quizQ(),L,title:'저울 추리',make:()=>eqMake(L),
   board:(P,open)=>eqBoard(P)+(open?`<div class="eqv">${P.E.map(e=>`<span>${e}=<b>${P.v[e]}</b></span>`).join('')}</div>`:''),
   ansTxt:P=>`정답 ${P.ans}`,why:P=>'곱셈(×)을 먼저 계산해요'})},
- next(sc){const L=lvOf('next');buzzQuiz(sc,{Q:8,L,title:'다음은 뭘까',make:()=>nxMake(L),
+ next(sc){const L=lvOf('next');buzzQuiz(sc,{Q:quizQ(),L,title:'다음은 뭘까',make:()=>nxMake(L),
   board:(P,open)=>`<div class="nxw">${P.html(open)}</div>`,
   ansTxt:P=>`정답 ${P.kind=='num'?P.ans:esc(P.ansStr)}`,why:P=>'규칙: '+P.w})},
  four(sc){
