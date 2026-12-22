@@ -899,7 +899,7 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
 .gdpad span{position:absolute;font-size:clamp(26px,6vw,40px);color:#ffd23f;pointer-events:none;transition:transform .1s}
 .gdpad .u{top:7%;left:50%;transform:translateX(-50%)}.gdpad .d{bottom:7%;left:50%;transform:translateX(-50%)}.gdpad .l{left:7%;top:50%;transform:translateY(-50%)}.gdpad .r{right:7%;top:50%;transform:translateY(-50%)}
 .gdpad[data-on=u] .u,.gdpad[data-on=d] .d,.gdpad[data-on=l] .l,.gdpad[data-on=r] .r{color:#fff;text-shadow:0 0 18px #ffd23f}
-@media (min-aspect-ratio:5/4){.gdw{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:24px}.gdw .tkrow,.gdw #gdh{grid-column:1/-1;justify-self:center}.gdmz{width:min(46vw,62vh,520px)}.gdpad{width:min(40vw,56vh,420px)}}
+@media (min-aspect-ratio:5/4){.center.gdw{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:24px}.gdw .tkrow{grid-column:1/-1;justify-self:center}.gdw .gdmz{grid-column:1;grid-row:2/span 2}.gdw #gdh{grid-column:2;grid-row:2;align-self:end;text-align:center}.gdw .gdpad{grid-column:2;grid-row:3;align-self:start}.gdmz{width:min(46vw,62vh,520px)}.gdpad{width:min(40vw,56vh,420px)}}
 .tbw{gap:12px}.tbcard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 18px;border-radius:22px;background:#fbf7ff;color:#1f1535;width:min(420px,100%);box-shadow:0 10px 30px #0008}
 .tbcard>b{font:400 clamp(40px,10vw,64px)/1.1 "Black Han Sans",sans-serif}
 .tbf{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}.tbf small{width:100%;text-align:center;color:#ff4d5e;font-weight:900}
@@ -986,6 +986,8 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
  .how2 .cap h3{font-size:24px}.how2 .cap p{font-size:16px}
 }
 body.lite .hdots button{min-height:0}
+html,body,button,#screen,#screen *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0712"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
@@ -1080,9 +1082,9 @@ body.lite .hdots button{min-height:0}
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.125 · 업데이트 125회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 125번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.126 · 업데이트 126회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 126번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.125 · 업데이트 125회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.126 · 업데이트 126회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -3729,11 +3731,25 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-cup],#cupC
  else if(t.dataset.cupreset){if(t.dataset.sure){SFX.end();S.cup=null;save();cupPaint()}else{SFX.click();t.dataset.sure=1;t.textContent='정말 지울까요? 한 번 더 누르면 지워져요'}}});
 document.addEventListener('input',e=>{const t=e.target.closest('[data-cpz]');if(!t)return;const [k,j]=t.dataset.cpz.split(':');cupD().pz[k][+j]=t.value;save()});
 
+/* ---------- 태블릿 가로 화면: 게임판이 넘치면 화면에 맞게 축소 ---------- */
+{let fr=0;const fit=()=>{fr=0;const sc=document.getElementById('screen'),el=sc&&sc.firstElementChild;if(!el)return;
+ const play=document.body.classList.contains('playing'),land=innerWidth>innerHeight&&innerWidth>=700;
+ if(el.style.zoom)el.style.zoom='';if(!play||!land)return;
+ const over=sc.scrollHeight-sc.clientHeight;if(over>2){const z=Math.max(.62,(sc.clientHeight-6)/sc.scrollHeight);el.style.zoom=z.toFixed(3)}};
+ const q=()=>{if(!fr)fr=requestAnimationFrame(fit)};
+ addEventListener('resize',q);addEventListener('load',q);
+ const sc=document.getElementById('screen');if(sc)new MutationObserver(q).observe(sc,{childList:true});
+ window.TKFIT=q;}
+/* ---------- 탭하다 구글 검색(터치하여 검색)·길게 눌러 메뉴가 뜨지 않게 ---------- */
+{const edit=t=>t&&t.closest&&t.closest('input,textarea,[contenteditable]');
+ document.addEventListener('selectstart',e=>{if(!edit(e.target))e.preventDefault()});
+ document.addEventListener('contextmenu',e=>{if(!edit(e.target)&&!(e.target.closest&&e.target.closest('a')))e.preventDefault()});}
 /* ---------- 유형별 하위 필터 ---------- */
+const NO1V1=['nunchi','liar','mafia'];
 const GRP={team:ks=>[...ks.filter(k=>G[k].teamOnly),...ks.filter(k=>G[k].tmode)],
- tour:ks=>ks.filter(k=>!G[k].teamOnly&&(G[k].duel||REC1.includes(k)&&!RECM.includes(k))),
+ tour:ks=>[...ks.filter(k=>!G[k].teamOnly&&(G[k].duel||REC1.includes(k))),...ks.filter(k=>!G[k].teamOnly&&!G[k].duel&&!REC1.includes(k)&&!NO1V1.includes(k))],
  multi:ks=>ks.filter(k=>!G[k].teamOnly&&!G[k].duel&&(RECM.includes(k)||!REC1.includes(k)))};
-const GSUBL={team:'👥 팀전 게임 <small class="gsub">팀전 전용 + 🤝 팀전 가능</small>',tour:'🏆 토너먼트용 · 1:1 게임 <small class="gsub">둘이 맞붙기 좋은 게임</small>',multi:'🎉 단체 게임 <small class="gsub">여럿이 다 같이</small>'};
+const GSUBL={team:'👥 팀전 게임 <small class="gsub">팀전 전용 + 🤝 팀전 가능</small>',tour:'🏆 토너먼트용 · 1:1 게임 <small class="gsub">둘이서도 재밌는 게임 · 🏆 1:1 추천 먼저</small>',multi:'🎉 단체 게임 <small class="gsub">여럿이 다 같이</small>'};
 const GSUB=()=>S.gsub&&GRP[S.gsub]?S.gsub:S.mode=='team'?'team':S.pick=='tour'?'tour':'multi';
 /* ---------- 앱 설치 ---------- */
 const APPURL='https://tgkim01073002483-eng.github.io/taekyung/';
