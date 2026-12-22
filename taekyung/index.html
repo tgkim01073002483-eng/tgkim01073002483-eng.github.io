@@ -884,7 +884,7 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
 .card .meta{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:4px;flex-wrap:wrap}
 .card .meta i{font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:#ffffff14;color:#d9d6e2}
 .card .meta i.ty0{background:#c8f53c26;color:#c8f53c}.card .meta i.ty1{background:#5ec8ff22;color:#8fd8ff}.card .meta i.ty2{background:#ff6f5926;color:#ff9a8a}.ty3{background:#ff4d9e26;color:#ff8fc4}
-.recb .rt{background:#ff4d9e;color:#fff}.recb .rt2{background:#c8f53c;color:#1f1535}.seg.gsubf{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr)}.seg.gsubf button{min-width:0;font-size:13px;padding:8px 4px;line-height:1.25;white-space:normal;word-break:keep-all}.gsubf button small{opacity:.6;font-weight:600;margin-left:2px}.rt3{white-space:nowrap;display:inline-block;font-style:normal;font-size:10px;font-weight:900;padding:1px 5px;border-radius:99px;margin-left:2px;vertical-align:1px;background:#ffb3d9;color:#5a0f35}
+.recb .rt{background:#ff4d9e;color:#fff}.recb .rt2{background:#c8f53c;color:#1f1535}.seg.ntseg{margin:0 0 8px}.seg.ntseg button{flex:1;font-size:13px;padding:6px 8px}.seg.gsubf{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr)}.seg.gsubf button{min-width:0;font-size:13px;padding:8px 4px;line-height:1.25;white-space:normal;word-break:keep-all}.gsubf button small{opacity:.6;font-weight:600;margin-left:2px}.rt3{white-space:nowrap;display:inline-block;font-style:normal;font-size:10px;font-weight:900;padding:1px 5px;border-radius:99px;margin-left:2px;vertical-align:1px;background:#ffb3d9;color:#5a0f35}
 .ghead .gsub{font-size:12px;font-weight:700;color:#a7a1b6;margin-left:4px;font-family:inherit}
 .tmk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;margin-right:4px;font:900 11px/1 sans-serif;color:#1f1535;font-style:normal;vertical-align:1px}
 .tmban{margin:0;max-width:44ch;padding:8px 12px;border-radius:12px;background:#ff4d9e1a;box-shadow:inset 0 0 0 1px #ff4d9e55;color:#ffd6ea;font-size:14px;line-height:1.5;text-align:left}.tmban b{display:block;color:#ff8fc4;font-size:13px}
@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.126 · 업데이트 126회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 126번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.127 · 업데이트 127회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 127번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.126 · 업데이트 126회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.127 · 업데이트 127회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2186,7 +2186,7 @@ function side(){
  {const lk=S.tour&&!S.tour.done,inG=!['lobby','final','tres','champ','tchamp'].includes(S.view);if(S.sedit&&(lk||inG))S.sedit=false;
   $('#undoS').innerHTML=(inG?'':undoBox())+(S.players.length&&!lk&&!inG?`<div class="sedb"><button type="button" class="pwgo" data-pwgo="1">⚡ 전투력 측정</button></div><div class="sedb"><button type="button" id="sEdit" class="${S.sedit?'on':''}">${S.sedit?'✓ 점수 고치기 끝':'✏️ 점수 직접 고치기'}</button></div>`:'')}
  $('#rnd').textContent=S.rounds?`${Math.min(S.round,S.rounds)} / ${S.rounds}판`:`${S.round}판째`;
- $('#teams').innerHTML=team?`<div class="teams n${TEAMS().length}">${TEAMS().map(t=>`<div class="t${t}"><small>팀 ${t} · ${members(t).length}명</small><b>${S.teamWins[t]||0}승</b></div>`).join('')}</div>`:'';
+ $('#teams').innerHTML=team?`${S.view=='lobby'&&!S.planOn&&!(S.tour&&!S.tour.done)?`<div class="seg ntseg" role="group" aria-label="팀 수">${[[2,'2팀 (A·B)'],[3,'3팀 (A·B·C)']].map(([n,l])=>`<button type="button" data-nt="${n}" class="${(S.nteams||2)==n?'on':''}" aria-pressed="${(S.nteams||2)==n}">${l}</button>`).join('')}</div>`:''}<div class="teams n${TEAMS().length}">${TEAMS().map(t=>`<div class="t${t}"><small>팀 ${t} · ${members(t).length}명</small><b>${S.teamWins[t]||0}승</b></div>`).join('')}</div>`:'';
  const b=$('#board');b.className='board'+(team?' team':'')+(S.sedit?' edit':'');
  const lob=S.view=='lobby';
  b.innerHTML=list.length?list.map(p=>`<li><div class="nm"><i style="width:${(S.totals[p]||0)/max*100}%"></i><span>${esc(p)}${(S.liars||[]).includes(p)?'<em class="liar">거짓말쟁이</em>':''}</span><button type="button" class="pfb ${(S.power||{})[p]?'':'none'}" data-pf="${esc(p)}" aria-label="${esc(p)} 전투력 프로필">${(S.power||{})[p]?`<b class="gb g${pwGrade(pwTot(S.power[p]))}">${pwGrade(pwTot(S.power[p]))}</b>${pwTot(S.power[p])}`:'⚡'}</button></div>${team?`<button class="tm t${S.team[p]}" type="button" data-team="${esc(p)}" aria-label="${esc(p)} 팀 바꾸기" ${lob?'':'disabled'}>${S.team[p]}</button>`:''}${S.sedit?`<span class="sedr"><button type="button" data-sm="${esc(p)}" aria-label="${esc(p)} 1점 빼기">−</button><span class="sc">${S.totals[p]||0}</span><button type="button" data-sp="${esc(p)}" aria-label="${esc(p)} 1점 더하기">+</button></span>`:''}<button class="hcb ${HC(p)?'on':''}" type="button" data-hc="${esc(p)}" aria-pressed="${HC(p)}" title="핸디캡: 한 명씩 게임에서 시간 1.5배">${HC(p)?'🧒+50%':'🧒'}</button><span class="sc">${S.totals[p]||0}</span><button class="x" type="button" data-del="${esc(p)}" aria-label="${esc(p)} 삭제" ${lob?'':'disabled'}>×</button></li>`).join(''):'<p class="empty">참가자를 추가하면 시작할 수 있어요. 혼자서도 OK!</p>';
@@ -2197,6 +2197,8 @@ function side(){
  $('#snd').setAttribute('aria-pressed',String(!S.muted));
 }
 
+function setNT(n){SFX.click();S.nteams=n;const T=TEAMS();S.players.forEach(p=>{if(!T.includes(S.team[p]))S.team[p]=null});S.players.forEach(p=>{if(!S.team[p])S.team[p]=smallT()});if(S.nteams==3&&!members('C').length){const sh=shuffle([...S.players]);sh.forEach((p,i)=>S.team[p]=T[i%T.length])}view(S.view=='lobby'?'lobby':S.view)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#teams [data-nt]');if(b)setNT(+b.dataset.nt)});
 let skipPop=false;
 function view(v){if(v!=S.view&&!['final','tres','lobby'].includes(v))S.undoAsk=false;clearAll();if(v!='how')VO.stop();if(v=='lobby')sdRestore();if(v=='lobby'||v=='tchamp'){S.tourM=null;S.practice=false;duelRestore();tourRestore()}S.view=v;draw();if((v=='final'||v=='tres')&&S.undo&&!(S.tres&&S.tres.prac)){const c=$('#screen .center');if(c)c.insertAdjacentHTML('beforeend',undoBox())}side();save()}
 
@@ -3794,7 +3796,7 @@ $('#screen').addEventListener('click',e=>{
  else if(t.id=='dpGo'){const sel=S.dsel||[];if(sel.length==2){S.duel={all:[...S.players],mode0:S.mode};S.players=sel.map(i=>S.duel.all[i]);S.mode='solo';S.dsel=[];SFX.go();view(S.dTarget||'how')}}
  else if(t.id=='planEdit'){SFX.click();S.planOn=false;S.plan=S.plan.slice(S.round-S.planBase);view('lobby')}
  else if(t.dataset.mode){SFX.click();S.mode=t.dataset.mode;view('lobby')}
- else if(t.dataset.nt){SFX.click();S.nteams=+t.dataset.nt;const T=TEAMS();S.players.forEach(p=>{if(!T.includes(S.team[p]))S.team[p]=null});S.players.forEach(p=>{if(!S.team[p])S.team[p]=smallT()});if(S.nteams==3&&!members('C').length){const sh=shuffle([...S.players]);sh.forEach((p,i)=>S.team[p]=T[i%T.length])}view('lobby')}
+ else if(t.dataset.nt)setNT(+t.dataset.nt);
  else if(t.id=='tShuffle'){SFX.go();const T=TEAMS(),sh=shuffle([...S.players]);sh.forEach((p,i)=>S.team[p]=T[i%T.length]);view('lobby')}
  else if(t.id=='go')view('count');
  else if(t.id=='vTog'){S.voice=S.voice===false;if(S.voice===false)VO.stop();SFX.click();view('how')}
