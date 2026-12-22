@@ -967,13 +967,25 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
 @media (min-width:1000px) and (orientation:landscape){
  .hero{min-height:min(440px,58vh);padding:28px 5vw 34px}
  .how2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:36px;row-gap:14px;align-items:center;max-width:1400px;margin:0 auto;width:100%}
- .how2>.vrow,.how2>.vhint,.how2>.hdots,.how2>.btns{grid-column:1/-1;justify-self:center}
+ .how2>.vrow,.how2>.vhint,.how2>.hdots,.how2>.btns,.how2>.tmban{grid-column:1/-1;justify-self:center}
+ .how2>.tmban{margin:0;max-width:900px;font-size:14px;line-height:1.45;padding:6px 12px}
  .how2>.scene{width:100%;height:min(46vh,420px);zoom:1.3;justify-self:end;max-width:560px}
  .how2>.cap{width:100%;max-width:560px}
  .how2 .cap h3{font-size:34px}.how2 .cap h3 span{width:40px;height:40px;font-size:22px}
  .how2 .cap p{font-size:21px}.how2 .vrow .hint{font-size:18px}
  .how2 .btns button{min-height:56px;font-size:19px;padding:8px 26px}
 }
+@media (min-width:1000px) and (orientation:landscape) and (max-height:860px){
+ .how2{row-gap:8px}
+ .how2>.scene{height:min(38vh,360px);zoom:1.12}
+ .how2 .cap h3{font-size:28px}.how2 .cap p{font-size:18px}
+ .how2 .btns button{min-height:48px;font-size:17px}
+}
+@media (min-width:1000px) and (orientation:landscape) and (max-height:700px){
+ .how2>.scene{height:min(34vh,300px);zoom:1}
+ .how2 .cap h3{font-size:24px}.how2 .cap p{font-size:16px}
+}
+body.lite .hdots button{min-height:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0712"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
@@ -1068,9 +1080,9 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.124 · 업데이트 124회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 124번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.125 · 업데이트 125회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 125번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.124 · 업데이트 124회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.125 · 업데이트 125회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
