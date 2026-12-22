@@ -884,7 +884,7 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
 .card .meta{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:4px;flex-wrap:wrap}
 .card .meta i{font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:#ffffff14;color:#d9d6e2}
 .card .meta i.ty0{background:#c8f53c26;color:#c8f53c}.card .meta i.ty1{background:#5ec8ff22;color:#8fd8ff}.card .meta i.ty2{background:#ff6f5926;color:#ff9a8a}.ty3{background:#ff4d9e26;color:#ff8fc4}
-.recb .rt{background:#ff4d9e;color:#fff}.recb .rt2{background:#c8f53c;color:#1f1535}.rt3{white-space:nowrap;display:inline-block;font-style:normal;font-size:10px;font-weight:900;padding:1px 5px;border-radius:99px;margin-left:2px;vertical-align:1px;background:#ffb3d9;color:#5a0f35}
+.recb .rt{background:#ff4d9e;color:#fff}.recb .rt2{background:#c8f53c;color:#1f1535}.seg.gsubf{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr)}.seg.gsubf button{min-width:0;font-size:13px;padding:8px 4px;line-height:1.25;white-space:normal;word-break:keep-all}.gsubf button small{opacity:.6;font-weight:600;margin-left:2px}.rt3{white-space:nowrap;display:inline-block;font-style:normal;font-size:10px;font-weight:900;padding:1px 5px;border-radius:99px;margin-left:2px;vertical-align:1px;background:#ffb3d9;color:#5a0f35}
 .ghead .gsub{font-size:12px;font-weight:700;color:#a7a1b6;margin-left:4px;font-family:inherit}
 .tmk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;margin-right:4px;font:900 11px/1 sans-serif;color:#1f1535;font-style:normal;vertical-align:1px}
 .tmban{margin:0;max-width:44ch;padding:8px 12px;border-radius:12px;background:#ff4d9e1a;box-shadow:inset 0 0 0 1px #ff4d9e55;color:#ffd6ea;font-size:14px;line-height:1.5;text-align:left}.tmban b{display:block;color:#ff8fc4;font-size:13px}
@@ -1068,9 +1068,9 @@ aside .undob{justify-content:stretch}aside .undob button{flex:1}
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.123 · 업데이트 123회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 123번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.124 · 업데이트 124회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 124번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.123 · 업데이트 123회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.124 · 업데이트 124회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2654,10 +2654,10 @@ function draw(){
    const FAV=S.fav||[],HID=S.hide||[],ED=!!S.gedit;
    const card=k=>`<div class="cw ${HID.includes(k)?'hid':''} ${FAV.includes(k)?'fav':''}">${card0(k)}${ED?`<span class="ced"><button type="button" data-fav="${k}" class="${FAV.includes(k)?'on':''}" aria-label="즐겨찾기">${FAV.includes(k)?'★':'☆'}</button><button type="button" data-hide="${k}" class="${HID.includes(k)?'on':''}">${HID.includes(k)?'다시 보기':'숨기기'}</button></span>`:FAV.includes(k)?'<span class="fvm">★</span>':''}</div>`;
    const gv=S.gview||'rec',ks0=Object.keys(G),ks=[...ks0.filter(k=>FAV.includes(k)&&!HID.includes(k)),...ks0.filter(k=>!FAV.includes(k)&&!HID.includes(k)),...(ED||S.showHid?ks0.filter(k=>HID.includes(k)):[])];
-   const bar=`<div class="gview"><span>게임 보기</span><div class="seg">${[['all','전체'],['fav','★즐겨찾기'],['rec','유형별'],['cat','카테고리별'],['lv','난이도별']].map(([k,l])=>`<button type="button" data-gv="${k}" class="${gv==k?'on':''}">${l}</button>`).join('')}</div><div class="gtools"><button type="button" id="gEdit" class="${ED?'on':''}">${ED?'✓ 편집 끝':'✏️ 즐겨찾기·숨기기 편집'}</button>${HID.length&&!ED?`<button type="button" id="gHid">${S.showHid?'숨긴 게임 감추기':`숨긴 게임 ${HID.length}개 보기`}</button>`:''}</div></div>`;
+   const bar=`<div class="gview"><span>게임 보기</span><div class="seg">${[['all','전체'],['fav','★즐겨찾기'],['rec','유형별'],['cat','카테고리별'],['lv','난이도별']].map(([k,l])=>`<button type="button" data-gv="${k}" class="${gv==k?'on':''}">${l}</button>`).join('')}</div>${gv=='rec'?`<div class="seg gsubf">${[['team','👥 팀전'],['tour','🏆 토너먼트 1:1'],['multi','🎉 단체']].map(([k,l])=>`<button type="button" data-gs="${k}" class="${GSUB()==k?'on':''}">${l} <small>${GRP[k](Object.keys(G)).length}</small></button>`).join('')}</div>`:''}<div class="gtools"><button type="button" id="gEdit" class="${ED?'on':''}">${ED?'✓ 편집 끝':'✏️ 즐겨찾기·숨기기 편집'}</button>${HID.length&&!ED?`<button type="button" id="gHid">${S.showHid?'숨긴 게임 감추기':`숨긴 게임 ${HID.length}개 보기`}</button>`:''}</div></div>`;
    if(gv=='fav'){const a=ks.filter(k=>FAV.includes(k));return bar+(a.length?`<div class="games">${a.map(card).join('')}</div>`:'<p class="gempty">아직 즐겨찾기한 게임이 없어요. <b>✏️ 편집</b>을 누르고 ☆를 눌러 추가하세요.</p>')}
    if(gv=='all')return bar+`<div class="games">${ks.map(card).join('')}</div>`;
-   const TM=S.mode=='team',groups=gv=='rec'?[['👥 팀전 게임 <small class="gsub">팀전 전용 '+ks.filter(k=>G[k].teamOnly).length+'개 · 팀전 가능 '+ks.filter(k=>G[k].tmode).length+'개'+(TM?' · 지금 팀 규칙으로 진행':'')+'</small>',[...ks.filter(k=>G[k].teamOnly),...ks.filter(k=>G[k].tmode)]],['🏆 토너먼트용 · 1:1 게임 <small class="gsub">둘이 맞붙기 좋은 게임</small>',ks.filter(k=>!G[k].teamOnly&&!(TM&&G[k].tmode)&&(G[k].duel||REC1.includes(k)&&!RECM.includes(k)))],[`🎉 단체 게임 <small class="gsub">여럿이 다 같이${BIGT()?' · 지금 '+S.players.length+'명!':''}</small>`,ks.filter(k=>!G[k].teamOnly&&!(TM&&G[k].tmode)&&!G[k].duel&&(RECM.includes(k)||!REC1.includes(k)))]]:gv=='cat'?Object.keys(GCAT).map(c=>[GCAT[c],ks.filter(k=>GMETA[k][0]==c)]):[3,2,1].map(l=>[GLV[l],ks.filter(k=>GMETA[k][1]==l)]);
+   const groups=gv=='rec'?[[GSUBL[GSUB()],GRP[GSUB()](ks)]]:gv=='cat'?Object.keys(GCAT).map(c=>[GCAT[c],ks.filter(k=>GMETA[k][0]==c)]):[3,2,1].map(l=>[GLV[l],ks.filter(k=>GMETA[k][1]==l)]);
    return bar+groups.filter(([,a])=>a.length).map(([t,a])=>`<h3 class="ghead">${t} <small>${a.length}개</small></h3><div class="games">${a.map(card).join('')}</div>`).join('')})():''}`;
  }else if(S.view=='intro'){
   status(`${gname()} · ${S.turn+1}/${S.players.length}`);
@@ -2889,7 +2889,7 @@ function recsHtml(extra=[]){const st=S.stats||{},recs=[];
  if(st.j)recs.push(['📈','최대 역전',`${esc(st.j.p)} · ${esc(st.j.g)}에서 ${st.j.d}계단 상승`]);
  recs.push(...extra);
  return recs.length?`<div class="recs"><p>📸 오늘의 기록</p>${recs.map(([i,t,v],k)=>`<div style="--i:${k}"><span>${i}</span><small>${t}</small><b>${v}</b></div>`).join('')}</div>`:''}
-const PREF=['opTick','cup','lite','nameHist','power','sex','voFx','musLoop','musGv','tab','musOff','fav','hide','hc','voice','gview','gedit','showHid','bgmOff','bgmName','sedit','undo'];
+const PREF=['gsub','opTick','cup','lite','nameHist','power','sex','voFx','musLoop','musGv','tab','musOff','fav','hide','hc','voice','gview','gedit','showHid','bgmOff','bgmName','sedit','undo'];
 function finish(){
  const g=G[S.game],snap=JSON.stringify(Object.fromEntries(KEEP.filter(k=>!PREF.includes(k)).map(k=>[k,S[k]])));
  S.summary='';S.liars=[];if(g.settle)g.settle();if(S.mode=='team'&&g.tsum&&teamsOk())tSum();
@@ -3717,6 +3717,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-cup],#cupC
  else if(t.dataset.cupreset){if(t.dataset.sure){SFX.end();S.cup=null;save();cupPaint()}else{SFX.click();t.dataset.sure=1;t.textContent='정말 지울까요? 한 번 더 누르면 지워져요'}}});
 document.addEventListener('input',e=>{const t=e.target.closest('[data-cpz]');if(!t)return;const [k,j]=t.dataset.cpz.split(':');cupD().pz[k][+j]=t.value;save()});
 
+/* ---------- 유형별 하위 필터 ---------- */
+const GRP={team:ks=>[...ks.filter(k=>G[k].teamOnly),...ks.filter(k=>G[k].tmode)],
+ tour:ks=>ks.filter(k=>!G[k].teamOnly&&(G[k].duel||REC1.includes(k)&&!RECM.includes(k))),
+ multi:ks=>ks.filter(k=>!G[k].teamOnly&&!G[k].duel&&(RECM.includes(k)||!REC1.includes(k)))};
+const GSUBL={team:'👥 팀전 게임 <small class="gsub">팀전 전용 + 🤝 팀전 가능</small>',tour:'🏆 토너먼트용 · 1:1 게임 <small class="gsub">둘이 맞붙기 좋은 게임</small>',multi:'🎉 단체 게임 <small class="gsub">여럿이 다 같이</small>'};
+const GSUB=()=>S.gsub&&GRP[S.gsub]?S.gsub:S.mode=='team'?'team':S.pick=='tour'?'tour':'multi';
 /* ---------- 앱 설치 ---------- */
 const APPURL='https://tgkim01073002483-eng.github.io/taekyung/';
 const INST={ev:null,
@@ -3739,6 +3745,7 @@ $('#screen').addEventListener('click',e=>{
   else startGame(k)}
  else if(t.dataset.unpick!=null){SFX.click();S.plan.splice(+t.dataset.unpick,1);view('lobby')}
  else if(t.dataset.gv){SFX.click();S.gview=t.dataset.gv;view('lobby')}
+ else if(t.dataset.gs){SFX.click();S.gsub=t.dataset.gs;view('lobby')}
  else if(t.id=='gEdit'){SFX.click();S.gedit=!S.gedit;view('lobby')}
  else if(t.id=='gHid'){SFX.click();S.showHid=!S.showHid;view('lobby')}
  else if(t.dataset.fav){SFX.click();const k=t.dataset.fav;S.fav=S.fav||[];S.fav=S.fav.includes(k)?S.fav.filter(x=>x!=k):[...S.fav,k];view('lobby')}
