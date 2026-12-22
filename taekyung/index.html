@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.129 · 업데이트 129회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 129번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.130 · 업데이트 130회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 130번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.129 · 업데이트 129회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.130 · 업데이트 130회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2564,14 +2564,14 @@ const WL={l:null,want:false,async on(){this.want=true;try{if(!this.l&&navigator.
 document.addEventListener('visibilitychange',()=>{if(WL.want&&document.visibilityState=='visible')WL.on()});
 const OPL=[
  ['🎬','환영','안녕하십니까. 두뇌 서바이벌, 태경쓰 플랜에 오신 것을 환영합니다.'],
- ['🎬','환영','오늘 이 자리에 모인 여러분은 단 하나의 우승 자리를 두고, 머리와 눈치, 그리고 순발력으로 겨루게 됩니다.'],
+ ['🎬','환영','오늘 이 자리에 모인 여러분은 [[개인전]]과 [[팀전]], 그리고 일대일 [[토너먼트]]까지, 머리와 눈치, 그리고 순발력으로 다양한 대결을 펼치게 됩니다.'],
  ['📜','안내','지금부터 진행 방법을 안내해 드리겠습니다.'],
  ['👥','플레이어 등록','첫째, 점수판에서 오늘 함께할 플레이어를 등록해 주십시오. 한 번 등록한 이름은 최근 참가자에 남아, 다음부터는 한 번만 누르면 됩니다.'],
  ['⚡','전투력 측정','둘째, 전투력 측정입니다. 순발력, 관찰력, 암기력, 계산력, 집중력, 시간감각. 여섯 가지 테스트로 여러분의 숨은 능력을 육각형으로 그려 드립니다.'],
  ['⚡','전투력 측정','결과에 따라 S급부터 D급까지 등급과 나만의 캐릭터가 주어집니다. 아이들은 아이 기준으로 측정하니, 어른과도 당당하게 겨룰 수 있습니다.'],
  ['⚔️','대결 방식','셋째, 대결 방식을 고르십시오. 모두가 함께 겨루는 개인전, 힘을 합치는 팀전, 그리고 일대일로 맞붙는 토너먼트가 준비되어 있습니다.'],
  ['🗺️','오늘의 플랜','넷째, 오늘의 플랜을 짜십시오. 원하는 게임을 직접 고를 수도 있고, 운명에 맡겨 랜덤으로 뽑을 수도 있습니다.'],
- ['🏅','승점 크레딧','매 판이 끝나면 순위에 따라 승점 크레딧이 주어집니다. 마지막 판이 끝나는 순간, 가장 많은 크레딧을 모은 사람이 오늘의 우승자가 됩니다.'],
+ ['🏅','승점 크레딧','매 판이 끝나면 순위에 따라 [[승점 크레딧]]이 주어집니다. 개인전은 크레딧을 가장 많이 모은 사람이, 팀전은 더 많이 이긴 팀이, 토너먼트는 결승에서 이긴 사람이 우승합니다.'],
  ['🧠','도움말','규칙이 헷갈려도 걱정하지 마십시오. 게임마다 제가 직접 설명해 드리고, 연습 한 판도 해볼 수 있습니다.'],
  ['🔥','경고','실력도, 눈치도, 운도 모두 무기가 됩니다. 단, 방심하는 순간 순위는 뒤집힙니다.'],
  ['🏆','시작','자, 준비되셨습니까? 지금부터, 태경쓰 플랜을 시작하겠습니다.']];
