@@ -3922,5 +3922,5 @@ const start=data=>{
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body>
+<script>if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})</script></body>
 </html>
