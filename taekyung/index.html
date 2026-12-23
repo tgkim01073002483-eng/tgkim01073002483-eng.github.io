@@ -514,7 +514,7 @@ button.red{background:#ff3b4e;color:#fff}button.sm{min-height:40px;font-size:14p
 .slot.on .no{background:var(--blood);color:#fff}
 .slot.hid b{letter-spacing:.2em;color:#cfd3dd}
 .slot.cur{box-shadow:0 0 0 2px var(--blood),0 0 18px #c81e3266}
-.slot.done{opacity:.45}.kidb{border-color:#ffd23f88!important;color:#ffd23f!important}.kidn{flex-wrap:wrap;justify-content:center}.kidnm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}.kidnm input{width:120px;text-align:center;font-size:18px;padding:10px;border-radius:12px}.slot.jmp{cursor:pointer}.slot.jmp:active{transform:scale(.96)}.slot.jmp .no::after{content:'';}.slot.done .no{background:#ffffff30}
+.slot.done{opacity:.45}.kidreg{margin-top:10px;padding:10px 12px;border-radius:12px;background:#ffd23f0d;border:1px dashed #ffd23f55}.kidrt{margin:0 0 6px;font-weight:800;color:#ffd23f;font-size:14px}.kidrt small{display:block;font-weight:500;color:#a99fc7;font-size:12px}.kidrc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kidrc span{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border-radius:999px;background:#ffd23f22;font-weight:700;font-size:14px}.kidrc span button{padding:0 7px;min-height:24px;background:#0003;border-radius:999px;font-size:14px}.kidrc input{flex:1;min-width:90px;max-width:140px;padding:6px 10px;font-size:14px}.kidpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:620px}.kidpick button{min-width:96px;font-size:18px;padding:12px 16px;border-radius:14px;background:#ffffff12;border:1.5px solid #ffffff26}.kidpick button.on{background:#ffd23f;color:#1f1535;border-color:#ffd23f;font-weight:900}.kidadd{display:flex;gap:6px;justify-content:center}.kidadd input{width:160px;padding:8px 10px;font-size:15px}.kidb{border-color:#ffd23f88!important;color:#ffd23f!important}.kidn{flex-wrap:wrap;justify-content:center}.kidnm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}.kidnm input{width:120px;text-align:center;font-size:18px;padding:10px;border-radius:12px}.slot.jmp{cursor:pointer}.slot.jmp:active{transform:scale(.96)}.slot.jmp .no::after{content:'';}.slot.done .no{background:#ffffff30}
 .slot.spin b{color:var(--sun)}
 .slot .sx{position:absolute;top:-8px;right:-8px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:#2c2736;color:#f4f2f8;font-size:14px;box-shadow:inset 0 0 0 1px #ffffff40}
 button.gold{background:linear-gradient(180deg,#f3f4f8,#b9bfcc);color:#16131d}
@@ -1049,7 +1049,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <aside>
    <div class="ahead"><h2>점수판</h2><span id="rnd"></span></div>
    <div id="teams"></div>
-   <div id="undoS"></div><div class="guestq"><small>⚡ 빠른 시작 · 게스트로 바로 하기</small><div><button type="button" data-guest="1">혼자</button><button type="button" data-guest="2">둘이</button><button type="button" data-guest="3">셋이</button><button type="button" data-guest="4">넷이</button><button type="button" data-guest="5">다섯이</button><button type="button" data-guest="6">여섯이</button></div></div><form id="add" autocomplete="off" role="presentation"><input id="pname" name="tk-nick" type="text" maxlength="10" placeholder="참가자 이름" aria-label="참가자 이름" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-lpignore="true" data-form-type="other"><button type="submit">추가</button></form><div class="nrow"><button type="button" class="ghost sm" id="vkOpen">⌨️ 화면 키보드</button><div id="recentN" class="recentN"></div></div><div id="rlock"></div>
+   <div id="undoS"></div><div class="guestq"><small>⚡ 빠른 시작 · 게스트로 바로 하기</small><div><button type="button" data-guest="1">혼자</button><button type="button" data-guest="2">둘이</button><button type="button" data-guest="3">셋이</button><button type="button" data-guest="4">넷이</button><button type="button" data-guest="5">다섯이</button><button type="button" data-guest="6">여섯이</button></div></div><form id="add" autocomplete="off" role="presentation"><input id="pname" name="tk-nick" type="text" maxlength="10" placeholder="참가자 이름" aria-label="참가자 이름" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-lpignore="true" data-form-type="other"><button type="submit">추가</button></form><div class="nrow"><button type="button" class="ghost sm" id="vkOpen">⌨️ 화면 키보드</button><div id="recentN" class="recentN"></div></div><div id="kidReg" class="kidreg"></div><div id="rlock"></div>
    <ul class="board" id="board"></ul>
    <h3>승점 집계표</h3>
    <div id="log"></div>
@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.151 · 업데이트 151회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 151번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.152 · 업데이트 152회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 152번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.151 · 업데이트 151회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.152 · 업데이트 152회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2120,7 +2120,7 @@ const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const every=(f,ms)=>timers.push(setInterval(f,ms));
 const clearAll=()=>{timers.forEach(id=>{clearTimeout(id);clearInterval(id)});timers=[];keyH=null;if(spin){spin();spin=null}};
 
-const KEEP=['opTick','cup','gdlevel','tblevel','hmlevel','pwOrder','lite','tseed','nameHist','power','sex','crlevel','cmlevel','eylevel','voFx','musLoop','musGv','tab','lhist','llast','sulevel','pres','musOff','tnlevel','stlevel','hllevel','lmlevel','iplevel','undo','sedit','hc','fav','hide','gedit','showHid','seen','stats','sd','sdWin','sdFail','fx','fxFor','mv','lastMult','snlevel','cklevel','cllevel','mllevel','shlevel','sptlevel','nteams','voice','rplevel','bflevel','duel','dTarget','dsel','slay','splevel','bxlevel','nmlevel','practice','tsel','tpick','tchg','tour','tourM','tpool','tthird','tall3','nnlevel','lrounds','bgmOff','bgmName','eqlevel','nxlevel','gview','tlevel','blevel','bomb','lcount','ltopic','ltopics','slevel','hidePlan','pick','plan','planOn','planBase','hist','btalk','bcat','liars','level','rmode','players','team','totals','teamWins','mode','rounds','round','log','pens','muted'];
+const KEEP=['kids','opTick','cup','gdlevel','tblevel','hmlevel','pwOrder','lite','tseed','nameHist','power','sex','crlevel','cmlevel','eylevel','voFx','musLoop','musGv','tab','lhist','llast','sulevel','pres','musOff','tnlevel','stlevel','hllevel','lmlevel','iplevel','undo','sedit','hc','fav','hide','gedit','showHid','seen','stats','sd','sdWin','sdFail','fx','fxFor','mv','lastMult','snlevel','cklevel','cllevel','mllevel','shlevel','sptlevel','nteams','voice','rplevel','bflevel','duel','dTarget','dsel','slay','splevel','bxlevel','nmlevel','practice','tsel','tpick','tchg','tour','tourM','tpool','tthird','tall3','nnlevel','lrounds','bgmOff','bgmName','eqlevel','nxlevel','gview','tlevel','blevel','bomb','lcount','ltopic','ltopics','slevel','hidePlan','pick','plan','planOn','planBase','hist','btalk','bcat','liars','level','rmode','players','team','totals','teamWins','mode','rounds','round','log','pens','muted'];
 const save=()=>{try{localStorage.setItem('tkplan',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}try{navSync()}catch(e){}};
 const status=t=>$('#status').textContent=t;
 const over=()=>S.rounds>0&&S.round>=S.rounds||!!(S.cup&&S.cup.cur=='final'&&S.mode=='team'&&S.planOn&&Object.values(S.teamWins||{}).some(v=>v>=3));
@@ -2233,7 +2233,16 @@ const VK=(()=>{const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍ�
   const k=t.closest('[data-vk]');if(k){press(k.dataset.vk);return}
   if(t.closest('#vkClose')){close();SFX.click()}else if(t.closest('#vkMode')){en=!en;sh=false;SFX.click();paint()}else if(t.closest('#vkSpace'))press(' ');else if(t.closest('#vkAdd'))submit()});
  return {open,close,compose}})();
-function side(){
+function kidRegPaint(){const e=$('#kidReg');if(!e)return;const K=S.kids||[];
+ e.innerHTML=`<p class="kidrt">🧒 아이들 이름 <small>점수에 안 들어가는 "얘들아 한 판 해볼래?"용 · 한 번 넣어두면 계속 기억해요</small></p><div class="kidrc">${K.map((k,i)=>`<span>${esc(k)}<button type="button" data-kdel="${i}" aria-label="${esc(k)} 지우기">×</button></span>`).join('')}<input id="kidIn" type="text" maxlength="8" placeholder="아이 이름" autocomplete="off" enterkeyhint="done"><button type="button" class="ghost sm" id="kidAdd">추가</button></div>`}
+function kidAddName(v){v=(v||'').trim();if(!v)return false;S.kids=S.kids||[];if(S.kids.includes(v)||S.kids.length>=8){SFX.no();return false}S.kids.push(v);save();SFX.ok();return true}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-kdel],#kidAdd,#kidAdd2,[data-ksel]');if(!t)return;
+ if(t.dataset.kdel!=null){S.kids.splice(+t.dataset.kdel,1);save();SFX.click();kidRegPaint();if(S.view=='kidset')draw();return}
+ if(t.id=='kidAdd'){if(kidAddName($('#kidIn').value)){kidRegPaint();$('#kidIn').focus()}return}
+ if(t.id=='kidAdd2'){const i=$('#kidIn2');if(kidAddName(i.value)){const v=i.value.trim();S.kidSel=[...(S.kidSel||[]),v];draw();setTimeout(()=>{const j=$('#kidIn2');if(j)j.focus()},50)}return}
+ if(t.dataset.ksel!=null){const v=t.dataset.ksel,a=S.kidSel=(S.kidSel||[]).filter(x=>(S.kids||[]).includes(x));const i=a.indexOf(v);if(i>=0)a.splice(i,1);else if(a.length<kidMax(S.game))a.push(v);else{SFX.no();return}SFX.click();draw()}});
+document.addEventListener('keydown',e=>{if(e.key!='Enter')return;if(e.target.id=='kidIn'){e.preventDefault();$('#kidAdd').click()}else if(e.target.id=='kidIn2'){e.preventDefault();$('#kidAdd2').click()}});
+function side(){kidRegPaint();
  {const H=(S.nameHist||[]).filter(n=>!S.players.includes(n)).slice(0,12);const r=$('#recentN');if(r)r.innerHTML=H.length?`<small>최근 참가자</small>${H.map(n=>`<button type="button" data-radd="${esc(n)}">＋ ${esc(n)}</button>`).join('')}<button type="button" class="rclr" data-rclr="1" aria-label="최근 참가자 지우기">지우기</button>`:''}
  const max=Math.max(1,...S.players.map(p=>S.totals[p]||0));
  const list=[...S.players].sort((a,b)=>(S.totals[b]||0)-(S.totals[a]||0));
@@ -2419,7 +2428,7 @@ const PWGC={S:'#ffd23f',A:'#ff4d5e',B:'#9a5bff',C:'#2a8fd6',D:'#6d6878'};
 const PWGT=[['S',5000],['A',4000],['B',3000],['C',2000],['D',0]];
 const pwCls=s=>Math.max(...s)-Math.min(...s)<=15?6:s.indexOf(Math.max(...s));
 const pwSex=(p,r)=>(S.sex||{})[p]||(r&&r.sex)||'';
-const pwTitle=(r,p)=>`${PWRK[pwGrade(pwTot(r))]} ${r.kid?'꼬마 ':''}${PWCL[pwCls(r.s)][pwSex(p,r)=='f'?'f':'m']}`;
+const pwTitle=(r,p)=>`${PWRK[pwGrade(pwTot(r))]} ${r.kid?'어린이 ':''}${PWCL[pwCls(r.s)][pwSex(p,r)=='f'?'f':'m']}`;
 const pwLeg=g=>`<div class="pwleg">${PWGT.map(([k,v])=>`<span class="${k==g?'on':''}"><b class="gb g${k}">${k}</b>${v?v+'+':'~1999'}</span>`).join('')}</div>`;
 function pwAvatar(r,p){const f=pwSex(p,r)=='f',k=pwCls(r.s),g=pwGrade(pwTot(r)),gc=PWGC[g],kid=r.kid,[oc,ac]=PWOUT[k],id='a'+Math.random().toString(36).slice(2,8);
  const hr=kid?37:32,hy=kid?92:82,bt=hy+hr-3,X=100,skin='#f5cfa8',hair=f?'#5a2f1e':'#2a1d14';
@@ -2884,12 +2893,14 @@ function draw(){
   later(()=>{SFX.count();later(nextM,700)},500);
   sc.querySelector('#tdSkip').onclick=()=>{clearAll();ms.forEach((m,k)=>{const a=sc.querySelector('#tda'+k),b=sc.querySelector('#tdb'+k);a.textContent=m.a;b.textContent=m.b||'부전승';a.className='tds lock';b.className='tds lock'+(m.b?'':' bye');sc.querySelector('#tdm'+k).classList.add('on','vs')});fin()};
  }else if(S.view=='kidset'){
-  const g=G[S.game],mn=kidMin(S.game),mx=kidMax(S.game),n=Math.min(mx,Math.max(mn,S.kidN||2)),nm=S.kidNames||[];status('아이들 연습 게임');
+  const g=G[S.game],mn=kidMin(S.game),mx=kidMax(S.game),K=S.kids||[],n=Math.min(mx,Math.max(mn,S.kidN||2)),nm=S.kidNames||[];status('아이들 연습 게임');
+  if(K.length&&!S.kidSel)S.kidSel=K.slice(0,mx);const sel=(S.kidSel||[]).filter(x=>K.includes(x));
   sc.innerHTML=`<div class="center kidset"><p class="tdk" style="color:#ffd23f">KIDS PLAY</p><h2 style="font-size:30px;margin:0">🧒 얘들아, ${esc(g.name)} 한 판!</h2><p class="hint" style="margin:0">점수판·대회 기록에는 <b>들어가지 않아요</b>. 끝나면 어른 게임으로 그대로 돌아와요.</p>
-  <div class="seg kidn">${[1,2,3,4,5,6].filter(i=>i>=mn&&i<=mx).map(i=>`<button type="button" data-kidn="${i}" class="${i==n?'on':''}">${i}명</button>`).join('')}</div>
-  <div class="kidnm">${[...Array(n)].map((_,i)=>`<input type="text" maxlength="8" data-kidnm="${i}" value="${esc(nm[i]||'꼬마'+(i+1))}" aria-label="아이 ${i+1} 이름" autocomplete="off">`).join('')}</div>
+  ${K.length?`<p class="ptitle" style="margin:0">누가 할까요? <small>${sel.length}명 선택${mn>1?` · ${mn}명 이상`:''}</small></p><div class="kidpick">${K.map(k=>`<button type="button" data-ksel="${esc(k)}" class="${sel.includes(k)?'on':''}">${sel.includes(k)?'✓ ':''}${esc(k)}</button>`).join('')}</div>`:`<div class="seg kidn">${[1,2,3,4,5,6].filter(i=>i>=mn&&i<=mx).map(i=>`<button type="button" data-kidn="${i}" class="${i==n?'on':''}">${i}명</button>`).join('')}</div>
+  <div class="kidnm">${[...Array(n)].map((_,i)=>`<input type="text" maxlength="8" data-kidnm="${i}" value="${esc(nm[i]||'')}" placeholder="이름 ${i+1}" aria-label="아이 ${i+1} 이름" autocomplete="off">`).join('')}</div>`}
+  <div class="kidadd"><input id="kidIn2" type="text" maxlength="8" placeholder="${K.length?'다른 아이 추가':'이름 저장해 두기'}" autocomplete="off" enterkeyhint="done"><button type="button" class="ghost sm" id="kidAdd2">＋ 저장</button></div>
   <p class="hint" style="margin:0">👶 아이 핸디캡: ${LVS[S.game]?`난이도 자동 조절 → <b>${esc(LVS[S.game].L()[kidLvIdx(S.game)].name)}</b>`:'이 게임은 난이도 구분이 없어요'}${S.game=='liar'?' · 1판만':''}</p>
-  <div class="btns"><button type="button" class="gold" id="kidStart">🎈 시작!</button><button type="button" class="ghost" id="kidBack">돌아가기</button></div></div>`;
+  <div class="btns"><button type="button" class="gold" id="kidStart" ${K.length&&sel.length<mn?'disabled':''}>🎈 시작!</button><button type="button" class="ghost" id="kidBack">돌아가기</button></div></div>`;
  }else if(S.view=='prac'){
   const X=S.pres||{rk:[]},g0=G[S.game];status('연습 게임 결과');
   sc.innerHTML=`<div class="center"><p class="tdk" style="color:var(--sun)">PRACTICE</p><h2 style="font-size:30px;margin:0">${esc(X.g||g0.name)} ${S.kid?'아이들 게임 끝! 🎉':'연습 끝!'}</h2><p class="hint" style="margin:0">${S.kid?'잘했어요! 이 판은 점수판·대회 기록에 들어가지 않아요.':'연습이라 점수판에는 들어가지 않아요. 이제 감 잡으셨죠?'}</p>
@@ -2986,7 +2997,7 @@ function recsHtml(extra=[]){const st=S.stats||{},recs=[];
  if(st.j)recs.push(['📈','최대 역전',`${esc(st.j.p)} · ${esc(st.j.g)}에서 ${st.j.d}계단 상승`]);
  recs.push(...extra);
  return recs.length?`<div class="recs"><p>📸 오늘의 기록</p>${recs.map(([i,t,v],k)=>`<div style="--i:${k}"><span>${i}</span><small>${t}</small><b>${v}</b></div>`).join('')}</div>`:''}
-const PREF=['gsub','opTick','cup','lite','nameHist','power','sex','voFx','musLoop','musGv','tab','musOff','fav','hide','hc','voice','gview','gedit','showHid','bgmOff','bgmName','sedit','undo'];
+const PREF=['kids','gsub','opTick','cup','lite','nameHist','power','sex','voFx','musLoop','musGv','tab','musOff','fav','hide','hc','voice','gview','gedit','showHid','bgmOff','bgmName','sedit','undo'];
 function finish(){
  const g=G[S.game],snap=JSON.stringify(Object.fromEntries(KEEP.filter(k=>!PREF.includes(k)).map(k=>[k,S[k]])));
  S.summary='';S.liars=[];if(g.settle)g.settle();if(S.mode=='team'&&g.tsum&&teamsOk())tSum();
@@ -3897,10 +3908,10 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#instB'))retur
 $('#screen').addEventListener('click',e=>{const sc0=$('#screen');
  {const pj=e.target.closest('[data-pjump]');if(pj&&S.planOn&&S.view=='lobby'){const i=+pj.dataset.pjump,c0=S.round-S.planBase;if(i>c0&&S.plan[i]){[S.plan[c0],S.plan[i]]=[S.plan[i],S.plan[c0]];SFX.click();view('lobby');save()}return}}
  const t=e.target.closest('button');if(!t)return;
- if(t.id=='kidGo'){SFX.click();VO.stop();S.kidFrom=S.view;view('kidset');return}
+ if(t.id=='kidGo'){SFX.click();VO.stop();S.kidFrom=S.view;S.kidSel=null;view('kidset');return}
  if(t.dataset.kidn){SFX.click();S.kidNames=[...sc0.querySelectorAll('[data-kidnm]')].map(x=>x.value.trim());S.kidN=+t.dataset.kidn;draw();return}
  if(t.id=='kidBack'){SFX.click();view(S.kidFrom||'howq');return}
- if(t.id=='kidStart'){const ns=[...sc0.querySelectorAll('[data-kidnm]')].map((x,i)=>x.value.trim()||'꼬마'+(i+1));const u=ns.map((x,i)=>ns.indexOf(x)==i?x:x+(i+1));S.kidNames=u;SFX.go();kidStart(u);return}
+ if(t.id=='kidStart'){const K=S.kids||[];const ns=K.length?(S.kidSel||[]).filter(x=>K.includes(x)):[...sc0.querySelectorAll('[data-kidnm]')].map((x,i)=>x.value.trim()||'어린이'+(i+1));if(!ns.length)return;const u=ns.map((x,i)=>ns.indexOf(x)==i?x:x+(i+1));S.kidNames=u;SFX.go();kidStart(u);return}
  if(t.id=='kidEnd'){SFX.click();const k=S.kid&&S.kid.g;kidRestore();S.game=k||S.game;view('howq');return}
  if(t.dataset.game){SFX.click();const k=t.dataset.game;
   if(pm()=='set'&&!S.planOn){const i=S.plan.indexOf(k);if(i>=0)S.plan.splice(i,1);else if(S.plan.length<need())S.plan.push(k);else{SFX.no();return}view('lobby')}
@@ -4031,7 +4042,7 @@ function guestStart(n){S.players=[...Array(n)].map((_,i)=>'게스트'+(i+1));S.t
 document.addEventListener('click',e=>{const b=e.target.closest('[data-guest]');if(!b)return;SFX.go();guestStart(+b.dataset.guest)});
 function lvRec(n){const P=S.players,PW=S.power||{},M=P.filter(p=>PW[p]&&PW[p].s);if(!M.length||n<2)return null;
  const kids=M.filter(p=>PW[p].kid),avg=M.reduce((a,p)=>a+pwTot(PW[p]),0)/M.length,mn=Math.min(...M.map(p=>pwTot(PW[p]))),g=pwGrade(avg);
- let i,why;if(kids.length){i=0;why=`꼬마 참가자 ${kids.length}명 (${kids.map(esc).join(', ')})이 있어요`}
+ let i,why;if(kids.length){i=0;why=`어린이 참가자 ${kids.length}명 (${kids.map(esc).join(', ')})이 있어요`}
  else if(avg>=4000&&mn>=3000){i=n-1;why=`평균 ${Math.round(avg)} · ${g}등급 고수들이에요`}
  else if(avg<2500||mn<1500){i=0;why=`평균 ${Math.round(avg)} · 몸풀기로 쉽게 가요`}
  else{i=Math.min(1,n-1);why=`평균 ${Math.round(avg)} · ${g}등급`}
