@@ -514,7 +514,7 @@ button.red{background:#ff3b4e;color:#fff}button.sm{min-height:40px;font-size:14p
 .slot.on .no{background:var(--blood);color:#fff}
 .slot.hid b{letter-spacing:.2em;color:#cfd3dd}
 .slot.cur{box-shadow:0 0 0 2px var(--blood),0 0 18px #c81e3266}
-.slot.done{opacity:.45}.slot.done .no{background:#ffffff30}
+.slot.done{opacity:.45}.slot.jmp{cursor:pointer}.slot.jmp:active{transform:scale(.96)}.slot.jmp .no::after{content:'';}.slot.done .no{background:#ffffff30}
 .slot.spin b{color:var(--sun)}
 .slot .sx{position:absolute;top:-8px;right:-8px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:#2c2736;color:#f4f2f8;font-size:14px;box-shadow:inset 0 0 0 1px #ffffff40}
 button.gold{background:linear-gradient(180deg,#f3f4f8,#b9bfcc);color:#16131d}
@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.149 · 업데이트 149회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 149번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.150 · 업데이트 150회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 150번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.149 · 업데이트 149회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.150 · 업데이트 150회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2692,13 +2692,13 @@ function draw(){
   if(S.plan==null)S.plan=[];
   const slots=P=='one'?'':`<div class="lineup">${[...Array(S.planOn?S.plan.length:N)].map((_,i)=>{const k=S.plan[i],st=S.planOn?(i<cur?'done':i==cur?'cur':''):'';
    const hid=k&&S.hidePlan&&P=='rand'&&(!S.planOn||i>cur);
-   return `<div class="slot ${k?'on':''} ${st} ${hid?'hid':''}" data-slot="${i}"><span class="no">${st=='done'?'✓':i+1}</span><b>${hid?'???':k?G[k].name:P=='rand'?'?':'빈 자리'}</b>${!S.planOn&&P=='set'&&k?`<button type="button" class="sx" data-unpick="${i}" aria-label="${G[k].name} 빼기">×</button>`:''}</div>`}).join('')}</div>`;
+   const jmp=S.planOn&&k&&i>cur&&!hid;return `<div class="slot ${k?'on':''} ${st} ${hid?'hid':''} ${jmp?'jmp':''}" data-slot="${i}" ${jmp?`data-pjump="${i}" role="button" tabindex="0" title="이 게임 먼저 하기"`:''}><span class="no">${st=='done'?'✓':i+1}</span><b>${hid?'???':k?G[k].name:P=='rand'?'?':'빈 자리'}</b>${!S.planOn&&P=='set'&&k?`<button type="button" class="sx" data-unpick="${i}" aria-label="${G[k].name} 빼기">×</button>`:''}</div>`}).join('')}</div>`;
   const full=S.plan.length>=N&&N>0;
   let body;
   if(over())body=`<div class="btns" style="margin-top:14px"><button type="button" id="champ">시상식 보기</button></div>`;
   else if(P!='one'&&S.planOn){const k=curPlan(),kn=k?G[k].name:'';
    body=`<div class="plan"><p class="ptitle">오늘의 플랜 <small>${cur+1} / ${S.plan.length}번째 게임</small></p>${slots}
-   <div class="btns"><button type="button" id="planNext" ${canStart()&&k&&okG(k)?'':'disabled'}>${k?`${cur+1}번째 게임: ${G[k].name} 시작`:'다음 게임'}</button><button class="ghost" type="button" id="planEdit">플랜 다시 짜기</button></div>
+   <div class="btns"><button type="button" id="planNext" ${canStart()&&k&&okG(k)?'':'disabled'}>${k?`${cur+1}번째 게임: ${G[k].name} 시작`:'다음 게임'}</button><button class="ghost" type="button" id="planEdit">플랜 다시 짜기</button></div>${S.plan.length-cur>1?'<p class="hint" style="margin:6px 0 0">👆 아직 안 한 게임을 누르면 그 게임을 먼저 할 수 있어요 · 한 게임은 ✓ 완료로 표시돼요</p>':''}
    ${k&&!okG(k)?`<p class="hint">${G[k].name}은(는) ${G[k].min}명 이상 필요해요. 플랜을 다시 짜 주세요.</p>`:''}</div>`}
   else if(P=='rand')body=`<div class="plan"><p class="ptitle">랜덤 플랜 <small>${N}판을 무작위로 뽑아요</small></p>${slots}
    <div class="btns"><button type="button" id="roll" ${canStart()?'':'disabled'}>${S.plan.length?'다시 뽑기':'랜덤 뽑기'}</button>${full?`<button type="button" id="planGo" class="gold" ${canStart()?'':'disabled'}>플랜 시작</button>`:''}</div>
@@ -3880,6 +3880,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#instB'))retur
 
 /* ---------- 이벤트 ---------- */
 $('#screen').addEventListener('click',e=>{
+ {const pj=e.target.closest('[data-pjump]');if(pj&&S.planOn&&S.view=='lobby'){const i=+pj.dataset.pjump,c0=S.round-S.planBase;if(i>c0&&S.plan[i]){[S.plan[c0],S.plan[i]]=[S.plan[i],S.plan[c0]];SFX.click();view('lobby');save()}return}}
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.game){SFX.click();const k=t.dataset.game;
   if(pm()=='set'&&!S.planOn){const i=S.plan.indexOf(k);if(i>=0)S.plan.splice(i,1);else if(S.plan.length<need())S.plan.push(k);else{SFX.no();return}view('lobby')}
