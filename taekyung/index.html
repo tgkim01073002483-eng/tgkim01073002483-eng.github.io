@@ -45,7 +45,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:
 .set select{width:auto;background:#160e28;color:#fbf7ff;border-color:#ffffff22}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:16px}
 .card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#ffffff10;color:#fbf7ff;padding:12px;border-radius:18px;box-shadow:inset 0 0 0 2px #ffffff12;font-weight:400}
-.card:hover:not(:disabled){background:#ffffff1c}
+@media (hover:hover) and (pointer:fine){.card:hover:not(:disabled){background:#ffffff1c}}
 .card svg{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px}
 .card b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:19px;line-height:1.15}
 .card small{color:#c9bde6;font-size:14px;line-height:1.4}
@@ -73,7 +73,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:
 .gridN svg{width:100%;height:100%;display:block}
 .nnh{width:min(520px,100%);overflow-x:auto}.nnh table{width:100%;border-collapse:collapse;font-size:13px}.nnh th,.nnh td{padding:4px 6px;text-align:center;border-bottom:1px solid #ffffff14}.nnh th{color:#a7a1b6;font-weight:600}.nnh td:first-child{text-align:left;color:#d9d6e2}.nnh td.g{color:#c8f53c}.nnh td.z{color:#8f879e;text-decoration:line-through}.nnh td.r{color:#ff6f59}.nnrv{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.nnrv div{display:grid;justify-items:center;min-width:74px;padding:8px 10px;border-radius:14px;background:#ffffff10;animation:pop .35s both}.nnrv b{font:400 34px 'Black Han Sans',sans-serif}.nnrv small{font-size:12px;color:#d9d6e2}.nnrv i{font-style:normal;font-size:12px;font-weight:800}.nnrv .ok{box-shadow:inset 0 0 0 2px #c8f53c}.nnrv .ok i{color:#c8f53c}.nnrv .dup{opacity:.75;box-shadow:inset 0 0 0 2px #ff6f5988}.nnrv .dup i,.nnrv .bad i{color:#ff6f59}.nnrv .bad{box-shadow:inset 0 0 0 2px #ff6f59}.nun{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(400px,100%)}
 .nun button{aspect-ratio:1;font:400 28px "Black Han Sans",sans-serif;background:#ffffff16;color:#fbf7ff;padding:0}
-.nun button:hover{background:var(--sun);color:#1f1535}
+@media (hover:hover) and (pointer:fine){.nun button:hover{background:var(--sun);color:#1f1535}}
 .gf{display:flex;gap:8px;width:min(280px,100%)}
 .gf input{text-align:center;font-size:22px;background:#160e28;color:#fbf7ff;border-color:#ffffff22}
 .gf button{flex:none}
@@ -526,7 +526,7 @@ button.gold{background:linear-gradient(180deg,#f3f4f8,#b9bfcc);color:#16131d}
 
 /* ---------- 검정 · 은색 · 붉은색 통일 ---------- */
 button{background:linear-gradient(180deg,#d42a3f,#8e1323);color:#fff}
-button:hover:not(:disabled){filter:brightness(1.1)}
+@media (hover:hover) and (pointer:fine){button:hover:not(:disabled){filter:brightness(1.1)}}
 button.ghost{background:transparent;color:var(--silver);box-shadow:inset 0 0 0 1.5px #cfd3dd55}
 button.gold{background:linear-gradient(180deg,#f6f7fa,#aab0bf);color:#16131d}
 .seg{background:#0b0910;box-shadow:inset 0 0 0 1px #ffffff1a;border-radius:12px}
@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.148 · 업데이트 148회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 148번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.149 · 업데이트 149회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 149번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.148 · 업데이트 148회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.149 · 업데이트 149회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
