@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.144 · 업데이트 144회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 144번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.145 · 업데이트 145회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 145번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.144 · 업데이트 144회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.145 · 업데이트 145회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -1711,11 +1711,10 @@ const exN=()=>{const d=['태경','유영','리호','리원','하나','두리'],n
 const G={
  nunchi:{how:{"intro": "남들이 뭘 고를지 읽는 눈치 싸움이에요. 크게 쓰고 싶지만 겹치면 꽝!", "steps": [["몰래 고르기", "폰을 돌려가며 각자 <b>1~10 중 숫자 하나</b>를 몰래 골라요. 다른 사람은 화면을 보지 마세요."], ["겹치면 꽝", "다른 사람과 <b>같은 숫자</b>를 고르면 그 사람들은 모두 <b>0점</b>이에요."], ["라운드 공개", "모두 고르면 <b>누가 몇을 골랐는지 공개</b>돼요. 안 겹친 사람은 <b>고른 숫자만큼 점수</b>! 다음 라운드엔 상대 패턴을 읽어 보세요."], ["우승", "정한 라운드(3·5라운드)를 다 하면 <b>점수 합계</b>로 순위! <b>🔥 5라운드는 4·5라운드, 3라운드는 마지막 라운드 점수 2배</b>라 끝까지 역전할 수 있어요."]], "ex": "예시) 태경 10, 유영 10, 리호 7, 리원 3 → 태경·유영은 겹쳐서 0점! 리호 +7점, 리원 +3점.", "tip": "꿀팁: 다들 10을 노릴 것 같다면, 9나 8이 오히려 안전할 수도!"},name:'눈치 게임',tmode:'팀 눈치',tm:'팀 눈치! 다른 팀과 겹치면 0점, 같은 팀끼리 겹치면 −3점! 팀 평균이 높은 팀이 승리.',min:2,sub:'남과 안 겹치는 큰 숫자 · 여러 라운드',desc:'1~10 중 하나를 몰래 고르세요. 안 겹치면 고른 숫자만큼 점수, 겹치면 0점! 라운드마다 누가 뭘 골랐는지 공개되니 패턴을 읽고 역이용하세요. 5라운드는 마지막 2라운드, 3라운드는 마지막 라운드가 2배. 합계가 가장 높은 사람이 우승.',unit:'점',hi:true,together:true,pre:'level',lvHint:'라운드가 많을수록 심리전이 깊어져요. 대회는 5라운드 추천!'},
  cube:{how:{"intro": "돌아가는 큐브 더미가 몇 개인지 먼저 맞히는 사람이 점수를 가져가요. 모두 한 화면을 같이 봐요.", "steps": [["난이도", "다음 화면에서 <b>어린이 · 성인 1~3단계</b> 중 하나를 골라요."], ["세기", "천천히 도는 큐브를 보고 개수를 세요. <b>안 보이는 아래와 뒤쪽도 꽉 차 있어요</b>."], ["먼저 누르기", "안 사람이 <b>자기 이름을 누르고 10초 안에</b> 숫자를 입력해요. 맞히면 <b>1점</b>!"], ["틀리면", "틀리면 그 문제는 <b>쉬어요</b>. 나머지 사람이 계속 도전해요."], ["순위", "누군가 <b>정답을 맞힌 문제가 3개</b>가 되면 끝! 맞힌 개수가 많은 사람이 1위예요. 아무도 못 맞힌 문제는 세지 않아요."]], "ex": "", "tip": "꿀팁: 한 층씩 세지 말고, 기둥 하나하나의 높이를 더해 보세요."},name:'큐브 세기',tmode:'팀 버저',tm:'팀 버저! 팀원 누구든 먼저 맞히면 우리 팀 점수. 팀원 점수를 모두 더한 합계가 높은 팀이 승리!',tsum:true,sub:'먼저 맞히는 사람이 1점',desc:'모두 한 화면을 보며 동시에 겨뤄요. 돌아가는 큐브 더미의 개수를 먼저 안 사람이 자기 이름을 누르고 10초 안에 답을 입력하세요. 맞히면 1점, 틀리면 그 문제는 쉬어요. 3문제.',unit:'점',hi:true,pre:'level',together:true},
- liar:{how:{"intro": "제시어를 모르는 라이어를 찾는 게임이에요. 3명 이상 필요하고, 6명 이상이면 라이어를 2명으로 할 수 있어요. 시작 전에 라이어 수와 주제를 골라요.", "steps": [["제시어 확인", "폰을 돌려가며 <b>제시어를 몰래 확인</b>해요. 라이어에게는 <b>주제만</b> 보여요."], ["차례대로 설명", "화면이 알려주는 순서대로 한 명씩 제시어를 <b>한마디로 설명</b>해요. 시간 제한은 없어요. <b>두 바퀴</b> 돈 뒤 자유 토론!"], ["몰래 투표", "토론이 끝나면 폰을 돌려 <b>라이어라고 생각하는 사람</b>에게 몰래 투표해요. 라이어가 2명이면 <b>2명</b>을 골라요."], ["마지막 기회", "라이어가 <b>모두</b> 지목되면, 라이어에게 <b>제시어를 맞힐 마지막 기회</b>를 줘요. 맞히면 라이어 역전승!"], ["순위", "<b>이긴 쪽</b>이 높은 순위를 받아요. 라이어가 한 명이라도 빠져나가면 라이어 승리예요."]], "ex": "", "tip": "꿀팁: 라이어는 앞사람 설명을 잘 듣고 제시어를 추리해 두세요."},name:'라이어 게임',sub:'한 명만 제시어를 몰라요',desc:'폰을 받으면 몰래 제시어를 확인하세요. 라이어에게는 주제만 보여요! 다른 사람은 화면을 보지 마세요.',unit:'',hi:true,noteOnly:true,min:3,secret:true,secretText:'제시어 확인 완료',after:'ltalk',afterLabel:'토론 시작',
+ liar:{how:{"intro": "제시어를 모르는 라이어를 찾는 게임이에요. 3명 이상 필요하고, 6명 이상이면 라이어를 2명으로 할 수 있어요. 시작 전에 라이어 수와 주제를 골라요.", "steps": [["제시어 확인", "폰을 돌려가며 <b>제시어를 몰래 확인</b>해요. 라이어에게는 <b>주제만</b> 보여요."], ["차례대로 설명", "화면이 알려주는 순서대로 한 명씩 제시어를 <b>한마디로 설명</b>해요. 시간 제한은 없어요. <b>두 바퀴</b> 돈 뒤 자유 토론!"], ["몰래 투표", "토론이 끝나면 폰을 돌려 <b>라이어라고 생각하는 사람</b>에게 몰래 투표해요. 라이어가 2명이면 <b>2명</b>을 골라요."], ["마지막 기회", "라이어가 <b>모두</b> 지목되면, 라이어에게 <b>제시어를 맞힐 마지막 기회</b>를 줘요. 맞히면 라이어 역전승!"], ["점수", "기본 <b>3판</b>, 판마다 라이어와 제시어가 바뀌어요. 시민이 이기면 시민 <b>+1</b> (라이어를 맞게 지목했으면 <b>+1</b> 더), 라이어가 빠져나가면 라이어 <b>+3</b>, 제시어로 역전하면 <b>+2</b>. 합계로 순위!"]], "ex": "", "tip": "꿀팁: 라이어는 앞사람 설명을 잘 듣고 제시어를 추리해 두세요."},name:'라이어 게임',sub:'한 명만 제시어를 몰라요',desc:'폰을 받으면 몰래 제시어를 확인하세요. 라이어에게는 주제만 보여요! 다른 사람은 화면을 보지 마세요.',unit:'',hi:true,noteOnly:true,min:3,secret:true,secretText:'제시어 확인 완료',after:'ltalk',afterLabel:'토론 시작',
   pre:'lset',
-  setup(){const all=liarTopics(),T=all.find(x=>x.t==S.ltopic)||all[rnd(all.length)],n=(S.lcount==2&&S.players.length>=6)?2:1,st=rnd(S.players.length);
-   S.lw={t:T.t,ws:T.w,w:T.w[rnd(T.w.length)],liars:liarPick(n),order:S.players.map((_,i)=>S.players[(st+i)%S.players.length]),si:0,phase:'turns',votes:{},pick:[],vi:0,st:'hand',opts:null,cnt:null,sum:''}},
-  settle(){S.summary=S.lw?.sum||'';if(S.lw){const h=(S.lhist=S.lhist||{});S.lw.liars.forEach(p=>h[p]=(h[p]||0)+1);S.llast=S.lw.liars.slice()}}},
+  setup(){S.lacc={};S.players.forEach(p=>S.lacc[p]=0);S.lri=0;S.lrec=[];S.lsums=[];S.lused=[];liarNext()},
+  settle(){S.summary=(S.lsums||[]).length>1?S.lsums.join('\n\n'):S.lw?.sum||''}},
  shop:{how:{"intro":"마트 장바구니를 다 같이 채우는 기억 릴레이예요. 한 화면을 같이 보고, 차례대로 물건을 하나씩 더 담아요.","steps":[["난이도","<b>쉬움 · 보통 · 어려움</b> 중에 골라요. 어려울수록 물건이 많고, <b>사과·풋사과</b>처럼 비슷한 물건이 섞여요. 시간 제한은 없으니 천천히 떠올려도 돼요."],["첫 사람","진열대에서 <b>아무 물건이나 하나</b> 눌러 장바구니에 담아요. 담은 물건 이름이 크게 나와요."],["다음 사람","<b>처음부터 담은 순서대로</b> 눌러요. 다 맞히면 <b>새 물건을 하나 더</b> 담고 넘겨요. 차례가 바뀔 때마다 <b>진열대 자리가 섞여요!</b>"],["어려움 모드","그림 없이 <b>이름만</b> 나오고, 물건을 <b>하나 누를 때마다</b> 자리가 다시 섞여요."],["순위","순서를 틀리면 <b>탈락</b>. 마지막까지 남은 사람이 1위예요."]],"ex":"","tip":"꿀팁: 이름을 이야기처럼 엮어서 외워 보세요. \"사과 들고 우유 마시며 라면 끓이기\"처럼요!"},name:'장보기 릴레이',tmode:'팀 릴레이',tm:'팀 릴레이! 팀원끼리 번갈아 이어 가고, 틀리면 그 팀 차례 끝. 다음 팀은 새로 시작해요. 더 길게 이은 팀이 승리! 시작 전 20초 작전 타임이 있고, 같은 것 연달아·같은 마디 그대로 반복은 금지예요.',min:2,sub:'담은 순서 외우고 하나 더 담기',desc:'한 화면을 다 같이 봐요. 차례가 오면 지금까지 장바구니에 담긴 물건을 처음부터 순서대로 누르고, 새 물건을 하나 더 담으세요. 진열대 자리는 계속 섞여요! 틀리면 탈락, 마지막 1인이 우승.',unit:'',hi:true,noteOnly:true,together:true,pre:'level'},
  circle:{how:{intro:'손가락 하나로 완벽한 원을 그려 보세요! 한 명씩 돌아가며 해요.',steps:[['기회','<b>2번 기회</b>면 더 좋은 기록이, <b>딱 한 번</b>이면 그 한 번이 기록이에요.'],['그리기','화면에 손가락을 대고 <b>한 번에 빙 둘러</b> 원을 그리고 떼요. 끝까지 한 바퀴를 그려야 해요.'],['채점','완벽한 원과 비교해서 <b>97.3%</b>처럼 점수가 나와요. 초록색은 정확, 빨간색은 삐뚤어진 부분이에요.'],['순위','점수가 가장 높은 사람이 1위예요.']],ex:'',tip:'꿀팁: 너무 빠르지도 느리지도 않게, 손목이 아니라 팔 전체로 그려 보세요.'},name:'완벽한 원 그리기',sub:'손가락으로 그린 원은 몇 %?',desc:'화면에 손가락으로 한 번에 원을 그려요. 완벽한 원과 비교해 97.3%처럼 점수가 나와요! 한 명씩 돌아가며. 1~8명.',unit:'%',hi:true,pre:'level',lvHint:'기회 수를 골라 주세요.'},
  color:{how:{intro:'잠깐 보여준 색을 기억해서 똑같이 만들어 보세요! 한 명씩 돌아가며 해요.',steps:[['난이도','<b>쉬움</b> 5초, <b>보통</b> 3초, <b>어려움</b>은 1.5초만 보여줘요.'],['기억하기','화면에 색 하나가 잠깐 보였다가 사라져요. 눈에 꼭 담아 두세요!'],['만들기','<b>색상 · 진하기 · 밝기</b> 조절바 3개로 기억한 색을 만들고 <b>결정</b>을 눌러요.'],['채점','원래 색과 비교해 <b>100점 만점</b>으로 점수가 나와요. 3색의 <b>평균 점수</b>가 높은 사람이 1위!']],ex:'',tip:'꿀팁: "주황에 가까운 빨강, 조금 어두움"처럼 말로 기억하면 훨씬 잘 맞아요.'},name:'색깔 기억 복원',sub:'잠깐 본 색을 똑같이 만들기',desc:'색이 3초 보였다 사라져요. 조절바로 기억한 색을 다시 만들면 원래 색과 비교해 점수가 나와요. 한 명씩 돌아가며. 1~8명.',unit:'점',hi:true,pre:'level',lvHint:'색을 보여주는 시간을 골라 주세요.'},
@@ -1771,20 +1770,34 @@ const BS=[
  {k:'가상',t:'우주선 산소',s:'고장 난 우주선, 산소가 빠듯하다. 다 같이 아껴 쓰면 구조선이 올 때까지 버틴다. 혼자 몰래 더 쓰면 혼자 편하게 숨 쉰다. 둘 이상 더 쓰면 경보가 울려 그 사람들이 탈출 캡슐 뒷자리로 밀린다.',c:'산소 아끼기',b:'몰래 더 쓰기'}
 ];
 const LW=[
- {t:'음식',w:['떡볶이','김치찌개','삼겹살','짜장면','초밥','피자','라면','비빔밥','치킨','냉면','김밥','햄버거']},
- {t:'장소',w:['학교','병원','공항','찜질방','놀이공원','편의점','도서관','해수욕장','영화관','노래방','캠핑장','지하철역']},
- {t:'직업',w:['의사','소방관','요리사','선생님','경찰','가수','택배기사','미용사','변호사','유튜버','농부','승무원']},
- {t:'동물',w:['강아지','고양이','코끼리','기린','펭귄','호랑이','토끼','상어','원숭이','판다','닭','문어']},
- {t:'물건',w:['우산','냉장고','칫솔','안경','휴대폰','베개','리모컨','자전거','시계','가위','거울','지갑']},
- {t:'운동·취미',w:['축구','야구','볼링','등산','수영','낚시','골프','요가','탁구','스키','당구','배드민턴']},
- {t:'회사생활',w:['회식','야근','연차','월급날','출장','회의실','엘리베이터','탕비실','사원증','명함','워크숍','보고서']},
- {t:'육아',w:['기저귀','유모차','젖병','어린이집','키즈카페','장난감','그림책','놀이터','이유식','카시트','낮잠','소아과']},
- {t:'가족 행사',w:['명절','제사','돌잔치','결혼식','칠순','가족여행','김장','성묘','세뱃돈','생일파티','졸업식','어버이날']},
- {t:'편의점',w:['삼각김밥','컵라면','도시락','바나나우유','아이스크림','택배','복권','담배','핫바','커피','과자','교통카드']},
- {t:'여행',w:['비행기','여권','캐리어','호텔','게스트하우스','렌터카','면세점','기념품','환전','유람선','케이블카','온천']},
- {t:'영화 장르',w:['공포','로맨스','액션','코미디','애니메이션','SF','스릴러','판타지','뮤지컬','다큐멘터리','전쟁','재난']},
- {t:'놀이공원',w:['롤러코스터','회전목마','관람차','범퍼카','바이킹','귀신의 집','솜사탕','퍼레이드','츄러스','머리띠','자이로드롭','후룸라이드']},
- {t:'학교생활',w:['급식','수학여행','체육대회','시험','교복','짝꿍','반장','방학','매점','운동장','졸업앨범','칠판']}
+ {t:'음식',w:["떡볶이", "김치찌개", "삼겹살", "짜장면", "초밥", "피자", "라면", "비빔밥", "치킨", "냉면", "김밥", "햄버거", "순대국", "갈비탕", "마라탕", "쌀국수", "돈가스", "족발", "보쌈", "부대찌개", "감자탕", "닭갈비", "칼국수", "파스타", "곱창", "회", "만두", "짬뽕", "샤브샤브", "떡국"]},
+ {t:'장소',w:["학교", "병원", "공항", "찜질방", "놀이공원", "편의점", "도서관", "해수욕장", "영화관", "노래방", "캠핑장", "지하철역", "PC방", "사우나", "동물원", "수족관", "백화점", "시장", "교회", "은행", "우체국", "미용실", "헬스장", "볼링장", "스키장", "경찰서", "법원", "주차장", "휴게소"]},
+ {t:'직업',w:["의사", "소방관", "요리사", "선생님", "경찰", "가수", "택배기사", "미용사", "변호사", "유튜버", "농부", "승무원", "간호사", "군인", "판사", "기자", "아나운서", "배우", "개그맨", "바리스타", "목수", "조종사", "마술사", "프로게이머", "사진작가", "치과의사", "수의사", "웹툰작가", "은행원", "버스기사"]},
+ {t:'동물',w:["강아지", "고양이", "코끼리", "기린", "펭귄", "호랑이", "토끼", "상어", "원숭이", "판다", "닭", "문어", "사자", "곰", "여우", "늑대", "독수리", "앵무새", "거북이", "악어", "낙타", "하마", "고래", "돌고래", "다람쥐", "고슴도치", "뱀", "개구리", "캥거루", "얼룩말"]},
+ {t:'물건',w:["우산", "냉장고", "칫솔", "안경", "휴대폰", "베개", "리모컨", "자전거", "시계", "가위", "거울", "지갑", "드라이기", "전자레인지", "선풍기", "에어컨", "이어폰", "충전기", "손톱깎이", "우비", "텀블러", "수건", "빗", "볼펜", "달력", "열쇠", "마스크", "슬리퍼", "지우개", "라이터"]},
+ {t:'운동·취미',w:["축구", "야구", "볼링", "등산", "수영", "낚시", "골프", "요가", "탁구", "스키", "당구", "배드민턴", "테니스", "농구", "배구", "클라이밍", "필라테스", "서핑", "마라톤", "복싱", "태권도", "자전거", "캠핑", "뜨개질", "독서", "요리", "사진", "게임", "바둑", "노래"]},
+ {t:'회사생활',w:["회식", "야근", "연차", "월급날", "출장", "회의실", "엘리베이터", "탕비실", "사원증", "명함", "워크숍", "보고서", "부장님", "신입사원", "퇴근", "출근", "결재", "메신저", "승진", "연봉협상", "송년회", "단톡방", "재택근무", "점심시간", "커피", "프린터", "반차", "정장", "인사평가", "퇴사"]},
+ {t:'육아',w:["기저귀", "유모차", "젖병", "어린이집", "키즈카페", "장난감", "그림책", "놀이터", "이유식", "카시트", "낮잠", "소아과", "분유", "공갈젖꼭지", "보행기", "아기띠", "예방접종", "학습지", "태권도장", "피아노학원", "받아쓰기", "운동회", "소풍", "문화센터", "동요", "레고", "색칠공부", "기저귀가방", "체온계", "물티슈"]},
+ {t:'가족 행사',w:["명절", "제사", "돌잔치", "결혼식", "칠순", "가족여행", "김장", "성묘", "세뱃돈", "생일파티", "졸업식", "어버이날", "입학식", "집들이", "환갑", "상견례", "신혼여행", "백일", "크리스마스", "추석", "설날", "어린이날", "결혼기념일", "가족사진", "회갑", "송편", "윷놀이", "차례", "용돈", "장례식"]},
+ {t:'편의점',w:["삼각김밥", "컵라면", "도시락", "바나나우유", "아이스크림", "택배", "복권", "담배", "핫바", "커피", "과자", "교통카드", "맥주", "소주", "생수", "껌", "샌드위치", "즉석밥", "우유", "계란", "휴지", "컵얼음", "에너지음료", "초콜릿", "젤리", "숙취해소제", "우산", "건전지", "반창고", "1+1"]},
+ {t:'여행',w:["비행기", "여권", "캐리어", "호텔", "게스트하우스", "렌터카", "면세점", "기념품", "환전", "유람선", "케이블카", "온천", "리조트", "기차", "고속버스", "배낭", "지도", "가이드", "셀카봉", "선크림", "수영장", "야경", "맛집", "펜션", "글램핑", "시차", "비자", "공항버스", "마사지", "수영복"]},
+ {t:'영화 장르',w:["공포", "로맨스", "액션", "코미디", "애니메이션", "SF", "스릴러", "판타지", "뮤지컬", "다큐멘터리", "전쟁", "재난", "좀비", "범죄", "첩보", "무협", "사극", "히어로", "청춘", "가족", "스포츠", "법정", "미스터리", "서부극", "괴수", "타임루프", "오컬트", "음악", "하이스트", "로드무비"]},
+ {t:'놀이공원',w:["롤러코스터", "회전목마", "관람차", "범퍼카", "바이킹", "귀신의 집", "솜사탕", "퍼레이드", "츄러스", "머리띠", "자이로드롭", "후룸라이드", "매표소", "자유이용권", "불꽃놀이", "인형탈", "풍선", "줄서기", "회전컵", "4D영화", "핫도그", "팝콘", "마스코트", "야간개장", "기념품샵"]},
+ {t:'학교생활',w:["급식", "수학여행", "체육대회", "시험", "교복", "짝꿍", "반장", "방학", "매점", "운동장", "졸업앨범", "칠판", "숙제", "지각", "쉬는시간", "담임선생님", "생활기록부", "수능", "야자", "소풍", "사물함", "실내화", "축제", "동아리", "전학생", "조회", "청소당번", "반창회", "출석부", "가정통신문"]},
+ {t:'과일·채소',w:["사과", "배", "수박", "딸기", "포도", "바나나", "귤", "복숭아", "참외", "키위", "망고", "체리", "블루베리", "감", "석류", "파인애플", "레몬", "자몽", "두리안", "토마토", "오이", "당근", "감자", "고구마", "양파", "마늘", "대파", "브로콜리", "가지", "옥수수"]},
+ {t:'나라·도시',w:["미국", "일본", "중국", "프랑스", "영국", "이탈리아", "스페인", "독일", "호주", "캐나다", "베트남", "태국", "필리핀", "인도", "이집트", "브라질", "멕시코", "러시아", "스위스", "뉴욕", "파리", "런던", "도쿄", "오사카", "방콕", "다낭", "하와이", "괌", "제주도", "부산"]},
+ {t:'브랜드',w:["삼성", "애플", "나이키", "아디다스", "스타벅스", "맥도날드", "코카콜라", "이케아", "다이소", "쿠팡", "배달의민족", "카카오", "네이버", "넷플릭스", "유튜브", "현대", "기아", "LG", "롯데", "코스트코", "올리브영", "유니클로", "무신사", "샤넬", "구찌", "레고", "디즈니", "테슬라", "BMW", "배스킨라빈스"]},
+ {t:'가전·가구',w:["TV", "세탁기", "건조기", "식기세척기", "로봇청소기", "청소기", "공기청정기", "정수기", "에어프라이어", "밥솥", "커피머신", "안마의자", "소파", "침대", "식탁", "책상", "옷장", "서랍장", "화장대", "신발장", "책장", "의자", "커튼", "블라인드", "전기장판", "가습기", "제습기", "다리미", "믹서기", "토스터"]},
+ {t:'신체·건강',w:["감기", "두통", "허리디스크", "비염", "무좀", "다이어트", "건강검진", "영양제", "혈압", "탈모", "불면증", "근육통", "치과", "안과", "한의원", "침", "물리치료", "엑스레이", "내시경", "깁스", "링거", "반창고", "소화제", "진통제", "파스", "마스크팩", "스트레칭", "숙취", "체중계", "만보기"]},
+ {t:'연애·결혼',w:["소개팅", "첫데이트", "고백", "커플링", "기념일", "프러포즈", "상견례", "청첩장", "웨딩드레스", "부케", "신혼집", "신혼여행", "축의금", "사회자", "주례", "웨딩촬영", "꽃다발", "이별", "재회", "썸", "밀당", "짝사랑", "장거리연애", "데이트통장", "커플티", "결혼반지", "혼수", "웨딩홀", "폐백", "집들이"]},
+ {t:'명절·계절',w:["설날", "추석", "크리스마스", "할로윈", "밸런타인데이", "화이트데이", "빼빼로데이", "어린이날", "광복절", "한글날", "첫눈", "장마", "폭염", "단풍", "벚꽃", "해돋이", "송년회", "신년회", "대보름", "동지", "팥죽", "떡국", "송편", "눈사람", "썰매", "물놀이", "휴가", "개학", "김장", "봄소풍"]},
+ {t:'탈것',w:["버스", "택시", "지하철", "기차", "KTX", "비행기", "헬리콥터", "배", "요트", "잠수함", "오토바이", "자전거", "킥보드", "트럭", "구급차", "소방차", "경찰차", "레미콘", "포크레인", "캠핑카", "리무진", "열기구", "케이블카", "모노레일", "마차", "스쿨버스", "셔틀버스", "견인차", "경운기", "로켓"]},
+ {t:'음료·술',w:["커피", "라떼", "녹차", "홍차", "콜라", "사이다", "주스", "우유", "두유", "식혜", "수정과", "맥주", "소주", "막걸리", "와인", "위스키", "하이볼", "칵테일", "샴페인", "사케", "보드카", "데킬라", "에너지음료", "이온음료", "탄산수", "버블티", "스무디", "핫초코", "아메리카노", "요구르트"]},
+ {t:'집안일',w:["설거지", "빨래", "청소기", "걸레질", "분리수거", "음식물쓰레기", "이불빨래", "다림질", "장보기", "요리", "화장실 청소", "창문 닦기", "옷 정리", "냉장고 정리", "화분 물주기", "반찬 만들기", "빨래 개기", "베란다 청소", "강아지 산책", "전구 갈기", "대청소", "이사"]},
+ {t:'스포츠 용품',w:["축구공", "야구 글러브", "야구 배트", "골프채", "테니스 라켓", "셔틀콕", "볼링공", "수영모", "물안경", "스키", "스노보드", "헬멧", "줄넘기", "아령", "요가매트", "러닝머신", "훌라후프", "탁구채", "농구공", "호루라기", "등산스틱", "낚싯대", "트로피"]},
+ {t:'TV·예능',w:["뉴스", "드라마", "오디션", "연애 리얼리티", "먹방", "여행 프로", "요리 대결", "퀴즈쇼", "토크쇼", "서바이벌", "시트콤", "다큐", "홈쇼핑", "일기예보", "스포츠 중계", "음악방송", "몰래카메라", "시상식", "아침드라마", "사극", "육아 예능", "관찰 예능"]},
+ {t:'캠핑',w:["텐트", "타프", "침낭", "랜턴", "버너", "코펠", "바비큐", "숯", "장작", "불멍", "마시멜로", "캠핑의자", "아이스박스", "해먹", "모기향", "손전등", "등산화", "화로대", "매트", "캠핑카", "글램핑", "오토캠핑", "계곡", "모닥불", "별보기", "라면", "삼겹살", "텐트팩", "망치", "쿨러"]},
+ {t:'바다',w:["파도", "모래사장", "조개", "갈매기", "등대", "서핑", "튜브", "파라솔", "선크림", "수영복", "해파리", "불가사리", "게", "오징어", "고래", "돌고래", "요트", "유람선", "방파제", "해녀", "회센터", "해수욕장", "모래성", "스노클링", "구명조끼", "썰물", "밀물", "일출", "바다낚시", "해변"]}
 ];
 const liarTopics=()=>[...LW,...(S.ltopics||[]).map(x=>({...x,mine:1}))];
 const SNAPC=[{n:'빨강',c:'#ff5a4e'},{n:'파랑',c:'#4aa8ff'},{n:'노랑',c:'#ffd23f'},{n:'초록',c:'#4fd17a'},{n:'보라',c:'#b27cff'}];
@@ -2107,7 +2120,7 @@ const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const every=(f,ms)=>timers.push(setInterval(f,ms));
 const clearAll=()=>{timers.forEach(id=>{clearTimeout(id);clearInterval(id)});timers=[];keyH=null;if(spin){spin();spin=null}};
 
-const KEEP=['opTick','cup','gdlevel','tblevel','hmlevel','pwOrder','lite','tseed','nameHist','power','sex','crlevel','cmlevel','eylevel','voFx','musLoop','musGv','tab','lhist','llast','sulevel','pres','musOff','tnlevel','stlevel','hllevel','lmlevel','iplevel','undo','sedit','hc','fav','hide','gedit','showHid','seen','stats','sd','sdWin','sdFail','fx','fxFor','mv','lastMult','snlevel','cklevel','cllevel','mllevel','shlevel','sptlevel','nteams','voice','rplevel','bflevel','duel','dTarget','dsel','slay','splevel','bxlevel','nmlevel','practice','tsel','tpick','tchg','tour','tourM','tpool','tthird','tall3','nnlevel','bgmOff','bgmName','eqlevel','nxlevel','gview','tlevel','blevel','bomb','lcount','ltopic','ltopics','slevel','hidePlan','pick','plan','planOn','planBase','hist','btalk','bcat','liars','level','rmode','players','team','totals','teamWins','mode','rounds','round','log','pens','muted'];
+const KEEP=['opTick','cup','gdlevel','tblevel','hmlevel','pwOrder','lite','tseed','nameHist','power','sex','crlevel','cmlevel','eylevel','voFx','musLoop','musGv','tab','lhist','llast','sulevel','pres','musOff','tnlevel','stlevel','hllevel','lmlevel','iplevel','undo','sedit','hc','fav','hide','gedit','showHid','seen','stats','sd','sdWin','sdFail','fx','fxFor','mv','lastMult','snlevel','cklevel','cllevel','mllevel','shlevel','sptlevel','nteams','voice','rplevel','bflevel','duel','dTarget','dsel','slay','splevel','bxlevel','nmlevel','practice','tsel','tpick','tchg','tour','tourM','tpool','tthird','tall3','nnlevel','lrounds','bgmOff','bgmName','eqlevel','nxlevel','gview','tlevel','blevel','bomb','lcount','ltopic','ltopics','slevel','hidePlan','pick','plan','planOn','planBase','hist','btalk','bcat','liars','level','rmode','players','team','totals','teamWins','mode','rounds','round','log','pens','muted'];
 const save=()=>{try{localStorage.setItem('tkplan',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}try{navSync()}catch(e){}};
 const status=t=>$('#status').textContent=t;
 const over=()=>S.rounds>0&&S.round>=S.rounds||!!(S.cup&&S.cup.cur=='final'&&S.mode=='team'&&S.planOn&&Object.values(S.teamWins||{}).some(v=>v>=3));
@@ -2770,6 +2783,7 @@ function draw(){
   status('라이어 게임 · 설정');const all=liarTopics(),six=S.players.length>=6,lc=(S.lcount==2&&six)?2:1;
   sc.innerHTML=`<div class="center lset" style="gap:14px"><h2 style="font-size:30px">라이어 게임 설정</h2>
   <div class="lrow"><p class="ptitle">라이어 수</p><div class="seg"><button type="button" data-lc="1" class="${lc==1?'on':''}">1명</button><button type="button" data-lc="2" class="${lc==2?'on':''}" ${six?'':'disabled'}>2명${six?'':' (6명 이상)'}</button></div></div>
+  <div class="lrow"><p class="ptitle">판 수</p><div class="seg">${[1,3,5].map(n=>`<button type="button" data-lr="${n}" class="${(S.lrounds||3)==n?'on':''}">${n}판${n==3?' ⭐':''}</button>`).join('')}</div><p class="hint" style="margin:4px 0 0">판마다 라이어·제시어가 바뀌고 점수가 쌓여요 · 시민 승리 +1 (라이어 맞게 지목 +1) · 라이어 탈출 +3 · 역전 +2</p></div>
   <div class="lrow"><p class="ptitle">주제</p><div class="chips"><button type="button" data-lt="" class="${!S.ltopic||!all.some(x=>x.t==S.ltopic)?'on':''}">랜덤</button>${all.map(x=>`<button type="button" data-lt="${esc(x.t)}" class="${S.ltopic==x.t?'on':''}">${x.mine?'★ ':''}${esc(x.t)}</button>`).join('')}</div></div>
   <details class="lmine" ${S.lopen?'open':''}><summary>우리끼리 주제 만들기 ${(S.ltopics||[]).length?`· ${(S.ltopics||[]).length}개`:''}</summary>
    <div class="lform"><input id="ltName" maxlength="12" placeholder="주제 이름 (예: 우리 동네 맛집)" autocomplete="off"><textarea id="ltWords" rows="2" placeholder="제시어를 쉼표로 구분해서 4개 이상 (예: 김밥천국, 할매국수, 순대집, 빵집)"></textarea><button type="button" id="ltAdd">주제 추가</button><p class="hint" id="ltMsg" style="margin:0"></p></div>
@@ -2795,6 +2809,13 @@ function draw(){
   status('라이어 게임 · 투표');const L=S.lw,voter=S.players[L.vi],need=L.liars.length;
   sc.innerHTML=L.st=='hand'?`<div class="center"><div class="dots">${S.players.map((p,i)=>`<span class="${i==L.vi?'on':i<L.vi?'ok':''}">${esc(p)}</span>`).join('')}</div><h2 class="big">${esc(voter)}의 투표</h2><p style="margin:0;color:#c9bde6">폰을 ${esc(voter)}에게 주세요. 다른 사람은 보지 마세요!</p><button type="button" id="lvGo">몰래 투표하기</button></div>`
   :`<div class="center"><p class="hint">${esc(voter)}의 투표</p><h2 style="font-size:30px">라이어는 누구?${need>1?' <small style="font-size:18px">(2명 고르기)</small>':''}</h2><div class="buzz">${S.players.map((p,i)=>p==voter?'':`<button type="button" data-vt="${i}" class="${L.pick.includes(i)?'picked':''}"><span>${esc(p)}</span>${L.pick.includes(i)?'<small>선택됨</small>':''}</button>`).join('')}</div>${need>1?`<button type="button" id="vtOk" ${L.pick.length==2?'':'disabled'}>${L.pick.length}/2 · 투표하기</button>`:''}</div>`;
+ }else if(S.view=='lrnd'){
+  const L=S.lw,RN=S.lrounds||3,i=S.lri,acc=S.lacc,win=L.res=='caught';status(`라이어 게임 · ${i}/${RN}판 끝`);
+  const ord=[...S.players].sort((a,b)=>acc[b]-acc[a]);
+  sc.innerHTML=`<div class="center"><p class="tdk">ROUND ${i} / ${RN}</p><h2 class="big" style="color:${win?'#c8f53c':'#ff6f59'}">${win?'시민 승리!':L.res=='steal'?'라이어 역전승!':'라이어 승리!'}</h2>
+  <p style="margin:0;color:#c9bde6">주제 <b>${esc(L.t)}</b> · 제시어 <b style="color:#ffd23f">${esc(L.w)}</b> · 라이어 <b style="color:#ff6f59">${L.liars.map(esc).join(', ')}</b></p>
+  <div class="nnh"><table><tr><th></th><th>이번 판</th><th>합계</th></tr>${ord.map(p=>`<tr><td>${esc(p)}${L.liars.includes(p)?' 🕵️':''}</td><td class="${L.pt[p]>0?'g':'z'}" style="text-decoration:none">${L.pt[p]>0?'+'+L.pt[p]:'0'}</td><td><b>${acc[p]}</b></td></tr>`).join('')}</table></div>
+  <div class="btns"><button type="button" class="gold" id="lRnd">${i+1}판 시작 (새 라이어·새 제시어)</button></div></div>`;
  }else if(S.view=='lguess'){
   status('라이어 게임 · 마지막 기회');const L=S.lw,ln=L.liars.map(esc).join(', ');
   if(!L.opts)L.opts=shuffle([L.w,...shuffle(L.ws.filter(x=>x!=L.w)).slice(0,7)]);
@@ -2912,12 +2933,19 @@ function rank(){
 
 function drawPen(){return S.pens.length?S.pens[rnd(S.pens.length)]:'벌칙 없음. 오늘은 봐준다'}
 
+function liarNext(){const all=liarTopics(),fix=all.find(x=>x.t==S.ltopic),used=S.lused||(S.lused=[]),c0=all.filter(x=>!used.some(u=>u.t==x.t)),cand=c0.length?c0:all,T=fix||cand[rnd(cand.length)],w0=T.w.filter(w=>!used.some(u=>u.w==w)),ws=w0.length?w0:T.w,n=(S.lcount==2&&S.players.length>=6)?2:1,st=rnd(S.players.length),W=ws[rnd(ws.length)];used.push({t:T.t,w:W});
+ S.lw={t:T.t,ws:T.w,w:W,liars:liarPick(n),order:S.players.map((_,i)=>S.players[(st+i)%S.players.length]),si:0,phase:'turns',votes:{},pick:[],vi:0,st:'hand',opts:null,cnt:null,sum:''}}
 function liarEnd(res){
- const L=S.lw,lw=res!='caught';L.res=res;
- S.players.forEach(p=>{const isL=L.liars.includes(p);S.results[p]=isL?(lw?1:0):(lw?0:1);S.note[p]=isL?'라이어':'시민'});
+ const L=S.lw,lw=res!='caught',RN=S.lrounds||3,acc=S.lacc||(S.lacc={}),pt={};L.res=res;
+ {const h=(S.lhist=S.lhist||{});L.liars.forEach(p=>h[p]=(h[p]||0)+1);S.llast=L.liars.slice()}
+ S.players.forEach(p=>{const isL=L.liars.includes(p),hit=(L.votes?.[p]||[]).some(v=>L.liars.includes(v));pt[p]=isL?(res=='steal'?2:lw?3:0):(lw?0:1+(hit?1:0));acc[p]=(acc[p]||0)+pt[p]});
  const vs=Object.entries(L.cnt||{}).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`${p} ${c}표`).join(', ');
  const two=L.liars.length>1;
- L.sum=[`제시어: ${L.w} · 라이어: ${L.liars.join(', ')}`,`투표: ${vs}`,{caught:`라이어 ${two?'모두 ':''}검거, 제시어도 못 맞힘! 시민 승리`,steal:'라이어 검거됐지만 제시어를 맞혀 역전승!',wrong:two?'라이어가 빠져나갔어요! 라이어 승리':'엉뚱한 사람을 지목! 라이어 승리',tie:'표가 갈렸어요! 라이어 승리'}[res]].join('\n');
+ L.sum=[(RN>1?`[${(S.lri||0)+1}판] `:'')+`주제: ${L.t} · 제시어: ${L.w} · 라이어: ${L.liars.join(', ')}`,`투표: ${vs}`,{caught:`라이어 ${two?'모두 ':''}검거, 제시어도 못 맞힘! 시민 승리`,steal:'라이어 검거됐지만 제시어를 맞혀 역전승!',wrong:two?'라이어가 빠져나갔어요! 라이어 승리':'엉뚱한 사람을 지목! 라이어 승리',tie:'표가 갈렸어요! 라이어 승리'}[res]].join('\n');
+ (S.lsums=S.lsums||[]).push(L.sum);L.pt=pt;
+ if(RN>1&&(S.lri||0)<RN-1){(S.lrec=S.lrec||[]).push(L.liars.slice());S.lri=(S.lri||0)+1;res=='caught'?SFX.ok():SFX.no();view('lrnd');save();return}
+ S.players.forEach(p=>{const isL=L.liars.includes(p);if(RN>1){S.results[p]=acc[p];S.note[p]=`${acc[p]}점 · 라이어 ${(S.lsums||[]).filter((x,k)=>0).length||''}`.replace(/ · 라이어 $/,'')}else{S.results[p]=isL?(lw?1:0):(lw?0:1);S.note[p]=isL?'라이어':'시민'}});
+ if(RN>1){const lc={};(S.lused||[]);S.players.forEach(p=>lc[p]=0);(S.lrec||[]).forEach(x=>x.forEach(p=>lc[p]++));L.liars.forEach(p=>lc[p]++);S.players.forEach(p=>S.note[p]=`${acc[p]}점${lc[p]?` · 라이어 ${lc[p]}번`:''}`);S.lrec=[]}
  res=='caught'?SFX.ok():SFX.no();finish();
 }
 const isFinalR=()=>!(S.cup&&S.cup.cur=='final')&&!S.single&&!S.tourM&&!S.practice&&!S.sd&&S.rounds>0&&S.round==S.rounds-1;
@@ -3905,7 +3933,9 @@ $('#screen').addEventListener('click',e=>{
  else if(t.dataset.bd){SFX.click();S.bomb.d=t.dataset.bd;draw();save()}
  else if(t.dataset.bn){SFX.click();S.bomb.n=+t.dataset.bn;draw();save()}
  else if(t.id=='bStart'){SFX.go();view('count')}
+ else if(t.dataset.lr!=null){SFX.click();S.lrounds=+t.dataset.lr;draw();save()}
  else if(t.id=='lStart'){SFX.go();G.liar.setup();S.turn=0;view('intro')}
+ else if(t.id=='lRnd'){SFX.go();liarNext();S.turn=0;S.results={};S.note={};view('intro')}
  else if(t.dataset.lg!=null){SFX.click();liarEnd(S.lw.opts[+t.dataset.lg]==S.lw.w?'steal':'caught')}
  else if(t.id=='talkEnd'){SFX.go();view('declare')}
  else if(t.dataset.dp!=null){SFX.click();S.decl[S.players[+t.dataset.dp]]=t.dataset.dv;draw()}
@@ -4032,7 +4062,7 @@ const start=data=>{
  if(S.sd&&!['play','count','intro','turn','how','howq','level','fx'].includes(S.view))sdRestore();
  if(S.view=='fx')S.view=(S.fx&&S.fx.tg)||'lobby';
  if(S.duel&&['lobby','dpick'].includes(S.view))duelRestore();
- if(S.tourM&&!['play','count','intro','turn','how','level','bset','lset','talk','declare','ltalk','lvote','lguess'].includes(S.view))S.tourM=null;if(S.tour&&!S.tourM&&S.tour.all)tourRestore(S.players.length<S.tour.all.length&&S.players.every(p=>S.tour.all.includes(p)));
+ if(S.tourM&&!['play','count','intro','turn','how','level','bset','lset','talk','declare','ltalk','lvote','lguess','lrnd'].includes(S.view))S.tourM=null;if(S.tour&&!S.tourM&&S.tour.all)tourRestore(S.players.length<S.tour.all.length&&S.players.every(p=>S.tour.all.includes(p)));
  if(S.view=='power'||!G[S.game]&&S.view!='lobby')S.view='lobby';
  if(!CUBE[S.level])S.level=0;S.plan=(S.plan||[]).filter(k=>G[k]);if(S.game&&!G[S.game]){S.game=null;S.view='lobby'}
  if(S.game=='betray'&&G.betray&&S.view!='lobby'&&!S.bs)G.betray.setup();
