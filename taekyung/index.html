@@ -1082,9 +1082,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.153 · 업데이트 153회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 153번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.154 · 업데이트 154회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 154번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.153 · 업데이트 153회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.154 · 업데이트 154회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -3778,9 +3778,9 @@ const cupPreLv=k=>{if(!cupPre()||!LVS[k])return null;for(const x of ['solo','cou
 const cupPreTour=key=>{const T=S.tour;if(!cupPre()||!T)return null;const L=key=='F'?CUPSET.f:key=='3'?CUPSET.t3:(T.R-1-(+key))==1?CUPSET.s:(T.R-1-(+key))==2?CUPSET.q:null;return L?L.map(x=>x[0]):null};
 const cupPreList=L=>L.map(x=>G[x[0]].name+(x[1]?`(${x[1]})`:'')).join(' · ');
 const CUPE=[['solo','🎉 개인전 리그','다 같이 5판 · 마지막 판 승점 2배'],['couple','👫 부부 팀전','2:2:2 세 팀 · 5판 · 팀 점수 합산'],['tour','🏆 토너먼트','1:1 · 3세트 · 전투력 시드 · 3·4위전'],['final','⚔️ 남녀 결승','3:3 · 밴픽 · 5판 3선승']];
-const CUPP={solo:['3만 원','2만 원','1만 원'],couple:['🥩 소고기','🥜 견과류·원두','🍪 과자 박스'],tour:['3만 원','2만 원','1만 원'],final:['🏖️ 1박 2일 자유부인·자유남편권']};
+const CUPP={solo:['3만 원','2만 원','1만 원'],couple:['🛒 접이식 쇼핑카트','🩴 부부 커플 실내화','🪥 와이드 칫솔세트 + 다음날 아침 설거지'],tour:['3만 원','2만 원','1만 원'],final:['🏖️ 1박 2일 자유부인·자유남편권']};
 const tNm=t=>S.cup&&S.cup.cur=='final'&&S.mode=='team'?(t=='A'?'👨 남자팀':'👩 여자팀'):'팀 '+t;
-function cupD(){const c=S.cup=S.cup||{};c.pz=c.pz||JSON.parse(JSON.stringify(CUPP));Object.keys(CUPP).forEach(k=>{if(!c.pz[k])c.pz[k]=CUPP[k].slice()});c.res=c.res||{};c.cp=c.cp||{};c.sx=c.sx||{};
+function cupD(){const c=S.cup=S.cup||{};c.pz=c.pz||JSON.parse(JSON.stringify(CUPP));if(c.pz.couple&&c.pz.couple.join()=='🥩 소고기,🥜 견과류·원두,🍪 과자 박스')c.pz.couple=CUPP.couple.slice();Object.keys(CUPP).forEach(k=>{if(!c.pz[k])c.pz[k]=CUPP[k].slice()});c.res=c.res||{};c.cp=c.cp||{};c.sx=c.sx||{};
  S.players.forEach((p,i)=>{if(!c.sx[p]){const x=pwSex(p,(S.power||{})[p]);if(x)c.sx[p]=x}if(!c.cp[p])c.cp[p]='ABC'[Math.min(2,Math.floor(i/2))]});return c}
 const cupMsg=m=>{const e=$('#cupMsg');if(e){e.textContent=m;e.hidden=!m;if(m)SFX.no()}};
 function cupRes(k){const c=S.cup,rs=c&&c.res[k];if(!rs)return '';return rs.map(r=>`<span>${['','🥇','🥈','🥉'][r.n]||r.n+'위'} ${r.t?`<em>${esc(k=='final'?(r.t=='A'?'남자팀':'여자팀'):r.t+'팀')}</em> `:''}${r.p.map(esc).join('·')}${c.pz[k][r.n-1]?` <small>→ ${esc(c.pz[k][r.n-1])}</small>`:''}</span>`).join('')}
@@ -3809,7 +3809,7 @@ function cupPaint(){const c=cupD(),B=$('#cupBody'),P=S.players;if(!B)return;
  B.innerHTML=`<p class="cupin">이벤트를 순서대로 진행해요. 시작하면 점수판이 <b>새 매치</b>로 바뀌고, 결과와 상품은 여기 대회표에 남아요. 상품 칸은 눌러서 고칠 수 있어요.</p><p class="cupmsg" id="cupMsg" hidden></p>
  <div class="cuppre ${c.preset!==false?'on':''}"><button type="button" data-cpre="1"><b>📋 ${CUPSET.name}</b><span>${c.preset!==false?'켜짐 · 시작하면 게임·난이도가 자동으로 들어가요':'꺼짐 · 게임을 직접 골라요'}</span><i>${c.preset!==false?'ON':'OFF'}</i></button></div>
  ${CUPE.map(([k,t,d],i)=>`<div class="cupev ${c.cur==k?'on':''} ${c.res[k]?'done':''}"><div class="cuph"><b>${i+1}. ${t}</b>${c.res[k]?'<i class="ok">완료</i>':c.cur==k?'<i class="now">진행 중</i>':''}<small>${d}</small>${c.preset!==false?`<small class="cuppl">📋 ${k=='solo'?cupPreList(CUPSET.solo)+' · 라이어 3판':k=='couple'?cupPreList(CUPSET.couple):k=='tour'?`8강 ${cupPreList(CUPSET.q)}<br>4강 ${cupPreList(CUPSET.s)}<br>3·4위전 ${cupPreList(CUPSET.t3)}<br>결승 ${cupPreList(CUPSET.f)}`:'밴픽으로 직접 골라요'}</small>`:''}</div>
-  <div class="cupz">${c.pz[k].map((z,j)=>`<label><span>${k=='final'?'🏆':['🥇','🥈','🥉'][j]}</span><input type="text" data-cpz="${k}:${j}" value="${esc(z)}" maxlength="24" autocomplete="off" aria-label="${t} ${j+1}위 상품"></label>`).join('')}</div>
+  <div class="cupz">${c.pz[k].map((z,j)=>`<label><span>${k=='final'?'🏆':['🥇','🥈','🥉'][j]}</span><input type="text" data-cpz="${k}:${j}" value="${esc(z)}" maxlength="32" autocomplete="off" aria-label="${t} ${j+1}위 상품"></label>`).join('')}</div>
   ${c.res[k]?`<div class="cuprs">${cupRes(k)}</div>`:''}<button type="button" class="${c.res[k]?'ghost':c.cur==k?'':'gold'}" data-cupgo="${k}">${c.res[k]?'↺ 다시 하기':c.cur==k?'▶ 이어서 하기':'▶ 시작'}</button>${c.cur==k&&!c.res[k]?`<button type="button" class="ghost" data-cupcancel="${k}">✕ 이 이벤트 취소</button>`:''}</div>`).join('')}
  <div class="cupt"><h4>👥 팀 정하기</h4><p class="hint" style="margin:0">부부 팀은 같은 글자로, 남녀 결승은 성별로 자동으로 나눠요.</p>${P.map(p=>`<div class="cuprow"><b>${esc(p)}</b><div class="seg">${['A','B','C'].map(t=>`<button type="button" data-ccp="${esc(p)}|${t}" class="${c.cp[p]==t?'on':''}">${t}</button>`).join('')}</div><div class="seg">${[['m','👨'],['f','👩']].map(([v,l])=>`<button type="button" data-csx="${esc(p)}|${v}" class="${c.sx[p]==v?'on':''}" aria-label="${v=='m'?'남자':'여자'}">${l}</button>`).join('')}</div></div>`).join('')}</div>
  ${Object.keys(c.res).length?`<div class="cupm"><h4>🏅 종합 순위 <small>이벤트마다 1위 3점 · 2위 2점 · 3위 1점 (팀은 팀원 모두)</small></h4>${L.map(p=>`<div class="${pt[p]==top&&top?'top':''}"><i>${1+L.filter(o=>pt[o]>pt[p]).length}</i><b>${esc(p)}</b><span>${pt[p]}점</span></div>`).join('')}${all?`<p class="cupmvp">👑 오늘의 태경쓰 플래너<b>${L.filter(p=>pt[p]==top).map(esc).join(' · ')}</b></p>`:''}</div>`:''}
