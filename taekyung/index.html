@@ -640,7 +640,7 @@ body.playing{overflow:hidden;overscroll-behavior:none}
 .pwic{font-size:64px;line-height:1}.pwh{font:400 34px "Black Han Sans",sans-serif;margin:0}.pwd{margin:0;color:#d9d1ea;font-size:17px;max-width:30ch;line-height:1.5}
 .pwq{margin:0;font-size:18px;text-align:center}.pwq small{color:var(--mute);margin-left:6px}
 .pwrx{width:min(max(420px,62vw),100%);min-height:clamp(260px,52vh,560px);margin-block:auto;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px;color:#fff;touch-action:manipulation;user-select:none}
-.pwrx b{font:400 clamp(44px,9vh,88px) "Black Han Sans",sans-serif}.pwrx small{font-size:clamp(16px,2.6vh,24px)}.pwrx.wait{background:#7a1020}.pwrx.go{background:#2fd26b;color:#06200f}.pwrx.early{background:#ff8a00}.pwrx.done{background:#241d33}
+.tchl{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden;contain:strict}.tchl i{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}.tchl i::before{content:'';position:absolute;border-radius:50%}.tchl .tch::before{width:70px;height:70px;left:-35px;top:-35px;border:4px solid #fff;background:radial-gradient(circle,#ffd23fcc 0 22%,#ffd23f44 45%,transparent 70%);box-shadow:0 0 22px #ffd23f,0 0 0 2px #0007;animation:tchA .55s ease-out forwards}.tchl .tcht::before{width:18px;height:18px;left:-9px;top:-9px;background:#ffd23f;box-shadow:0 0 12px #ffd23f;animation:tchB .42s ease-out forwards}@keyframes tchA{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.45);opacity:0}}@keyframes tchB{0%{opacity:.9}100%{transform:scale(.3);opacity:0}}.pwrx b{font:400 clamp(44px,9vh,88px) "Black Han Sans",sans-serif}.pwrx small{font-size:clamp(16px,2.6vh,24px)}.pwrx.wait{background:#7a1020}.pwrx.go{background:#2fd26b;color:#06200f}.pwrx.early{background:#ff8a00}.pwrx.done{background:#241d33}
 .pwgrid{display:grid;gap:6px;width:min(360px,100%);aspect-ratio:1}.pwgrid button{border-radius:8px;min-height:0;padding:0;box-shadow:none}
 .pwgrid button.x{opacity:.25}
 .pwgrid button:hover,.pwgrid button:active,.pwcg button:hover,.pwcg button:active{filter:none!important;transform:none}.pwcg button:hover:not(.lit):not(.tp):not(.bad){background:#ffffff14;color:inherit}
@@ -1081,12 +1081,13 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🗣️ 게임 설명 음성</b><p>규칙 설명을 읽어 줘요 (기기에 따라 안 될 수 있어요)</p></div><button type="button" class="tg" id="setVo"></button></div>
   <div class="setc row"><div><b>💨 오프닝 효과음</b><p>오프닝 자막이 왼쪽에서 "촥" 날아올 때 바람 소리를 내요. 시끄러우면 꺼 주세요. 글씨 효과는 그대로 나와요.</p></div><button type="button" class="tg" id="setOpTk"></button></div>
   <div class="setc row"><div><b>📺 미러링·큰 화면 모드</b><p>스탠바이미 같은 화면에 미러링할 때 켜요. 터치를 누르는 순간 바로 인식하고, 흐림·움직임 효과를 줄여 반응을 빠르게 하고, 버튼을 크게 키워요.</p></div><button type="button" class="tg" id="setLite"></button></div>
+  <div class="setc row"><div><b>👆 터치 표시 (관전용)</b><p>누른 자리에 노란 원이 잠깐 떠요. 미러링 화면으로 구경하는 사람도 어디를 눌렀는지 보여요. 게임 진행에는 영향이 없고, 눈치·라이어·마피아·인디언 포커·한계 돌파처럼 몰래 고르는 게임에서는 자동으로 숨겨요.</p></div><button type="button" class="tg" id="setTch"></button></div>
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.161 · 업데이트 161회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 161번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.162 · 업데이트 162회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 162번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.161 · 업데이트 161회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.162 · 업데이트 162회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2122,7 +2123,7 @@ const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const every=(f,ms)=>timers.push(setInterval(f,ms));
 const clearAll=()=>{timers.forEach(id=>{clearTimeout(id);clearInterval(id)});timers=[];keyH=null;if(spin){spin();spin=null}};
 
-const KEEP=['kids','kidHc','opTick','cup','gdlevel','tblevel','hmlevel','pwOrder','lite','tseed','nameHist','power','sex','crlevel','cmlevel','eylevel','voFx','musLoop','musGv','tab','lhist','llast','sulevel','pres','musOff','tnlevel','stlevel','hllevel','lmlevel','iplevel','undo','sedit','hc','fav','hide','gedit','showHid','seen','stats','sd','sdWin','sdFail','fx','fxFor','mv','lastMult','snlevel','cklevel','cllevel','mllevel','shlevel','sptlevel','nteams','voice','rplevel','bflevel','duel','dTarget','dsel','slay','splevel','bxlevel','nmlevel','practice','tsel','tpick','tchg','tour','tourM','tpool','tthird','tall3','nnlevel','lrounds','bgmOff','bgmName','eqlevel','nxlevel','gview','tlevel','blevel','bomb','lcount','ltopic','ltopics','slevel','hidePlan','pick','plan','planOn','planBase','hist','btalk','bcat','liars','level','rmode','players','team','totals','teamWins','mode','rounds','round','log','pens','muted'];
+const KEEP=['tchOff','kids','kidHc','opTick','cup','gdlevel','tblevel','hmlevel','pwOrder','lite','tseed','nameHist','power','sex','crlevel','cmlevel','eylevel','voFx','musLoop','musGv','tab','lhist','llast','sulevel','pres','musOff','tnlevel','stlevel','hllevel','lmlevel','iplevel','undo','sedit','hc','fav','hide','gedit','showHid','seen','stats','sd','sdWin','sdFail','fx','fxFor','mv','lastMult','snlevel','cklevel','cllevel','mllevel','shlevel','sptlevel','nteams','voice','rplevel','bflevel','duel','dTarget','dsel','slay','splevel','bxlevel','nmlevel','practice','tsel','tpick','tchg','tour','tourM','tpool','tthird','tall3','nnlevel','lrounds','bgmOff','bgmName','eqlevel','nxlevel','gview','tlevel','blevel','bomb','lcount','ltopic','ltopics','slevel','hidePlan','pick','plan','planOn','planBase','hist','btalk','bcat','liars','level','rmode','players','team','totals','teamWins','mode','rounds','round','log','pens','muted'];
 const save=()=>{try{localStorage.setItem('tkplan',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}try{navSync()}catch(e){}};
 const status=t=>$('#status').textContent=t;
 const over=()=>S.rounds>0&&S.round>=S.rounds||!!(S.cup&&S.cup.cur=='final'&&S.mode=='team'&&S.planOn&&Object.values(S.teamWins||{}).some(v=>v>=3));
@@ -2193,7 +2194,7 @@ function navSync(){const b=document.body,t=S.tab||'home';b.dataset.tab=t;
  const h=document.querySelector('#homeP .hq');if(h&&t=='home')h.innerHTML=homeHtml();
  const ss=document.querySelector('#setSnd');if(ss){ss.textContent=S.muted?'꺼짐':'켜짐';ss.classList.toggle('on',!S.muted);ss.setAttribute('aria-pressed',String(!S.muted))}
  {const ot=document.querySelector('#setOpTk');if(ot){const on=S.opTick!==false;ot.textContent=on?'켜짐':'꺼짐';ot.classList.toggle('on',on);ot.setAttribute('aria-pressed',String(on))}}
- {const lt=document.querySelector('#setLite');const on=!!S.lite;document.body.classList.toggle('lite',on);if(lt){lt.textContent=on?'켜짐':'꺼짐';lt.classList.toggle('on',on);lt.setAttribute('aria-pressed',String(on))}}
+ {const tc=document.querySelector('#setTch');if(tc){const on=!S.tchOff;tc.textContent=on?'켜짐':'꺼짐';tc.classList.toggle('on',on);tc.setAttribute('aria-pressed',String(on))}}{const lt=document.querySelector('#setLite');const on=!!S.lite;document.body.classList.toggle('lite',on);if(lt){lt.textContent=on?'켜짐':'꺼짐';lt.classList.toggle('on',on);lt.setAttribute('aria-pressed',String(on))}}
  const vf=document.querySelector('#setVf');if(vf){const on=S.voFx!==false;vf.textContent=on?'켜짐':'꺼짐';vf.classList.toggle('on',on);vf.setAttribute('aria-pressed',String(on))}
  const sv=document.querySelector('#setVo');if(sv){const on=S.voice!==false;sv.textContent=on?'켜짐':'꺼짐';sv.classList.toggle('on',on);sv.setAttribute('aria-pressed',String(on))}}
 function setTab(t,focus){if(document.body.classList.contains('playing'))return;S.tab=t;navSync();save();window.scrollTo(0,0);SFX.click();if(focus&&t=='board'){const i=document.querySelector('#pname');if(i){try{i.focus({preventScroll:true})}catch(_){i.focus()}}}}
@@ -3001,7 +3002,7 @@ function recsHtml(extra=[]){const st=S.stats||{},recs=[];
  if(st.j)recs.push(['📈','최대 역전',`${esc(st.j.p)} · ${esc(st.j.g)}에서 ${st.j.d}계단 상승`]);
  recs.push(...extra);
  return recs.length?`<div class="recs"><p>📸 오늘의 기록</p>${recs.map(([i,t,v],k)=>`<div style="--i:${k}"><span>${i}</span><small>${t}</small><b>${v}</b></div>`).join('')}</div>`:''}
-const PREF=['kids','kidHc','gsub','opTick','cup','lite','nameHist','power','sex','voFx','musLoop','musGv','tab','musOff','fav','hide','hc','voice','gview','gedit','showHid','bgmOff','bgmName','sedit','undo'];
+const PREF=['tchOff','kids','kidHc','gsub','opTick','cup','lite','nameHist','power','sex','voFx','musLoop','musGv','tab','musOff','fav','hide','hc','voice','gview','gedit','showHid','bgmOff','bgmName','sedit','undo'];
 function finish(){
  const g=G[S.game],snap=JSON.stringify(Object.fromEntries(KEEP.filter(k=>!PREF.includes(k)).map(k=>[k,S[k]])));
  S.summary='';S.liars=[];if(g.settle)g.settle();if(S.mode=='team'&&g.tsum&&teamsOk())tSum();
@@ -4064,6 +4065,7 @@ let arm=0;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t||t.closest('#screen'))return;setTab(t.dataset.tab,t.dataset.focus=='1')});
 $('#setSnd').addEventListener('click',()=>$('#snd').click());
 $('#setLite').addEventListener('click',()=>{S.lite=!S.lite;SFX.click();save()});
+$('#setTch').addEventListener('click',()=>{S.tchOff=!S.tchOff;SFX.click();save()});
 $('#setOpTk').addEventListener('click',()=>{S.opTick=S.opTick===false;SFX.click();save()});
 {let ft=null,sup=0;
  window.addEventListener('pointerdown',e=>{ft=null;if(!S.lite||e.pointerType=='mouse')return;const b=e.target.closest('button');if(!b||b.disabled)return;ft={b,x:e.clientX,y:e.clientY,id:e.pointerId}},true);
@@ -4120,6 +4122,14 @@ const start=data=>{
  if(S.game=='betray'&&G.betray&&S.view!='lobby'&&!S.bs)G.betray.setup();
  draw();side();navSync();
 };
+/* ---------- 터치 표시 (관전용) ---------- */
+{const TSEC=new Set(['nunchi','liar','mafia','ipoker','limit']);let lay=null,last=0,down=false;
+ const hush=()=>S.tchOff||(document.body.classList.contains('playing')&&TSEC.has(S.game)&&!['how','howq','level','kidset','final','tres','prac','lobby'].includes(S.view));
+ const dot=(x,y,c)=>{if(!lay){lay=document.createElement('div');lay.className='tchl';lay.setAttribute('aria-hidden','true');document.body.appendChild(lay)}
+  const d=document.createElement('i');d.className=c;d.style.transform=`translate(${x}px,${y}px)`;lay.appendChild(d);setTimeout(()=>d.remove(),c=='tch'?560:420)};
+ addEventListener('pointerdown',e=>{down=true;if(hush())return;dot(e.clientX,e.clientY,'tch')},{capture:true,passive:true});
+ addEventListener('pointermove',e=>{if(!down||hush())return;const n=performance.now();if(n-last<45)return;last=n;dot(e.clientX,e.clientY,'tcht')},{capture:true,passive:true});
+ ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{down=false},{capture:true,passive:true}));}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
