@@ -1085,9 +1085,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.164 · 업데이트 164회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 164번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.165 · 업데이트 165회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 165번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.164 · 업데이트 164회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.165 · 업데이트 165회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -3780,6 +3780,8 @@ const CUPSET={name:'우리 대회 구성',
  t3:[['boxes','작은 판'],['next','보통'],['relay']],f:[['color','보통'],['hilo','기본'],['clock','보통']]};
 const cupPre=()=>!!(S.cup&&S.cup.cur&&S.cup.preset!==false);
 const cupPreLv=k=>{if(!cupPre()||!LVS[k])return null;for(const x of ['solo','couple','q','s','t3','f']){const e=CUPSET[x].find(y=>y[0]==k);if(e&&e[1]){const i=LVS[k].L().findIndex(l=>l.name==e[1]);return i<0?null:i}}return null};
+const CUPFIN=['taboo','halfmem','melody','relay','shop','bomb','baseball','boxes'];
+const finOk=k=>{const c=S.cup||{};return c.finAll||!CUPFIN.includes||CUPFIN.includes(k)};
 const cupPreTour=key=>{const T=S.tour;if(!cupPre()||!T)return null;const L=key=='F'?CUPSET.f:key=='3'?CUPSET.t3:(T.R-1-(+key))==1?CUPSET.s:(T.R-1-(+key))==2?CUPSET.q:null;return L?L.map(x=>x[0]):null};
 const cupPreList=L=>L.map(x=>G[x[0]].name+(x[1]?`(${x[1]})`:'')).join(' · ');
 const CUPPAY={fee:'1인 2만 원',bank:'카카오뱅크',acct:'3333-05-3814849',name:'김태경'};
@@ -3806,10 +3808,10 @@ const cupDid=k=>!!(S.cup&&S.cup.played&&S.cup.played[k]);
 const cupTag=k=>cupDid(k)?'<i class="cdid">✔ 대회에서 함</i>':'';
 function cupPaint(){const c=cupD(),B=$('#cupBody'),P=S.players;if(!B)return;
  if(c.ban){const nm={A:'👨 남자팀',B:'👩 여자팀'},ord=c.ban.first=='A'?['A','B','A','B']:['B','A','B','A'],turn=ord[c.ban.picks.length],
-  pool=Object.keys(G).filter(k=>okG(k)&&!c.ban.picks.includes(k)&&!(S.hide||[]).includes(k)).sort((a,b)=>cupDid(a)-cupDid(b)||(G[b].teamOnly?2:G[b].tmode?1:0)-(G[a].teamOnly?2:G[a].tmode?1:0));
+  pool=Object.keys(G).filter(k=>okG(k)&&finOk(k)&&!c.ban.picks.includes(k)&&!(S.hide||[]).includes(k)).sort((a,b)=>cupDid(a)-cupDid(b)||(G[b].teamOnly?2:G[b].tmode?1:0)-(G[a].teamOnly?2:G[a].tmode?1:0));
   B.innerHTML=`<div class="ban"><h3>⚔️ 남녀 결승 밴픽</h3><p class="hint" style="margin:0">🪙 동전 던지기 결과 <b>${nm[ord[0]]}</b>이 먼저 골라요. 자신 있는 게임을 한 판씩!</p>
   <div class="banp">${[0,1,2,3,4].map(i=>`<div class="${i==c.ban.picks.length&&i<4?'on':''} ${c.ban.picks[i]?'pk':''}" ${c.ban.picks[i]?`data-cbanr="${i}" role="button" tabindex="0" title="이 판부터 다시 고르기"`:''}><small>${i+1}판 · ${i<4?nm[ord[i]]:'🎲 랜덤'}</small><b>${c.ban.picks[i]?G[c.ban.picks[i]].name:'?'}</b></div>`).join('')}</div>
-  ${c.ban.picks.length<4?`<p style="margin:0"><b style="color:${TCL[turn]}">${nm[turn]}</b> 차례 · 게임을 하나 고르세요</p><div class="bang">${pool.map(k=>`<button type="button" data-cban="${k}" class="${cupDid(k)?'did':''}">${G[k].teamOnly?'👥 ':G[k].tmode?'🤝 ':''}${G[k].name}${cupTag(k)}</button>`).join('')}</div>`:`<button type="button" class="gold" data-cbango="1">🎲 5판째 뽑고 결승 시작!</button>`}
+  ${c.ban.picks.length<4?`<p style="margin:0"><b style="color:${TCL[turn]}">${nm[turn]}</b> 차례 · 게임을 하나 고르세요</p><div class="bang">${pool.map(k=>`<button type="button" data-cban="${k}" class="${cupDid(k)?'did':''}">${G[k].teamOnly?'👥 ':G[k].tmode?'🤝 ':''}${G[k].name}${cupTag(k)}</button>`).join('')}</div><p class="hint" style="margin:0">${c.finAll?'전체 게임을 보여 주고 있어요':'⭐ 3:3 팀 대결에 맞는 추천 게임 8개만 보여요 · 5판째 랜덤도 이 안에서 뽑아요'} <button type="button" class="ghost sm" data-cfinall="1">${c.finAll?'⭐ 추천만 보기':'전체 게임 보기'}</button></p>`:`<button type="button" class="gold" data-cbango="1">🎲 5판째 뽑고 결승 시작!</button>`}
   <p class="hint" style="margin:0">먼저 3승 하는 팀이 우승 (5판 3선승) · 👥 팀전 전용 · 🤝 팀 규칙으로 바뀌는 게임 · 고른 칸을 누르면 그 판부터 다시 골라요</p><div class="btns">${c.ban.picks.length?`<button type="button" class="ghost" data-cbanu="1">↩ 마지막 선택 취소</button>`:''}<button type="button" class="ghost" data-cbanx="1">밴픽 그만두기</button></div></div>`;return}
  const {pt,L}=cupMvp(c),all=CUPE.every(([k])=>c.res[k]),top=L.length?pt[L[0]]:0;
  B.innerHTML=`<p class="cupin">이벤트를 순서대로 진행해요. 시작하면 점수판이 <b>새 매치</b>로 바뀌고, 결과와 상품은 여기 대회표에 남아요. 상품 칸은 눌러서 고칠 수 있어요.</p><p class="cupmsg" id="cupMsg" hidden></p>
@@ -3858,7 +3860,7 @@ async function cupCert(){const c=S.cup,r=c&&c.res.final&&c.res.final[0];if(!r)re
  if(DL&&$('#pwDl')){$('#pwDl').hidden=false;$('#pwDl').onclick=async()=>{const b=$('#pwDl');try{const bl=await (await fetch(url)).blob();await DL.save({filename:fn,data:bl});b.textContent='✅ 저장했어요'}catch(er){const q=er&&er.code;b.textContent=q=='declined'?'💾 저장 (취소됨)':q=='rate_limited'?'잠시 후 다시 눌러요':q=='host_unavailable'?'이 앱에선 저장이 안 돼요 · 길게 눌러 저장':'💾 저장';if(q=='host_unavailable'||q=='unavailable')b.disabled=true}}}
  $('#pwShare').onclick=async()=>{try{const bl=await (await fetch(url)).blob(),f=new File([bl],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'태경쓰 플랜 '+kind});return}}catch(_){}
   const b=$('#pwShare');b.textContent='이 화면에선 공유가 안 돼요 · 이미지를 길게 눌러 저장하세요';b.disabled=true}}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-cup],#cupClose,[data-cupgo],[data-ccp],[data-csx],[data-cban],[data-cbango],[data-cbanx],[data-cbanu],[data-cbanr],[data-cupreset],[data-cupcancel],[data-cpre],#cupCert');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cup],#cupClose,[data-cupgo],[data-ccp],[data-csx],[data-cban],[data-cbango],[data-cbanx],[data-cbanu],[data-cbanr],[data-cfinall],[data-cupreset],[data-cupcancel],[data-cpre],#cupCert');if(!t)return;
  if(t.dataset.cpre){SFX.click();const c=cupD();c.preset=c.preset===false;save();cupPaint();return}
  if(t.dataset.cup){SFX.click();cupPaint();$('#cupsheet').hidden=false}
  else if(t.id=='cupClose'){SFX.click();$('#cupsheet').hidden=true;if(S.cup&&S.cup.ban){S.cup.ban=null}}
@@ -3868,10 +3870,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-cup],#cupC
   if(c.played)Object.keys(c.played).forEach(g=>{if(c.played[g]==k)delete c.played[g]});c.cur=null;if(k=='tour'){S.tour=null;S.tourM=null}S.mode='solo';S.plan=[];S.planOn=false;newMatch();save();cupPaint();try{draw();side()}catch(e){}}
  else if(t.dataset.ccp||t.dataset.csx){SFX.click();const v=t.dataset.ccp||t.dataset.csx,i=v.lastIndexOf('|'),pn=v.slice(0,i),x=v.slice(i+1),c=cupD();(t.dataset.ccp?c.cp:c.sx)[pn]=x;if(t.dataset.csx){S.sex=S.sex||{};S.sex[pn]=x}save();cupPaint()}
  else if(t.dataset.cban){const c=S.cup;if(!c||!c.ban||c.ban.picks.length>=4)return;SFX.ok();c.ban.picks.push(t.dataset.cban);save();cupPaint()}
+ else if(t.dataset.cfinall){SFX.click();S.cup.finAll=!S.cup.finAll;save();cupPaint()}
  else if(t.dataset.cbanx){SFX.click();S.cup.ban=null;cupPaint()}
  else if(t.dataset.cbanu){const c=S.cup;if(!c||!c.ban||!c.ban.picks.length)return;SFX.click();c.ban.picks.pop();save();cupPaint()}
  else if(t.dataset.cbanr!=null){const c=S.cup;if(!c||!c.ban)return;SFX.click();c.ban.picks=c.ban.picks.slice(0,+t.dataset.cbanr);save();cupPaint()}
- else if(t.dataset.cbango){const c=S.cup;if(!c||!c.ban)return;const rest0=Object.keys(G).filter(k=>okG(k)&&!c.ban.picks.includes(k)&&!(S.hide||[]).includes(k)),rest1=rest0.filter(k=>!cupDid(k)),rest=rest1.length?rest1:rest0,third=rest[rnd(rest.length)],plan=[...c.ban.picks,third];
+ else if(t.dataset.cbango){const c=S.cup;if(!c||!c.ban)return;const rest0=Object.keys(G).filter(k=>okG(k)&&finOk(k)&&!c.ban.picks.includes(k)&&!(S.hide||[]).includes(k)),rest1=rest0.filter(k=>!cupDid(k)),rest=rest1.length?rest1:rest0,third=rest[rnd(rest.length)],plan=[...c.ban.picks,third];
   const tm={...S.team};newMatch();S.mode='team';S.nteams=2;S.team=tm;S.rounds=5;S.pick='set';S.plan=plan;S.planOn=true;S.planBase=S.round;c.cur='final';delete c.res.final;c.ban=null;
   $('#cupsheet').hidden=true;SFX.go();setTab('game');startGame(plan[0])}
  else if(t.dataset.cupreset){if(t.dataset.sure){SFX.end();S.cup=null;save();cupPaint()}else{SFX.click();t.dataset.sure=1;t.textContent='정말 지울까요? 한 번 더 누르면 지워져요'}}});
