@@ -639,8 +639,8 @@ body.playing{overflow:hidden;overscroll-behavior:none}
 .pwdots i.d{opacity:1;background:#2fd26b33}.pwdots i.c{opacity:1;background:#c4182c;box-shadow:0 0 12px #c4182c99}
 .pwic{font-size:64px;line-height:1}.pwh{font:400 34px "Black Han Sans",sans-serif;margin:0}.pwd{margin:0;color:#d9d1ea;font-size:17px;max-width:30ch;line-height:1.5}
 .pwq{margin:0;font-size:18px;text-align:center}.pwq small{color:var(--mute);margin-left:6px}
-.pwrx{width:min(420px,100%);min-height:300px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px;color:#fff;touch-action:manipulation;user-select:none}
-.pwrx b{font:400 44px "Black Han Sans",sans-serif}.pwrx.wait{background:#7a1020}.pwrx.go{background:#2fd26b;color:#06200f}.pwrx.early{background:#ff8a00}.pwrx.done{background:#241d33}
+.pwrx{width:min(max(420px,62vw),100%);min-height:clamp(260px,52vh,560px);margin-block:auto;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px;color:#fff;touch-action:manipulation;user-select:none}
+.pwrx b{font:400 clamp(44px,9vh,88px) "Black Han Sans",sans-serif}.pwrx small{font-size:clamp(16px,2.6vh,24px)}.pwrx.wait{background:#7a1020}.pwrx.go{background:#2fd26b;color:#06200f}.pwrx.early{background:#ff8a00}.pwrx.done{background:#241d33}
 .pwgrid{display:grid;gap:6px;width:min(360px,100%);aspect-ratio:1}.pwgrid button{border-radius:8px;min-height:0;padding:0;box-shadow:none}
 .pwgrid button.x{opacity:.25}
 .pwgrid button:hover,.pwgrid button:active,.pwcg button:hover,.pwcg button:active{filter:none!important;transform:none}.pwcg button:hover:not(.lit):not(.tp):not(.bad){background:#ffffff14;color:inherit}
@@ -653,7 +653,7 @@ body.playing{overflow:hidden;overscroll-behavior:none}
 .pwsw{font:400 clamp(54px,16vw,90px) "Black Han Sans",sans-serif;margin:10px 0}
 .pwst4{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(380px,100%)}.pwst4 button{min-height:66px;font-size:22px;font-weight:800;background:#ffffff14;color:#fff}
 .pwtm{font:400 64px "Black Han Sans",sans-serif;color:#ffd23f;min-height:1.1em}
-.pwtap{width:min(420px,100%);min-height:200px;border-radius:24px;font-size:30px;font-weight:800}
+.pwtap{width:min(max(420px,56vw),100%);min-height:clamp(200px,38vh,420px);border-radius:24px;font-size:clamp(30px,5vh,48px);font-weight:800;margin-bottom:auto}
 .pwsc{font:400 72px "Black Han Sans",sans-serif;color:#ffd23f}.pwsc small{font-size:24px;margin-left:4px;color:var(--mute)}
 .pwdone{animation:msup .3s}
 .pwset{display:grid;gap:8px;width:min(460px,100%)}
@@ -1084,9 +1084,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.160 · 업데이트 160회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 160번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.161 · 업데이트 161회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 161번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.160 · 업데이트 160회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.161 · 업데이트 161회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
