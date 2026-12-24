@@ -13,7 +13,7 @@
 :root[data-theme=light]{color-scheme:light;--bg:#ffe3d6;--panel:#ffffff;--deep:#2a1c48;--ink:#1f1535;--mute:#5c4f7a;--line:#f0c7b6;--lime:#7fb800}
 :root[data-theme=light] .screen{--ink:#fbf7ff;--mute:#c9bde6;--lime:#c8f53c;color:#fbf7ff}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;overscroll-behavior-y:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:800;color:#1f1535;background:var(--lime)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -1099,9 +1099,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.172 · 업데이트 172회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 172번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.173 · 업데이트 173회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 173번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.172 · 업데이트 172회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.173 · 업데이트 173회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2455,7 +2455,15 @@ const MUS=(()=>{
  const add=files=>{const a=[...files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav|ogg|oga|flac|opus|webm)$/i.test(f.name));if(!a.length)return;
   list=list.concat(a.map(f=>({name:f.name,blob:f}))).slice(-10);put();ui()};
  const del=i=>{if(arm!==i){arm=i;ui();setTimeout(()=>{if(arm===i){arm=-1;ui()}},3000);return}arm=-1;if(i===idx){stop();idx=-1;au.removeAttribute('src')}else if(i<idx)idx--;list.splice(i,1);put();ui()};
- const init=()=>{get().then(v=>{list=v||[];ui()});ui()};
+ const RK='tkMusResume';
+ window.addEventListener('pagehide',()=>{try{if((on||auto)&&list[idx])sessionStorage.setItem(RK,JSON.stringify({i:idx,all,t:au.currentTime||0}));else sessionStorage.removeItem(RK)}catch(_){}});
+ const resume=()=>{let r=null;try{r=JSON.parse(sessionStorage.getItem(RK)||'null');sessionStorage.removeItem(RK)}catch(_){}if(!r||!list[r.i])return;
+  setTimeout(()=>{try{toastU('🎵 화면을 한 번 누르면 음악이 이어서 나와요')}catch(_){}},600);
+  const go=()=>{document.removeEventListener('pointerdown',go,true);if(on)return;all=!!r.all;graph();if(ctx&&ctx.state=='suspended')ctx.resume();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(list[r.i].blob);au.src=url;idx=r.i;au.loop=!all&&S.musLoop!==false;
+   const st=()=>{try{au.currentTime=r.t||0}catch(_){}};if(au.readyState>=1)st();else au.addEventListener('loadedmetadata',st,{once:true});
+   if(inGame){auto=true;ui();return}vol();au.play().then(()=>{on=true;ui()}).catch(()=>{on=false;ui()})};
+  document.addEventListener('pointerdown',go,true)};
+ const init=()=>{get().then(v=>{list=v||[];ui();resume()});ui()};
  /* 홈·게임 고르기·설명 화면에서만 나오고, 게임이 시작되면 자동으로 꺼져요. 다시 돌아오면 이어서 나와요 */
  const SAFE=['lobby','how','howq','level','lset','bset','dpick','power'];
  const scene=v=>{curV=v;const g=!SAFE.includes(v);if(g===inGame){if(on)vol();return}inGame=g;
