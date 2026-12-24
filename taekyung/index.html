@@ -1083,9 +1083,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   <div class="setc row"><div><b>🤖 목소리 기계 효과</b><p>목소리를 낮추고 시작·끝에 전자음을 넣어요</p></div><button type="button" class="tg" id="setVf"></button></div>
   <div class="setc"><b>📱 홈 화면에 추가</b><p>아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b>메뉴 → 홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p></div>
   <div class="setc"><b>🧹 새 매치</b><p>점수판의 모든 점수와 기록을 지우고 새로 시작해요. 참가자는 그대로예요.</p><button type="button" class="ghost" id="setNew">새 매치 시작</button></div>
-  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.156 · 업데이트 156회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 156번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
+  <div class="setc"><b>ℹ️ 버전 정보</b><p><span class="verT">v1.157 · 업데이트 157회 · 2026.12.22</span><br>처음 만든 뒤로 지금까지 157번 고쳤어요. 새로 바뀐 내용은 새로고침하면 바로 적용돼요.</p></div>
  </div></div></section>
-<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.156 · 업데이트 156회 · 2026.12.22</span></p>
+<p class="ver" id="ver">태경쓰 플랜 <span class="verT">v1.157 · 업데이트 157회 · 2026.12.22</span></p>
 <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-label="오프닝 멘트"><div class="opbox">
  <div class="optop"><span class="opk">TAEKYUNG'S PLAN · OPENING</span><button type="button" class="ghost sm" id="opClose">닫기</button></div>
  <div class="opic" id="opIc">🎬</div><p class="opsec" id="opSec">환영</p><p class="optxt in" id="opTxt"></p><div class="opx" id="opX"></div>
@@ -2648,7 +2648,7 @@ const OPCUP=[
  ['🏟️','대회 요강','지금부터 [[태경쓰 플랜 대회]]의 대회 요강을 안내해 드리겠습니다.'],
  ['💸','참가비','참가비는 [[1인 2만 원]]입니다. 화면의 [[카카오뱅크 김태경]] 계좌로 입금해 주세요. [[입금이 완료되어야]] 게임이 진행됩니다.',()=>opTbl('pay')],
  ['🗺️','대회 안내','대회는 [[네 개의 이벤트]]로 진행됩니다. 개인전 리그, 부부 팀전, 일대일 토너먼트, 그리고 남녀 결승입니다.',()=>opTbl('plan')],
- ['💰','상금',()=>{const z=cupD().pz,same=z.solo.join()==z.tour.join();const man=L=>L.reduce((a,x)=>{const m=String(x).match(/(\d+(?:\.\d+)?)\s*만/);return a===null||!m?null:a+ +m[1]},0),ts=man(z.solo),joke=same&&ts?`이번 대회, 개인전 리그 총상금은 무려… [[${ts}억 원]]! …아, 죄송합니다. [[${ts}만 원]]입니다. 토너먼트도 마찬가지로 총 [[${ts}만 원]]! `:'';return same?`${joke}모인 참가비는 [[전액 상금]]입니다. 각각 1위 [[${z.solo[0]}]], 2위 [[${z.solo[1]}]], 3위 [[${z.solo[2]}]]. 상금은 시상식에서 봉투로 드립니다.`:`개인전 리그 1위는 [[${z.solo[0]}]], 토너먼트 1위는 [[${z.tour[0]}]]의 상금이 걸려 있습니다.`},()=>opTbl('money','solo','tour')],
+ ['💰','상금',()=>{const z=cupD().pz,same=z.solo.join()==z.tour.join();return same?`모인 참가비는 [[전액 상금]]입니다. 개인전 리그와 토너먼트는 각각, 1위 [[${z.solo[0]}]], 2위 [[${z.solo[1]}]], 3위 [[${z.solo[2]}]]. 상금은 시상식에서 봉투로 드립니다.`:`개인전 리그 1위는 [[${z.solo[0]}]], 토너먼트 1위는 [[${z.tour[0]}]]의 상금이 걸려 있습니다.`},()=>opTbl('money','solo','tour')],
  ['🎁','부부 팀전',()=>{const z=cupD().pz;return `부부 팀전은 두 명씩 세 팀이 [[5판]] 동안 겨뤄, 팀 점수가 가장 높은 팀이 우승합니다. 1위 팀은 [[${z.couple[0].replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').trim()}]], 2위 팀은 [[${z.couple[1].replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').trim()}]], 3위 팀은 [[${z.couple[2].replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').trim()}]]입니다.`},()=>opTbl('money','couple')],
  ['⚔️','남녀 결승',()=>`마지막은 [[남녀 3대3 결승]], [[5판 3선승제]]입니다. 두 팀이 번갈아 네 판의 게임을 고르고, 마지막 판은 랜덤. 먼저 [[3승]]을 거둔 팀의 상품은 [[${cupD().pz.final[0].replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').trim()}]]입니다.`,()=>opTbl('ban')],
  ['👑','종합 MVP','네 이벤트의 순위를 1위 3점, 2위 2점, 3위 1점으로 모두 더해, 오늘의 [[태경쓰 플래너]]를 발표합니다. 상금 봉투와 상품은 [[이벤트가 끝날 때마다]] 바로 시상합니다.',()=>opTbl('money')],
