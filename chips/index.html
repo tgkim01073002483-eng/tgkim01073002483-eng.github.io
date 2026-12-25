@@ -115,6 +115,7 @@ body.board #panel{padding:20px}body.board #panel h2{font-size:clamp(34px,5vmin,5
 .cards{display:flex;flex:none;padding-left:26px}.cards i{width:42px;height:60px;margin-left:-26px;border-radius:5px;background:#fff;border:1px solid #0006;box-shadow:-2px 2px 5px #0007}.cards .dn{background:repeating-linear-gradient(45deg,#a3142b 0 4px,#c8324a 4px 8px);border:3px solid #fff}
 .how{margin:6px 0 8px;padding-left:22px}.how li{margin:5px 0}body.board .how,body.board .tag{font-size:19px}body.board .steps span{font-size:17px;padding:8px 0}
 @media(min-width:900px){body.board .dealing{flex-direction:column;align-items:flex-start}}
+.bust{border:1px solid var(--brass);border-radius:12px;padding:12px;margin-bottom:12px}.bust h2{margin-bottom:8px}.bust p{margin:6px 0 0!important;font-size:14px}#panel .rb{background:var(--brass);color:#1a100c;font:20px var(--big)}
 </style><script src="peerjs.min.js"></script><script src="qrcode.js"></script><script src="mqtt.min.js"></script></head><body>
 <div id="busy" hidden><h2>이 기기의 다른 탭에서 열려 있어요</h2><p>다른 폰이나 태블릿과는 상관없어요. 여기서 이어서 하려면 아래를 누르세요.</p><button class="go" id="here">여기서 열기</button></div>
 <div id="kakao" hidden>카톡 안에서는 연결이 자주 끊겨요.<button id="kgo">크롬·사파리로 열기</button></div>
@@ -143,13 +144,14 @@ body.board #panel{padding:20px}body.board #panel h2{font-size:clamp(34px,5vmin,5
 </main>
 <dialog id="dlg"><div class="top"><h2>설정과 정산</h2><button id="close">닫기</button></div>
 <div id="dinv"></div><div class="f host"><label>차례 타이머<select id="oTime"><option value="0">끄기</option><option value="15">15초</option><option value="30">30초</option><option value="60">60초</option><option value="90">90초</option></select></label>
-<label>게임<select id="oGame"><option value="h">홀덤</option><option value="s">세븐포커</option><option value="l">하이로우</option><option value="u">훌라</option></select></label><label><span id="lUnit2"></span><input id="oUnit" inputmode="numeric"></label></div>
+<label>게임<select id="oGame"><option value="h">홀덤</option><option value="s">세븐포커</option><option value="l">하이로우</option><option value="u">훌라</option></select></label><label><span id="lUnit2"></span><input id="oUnit" inputmode="numeric"></label><label>리바인 금액<input id="oRe" inputmode="numeric"></label></div>
 <label class="chk host"><input type="checkbox" id="oAuto">시간이 다 되면 자동으로 체크 또는 폴드</label>
 <label class="chk"><input type="checkbox" id="oSnd">효과음</label>
 <label class="chk"><input type="checkbox" id="oVoice">패 돌리기 음성 안내 (전광판에서 나와요)</label>
 <div id="plist"></div><p id="cv"><button id="conv" style="width:100%">각자 폰 연결하기 (이 기기는 전광판이 돼요)</button></p><p class="host"><button id="addP">폰 없는 플레이어 앉히기</button></p>
 <h2>지난 판</h2><ol id="log"></ol>
 <p><button id="reset">처음부터 새 게임</button></p></dialog>
+<dialog id="ask"><h2 id="aname"></h2><p>바로 전 동작 하나를 취소해요.</p><button class="go" id="ayes">되돌리기</button><button id="ano" style="width:100%;margin-top:8px">그대로 두기</button></dialog>
 <dialog id="exit"><h2>게임에서 나갈까요?</h2><p id="extext"></p><button class="go" id="exno">계속하기</button><button id="exyes">이 화면 닫기</button></dialog>
 <div id="net" role="status" hidden><span></span><button hidden>내가 방장 이어받기</button></div><div id="toast" role="status" hidden></div>
 <script>{
@@ -188,6 +190,7 @@ function toss(from,to,k,delay=0){const fx=$('fx');if(calm.matches||fx.childEleme
 const throwIn=(i,a)=>{if(a>0){const k=many(a);toss(spot(i,.95),spot(i,.55),k);splash(k,.2)}};
 const pile=a=>{if(!a)return'';let k=Math.min(26,Math.round(1+3.2*Math.log2(1+a/big()))),h='';for(let c=1;k>0;c++){const m=Math.min(k,6);h+=`<div style="--c:${COL[1+c%4]}">${'<i></i>'.repeat(m)}</div>`;k-=m}return h};
 const FX={in:throwIn,muck,knock,allin:()=>splash(16,.35,.5),ante:()=>{S.P.forEach((p,i)=>{if(p.in)toss(spot(i,.95),[50,54],2)});splash(S.P.length*2,.2)},sweep:w=>{w.forEach(i=>toss(spot(i,.55),[50,54],3,560));splash(9,.72)},win:w=>{w.forEach(i=>toss([50,54],spot(i,.95),12));rake()}};
+FX.buy=(i,a)=>{toss([50,50],spot(i,.95),many(a));splash(many(a),.2)};
 const ev=(k,...a)=>{if(N.role)EV.push([k,...a]);fire(k,a)};
 const fire=(k,a)=>{quiet=!!N.role&&!N.board&&N.on.includes('board');try{FX[k](...a)}finally{quiet=false}};
 /* 규칙 */
@@ -196,7 +199,7 @@ const next=(i,f)=>{const L=S.P.length;for(let k=1;k<=L;k++){const j=(i+k+L)%L;if
 const needs=p=>able(p)&&(p.bet<S.cur||(!p.acted&&S.P.some(q=>q!==p&&able(q))));
 const pay=(p,a)=>{a=Math.min(a,p.stack);p.stack-=a;p.bet+=a;p.total+=a};
 const seat=(name,chips)=>({name,stack:chips,buy:chips,bet:0,total:0,in:false,fold:false,acted:false,sit:false,last:'',id:''});
-const push=()=>{H.push(JSON.stringify(S));if(H.length>60)H.shift()};
+const push=()=>{S.by='';H.push(JSON.stringify(S));if(H.length>60)H.shift()};
 function clock(){left=O.time;paused=false;beeped=99;raise=0;force=true}
 function hand(){
  const ok=p=>p.stack>0&&!p.sit;if(S.P.filter(ok).length<2)return toast('칩이 있는 사람이 2명 이상 필요해요');
@@ -208,6 +211,14 @@ function hand(){
   pay(S.P[sb],S.unit);S.P[sb].last='SB';pay(S.P[bb],S.unit*2);S.P[bb].last='BB';S.cur=S.unit*2;S.phase='deal';S.from=bb;ev('in',sb,S.unit);ev('in',bb,S.unit*2)}
  else{S.P.forEach(p=>{if(p.in){pay(p,S.unit);p.bet=0;}});ev('ante');S.cur=0;if(S.P.filter(able).length<2)show();else S.phase='boss'}
 }
+/* 리바인: 판 사이에 칩이 0인 사람만. 다음 판 전까지는 취소할 수 있다 */
+const RE=()=>S.re||S.start,redone=p=>S.phase=='idle'&&p.rb&&p.rb.no==S.no&&p.stack>=p.rb.a;
+function rebuy(i){const p=S.P[i];if(!p||S.phase!='idle'||p.stack>0)return;push();const a=RE();p.stack+=a;p.buy+=a;p.re=(p.re||0)+1;p.rb={no:S.no,a};p.sit=false;p.last='리바인';S.log.unshift(`${p.name} 리바인 +${n(a)}`);ev('buy',i,a)}
+function unbuy(i){const p=S.P[i];if(!p||!redone(p))return;push();p.stack-=p.rb.a;p.buy-=p.rb.a;p.re--;p.rb=null;p.last='';S.log.unshift(`${p.name} 리바인 취소`)}
+const mayBuy=p=>!guest()||N.board||p.id==N.id;
+function bust(){const L=S.P.map((p,i)=>[p,i]).filter(([p])=>redone(p)||(!p.stack&&!p.sit));if(!L.length||!S.no)return'';
+ return `<div class="bust"><h2>리바인</h2>${L.map(([p,i])=>`<div class="lob"><span>${esc(p.name)} ${redone(p)?`+${n(p.rb.a)} 완료`:'칩 없음'}</span>${!mayBuy(p)?(redone(p)?'':'<small>고르는 중</small>'):redone(p)?`<button data-ub="${i}">취소</button>`:`<button class="rb" data-rb="${i}">${n(RE())} 받기</button>`}</div>`).join('')}<p>리바인하지 않으면 다음 판은 쉬어요.</p></div>`}
+function undo(){if(!H.length||busy())return false;const was=S;S=JSON.parse(H.pop());/* 되돌려도 지금 접속 정보는 유지 */if(S.P.length==was.P.length)S.P.forEach((p,i)=>{p.id=was.P[i].id;p.name=was.P[i].name});clock();draw();toast('한 단계 되돌렸어요');return true}
 /* 패를 다 돌린 뒤에만 배팅과 타이머가 시작된다 */
 function dealt(){if(S.phase!='deal')return;push();if(S.g=='u'){S.phase='hula';clock()}else step(S.street?S.dealer:S.from)}
 function passTo(i){if(!S.P[i]||!S.P[i].in)return;push();S.turn=i;S.street++;ev('muck');clock();draw()}
@@ -254,18 +265,18 @@ const canGo=(p,c,raise)=>Number.isInteger(raise)&&raise>0&&raise<=p.stack-c&&!p.
 /* 화면 */
 function draw(){
  save();document.body.classList.toggle('board',!!((N.role&&N.board)||(S&&!N.role&&Math.min(innerWidth,innerHeight)>=700)));$('full').hidden=!(N.board&&document.documentElement.requestFullscreen);$('setup').hidden=!!S||joining;$('join').hidden=!!S||!joining;$('game').hidden=!S;if(!S)return setup();
- const L=S.P.length,F=S.g=='h'?'폴드':'다이';$('undo').hidden=guest();$('undo').disabled=!H.length||S.phase=='lobby';info();if(N.role&&$('dlg').open&&!$('dlg').querySelector('input:focus'))plist();
+ const L=S.P.length,F=S.g=='h'?'폴드':'다이';$('undo').hidden=guest()&&N.board;$('undo').disabled=guest()?!S.no||S.phase=='lobby':!H.length||S.phase=='lobby';info();if(N.role&&$('dlg').open&&!$('dlg').querySelector('input:focus'))plist();
  $('seats').innerHTML=`<div class="pot">${S.phase=='hula'||S.phase=='hset'?UU('u'):S.phase=='lobby'?'앉은 사람':S.phase=='idle'?'다음 판 준비':STR[S.g][S.street]}<b>${S.phase=='hula'||S.phase=='hset'?n(S.unit):S.phase=='lobby'?L+'명':n(pot())}</b><div class="pile">${pile(pot()-S.P.reduce((a,p)=>a+p.bet,0))}</div></div>`+S.P.map((p,i)=>p.bet?`<div class="pile" style="left:${spot(i,.55)[0]}%;top:${spot(i,.55)[1]}%">${pile(p.bet)}</div>`:'').join('')+S.P.map((p,i)=>{
   const on=(S.phase=='bet'||S.phase=='hula')&&S.turn==i,pk=S.phase=='boss'&&live(p),off=p.fold||p.sit||(!p.in&&!rest())||(!p.stack&&!p.in);
   return `<button class="seat ${on?'on':''} ${off?'off':''} ${pk?'pick':''} ${N.role&&p.id==N.id?'me':''}" data-seat="${i}" style="left:${spot(i,1)[0]}%;top:${spot(i,1)[1]}%"><span>${N.role&&p.id?`<i class="dot ${N.on.includes(p.id)?'':'no'}"></i>`:''}${esc(p.name)}</span><b${p.stack>=1e6?` style="font-size:15px;line-height:22px"`:""}>${n(p.stack)}</b><small>${p.sit?'쉬는 중':[p.last,p.bet?n(p.bet):''].filter(Boolean).join(' ')||(!p.stack&&!p.in?'칩 없음':'&nbsp;')}</small>${S.g=='h'&&S.dealer==i?'<em title="딜러">D</em>':S.g=='u'&&S.dealer==i?'<em title="선">선</em>':''}</button>`}).join('');
  let h='';
- if(S.phase=='idle')h=`<h2>${S.res?esc(S.res):'자리에 앉으셨나요?'}</h2><p>${S.no?'카드를 섞고 다음 판을 시작하세요. 칩 추가와 자리 비움은 설정에서 바꿔요.':'시작하면 패부터 돌리고, '+(S.g=='u'?'선부터 차례 타이머가 돌아요.':UU(S.g)+(S.g=='h'?'가':'가')+' 자동으로 나갑니다.')}</p><button class="wide" data-a="hand">${S.no?'다음 판':'첫 판 시작'}</button>`;
+ if(S.phase=='idle')h=`<h2>${S.res?esc(S.res):'자리에 앉으셨나요?'}</h2><p>${S.no?'카드를 섞고 다음 판을 시작하세요. 칩 추가와 자리 비움은 설정에서 바꿔요.':'시작하면 패부터 돌리고, '+(S.g=='u'?'선부터 차례 타이머가 돌아요.':UU(S.g)+(S.g=='h'?'가':'가')+' 자동으로 나갑니다.')}</p>${bust()}<button class="wide" data-a="hand" ${S.P.filter(p=>p.stack>0&&!p.sit).length>1?'':'disabled'}>${S.no?'다음 판':'첫 판 시작'}</button>`;
  const cards=(up,down)=>`<div class="cards" aria-hidden="true">${'<i class="dn"></i>'.repeat(down)}${'<i></i>'.repeat(up)}</div>`,first=()=>{const i=next(S.dealer,p=>p.in);return i<0?'':esc(S.P[i].name)};
  if(S.phase=='deal'){const pre=!S.street;h=`<div class="dealing">${S.g=='u'?cards(0,7):pre?cards(0,2):cards(S.street==1?3:1,0)}<div><span class="tag">패 돌리는 중, 타이머 멈춤</span><h2>${S.g=='u'?'한 사람당 7장씩':pre?'한 사람당 2장씩':DEAL[S.street]}</h2></div></div><p>${S.g=='u'?`선은 <b>${esc(S.P[S.dealer].name)}</b>님이에요. 남은 카드는 가운데에 두세요.`:pre?`딜러는 <b>${esc(S.P[S.dealer].name)}</b>님, <b>${first()}</b>님부터 시계 방향으로 덮어서 나눠주세요.`:'맨 위 1장은 버리고 가운데에 앞면으로 펴세요.'}</p><button class="wide" data-a="deal">${S.g=='u'?'다 돌렸어요, 게임 시작':pre?'다 돌렸어요, 배팅 시작':'폈어요, 배팅 시작'}</button>`}
  if(S.phase=='boss')h=`<div class="dealing">${S.street==0?cards(2,2):S.street==3?cards(0,1):cards(1,0)}<div><span class="tag">패 돌리는 중, 타이머 멈춤</span><h2>${['한 사람당 4장까지','1장씩 펴서','1장씩 펴서','마지막 1장씩 덮어서'][S.street]}</h2></div></div><ol class="how"><li>${S.street?'살아 있는 사람에게만 돌리세요.':'2장은 덮고 2장은 보이게 하세요.'}</li><li>다 돌렸으면 <b>보이는 패가 가장 높은 사람(보스)</b>의 자리를 위 테이블에서 누르세요. 그 사람부터 배팅해요.</li></ol>`;
  if(S.phase=='lobby')h=lobby();
  if(S.phase=='show')h=`<h2>누가 이겼나요?</h2><p>${S.street<3?'남은 카드를 모두 돌린 뒤 고르세요. ':''}비겼으면 여러 명을 누르면 나눠 줍니다.</p>`+S.pots.map((q,i)=>`<b>${S.pots.length>1?(i?'사이드 팟 '+i:'메인 팟'):'팟'} ${n(q.amt)}</b>${(S.g=='l'&&q.el.length>1?['picks','lows']:['picks']).map(k=>`<div class="win">${S.g=='l'&&q.el.length>1?`<span class="hl">${k=='picks'?'하이':'로우'}</span>`:''}${q.el.map(j=>`<button data-w="${i},${j},${k}" aria-pressed="${S[k][i].includes(j)}">${esc(S.P[j].name)}</button>`).join('')}</div>`).join('')}`).join('')+(S.g=='l'?'<p>하이와 로우가 반씩 가져가요. 스윙에 성공하면 양쪽 모두 그 사람을, 한쪽만 이긴 사람이 있으면 그쪽만 고르세요.</p>':'')+`<button class="wide" data-a="pay" ${S.picks.every((x,i)=>x.length||S.lows[i].length)?'':'disabled'}>칩 지급</button>`;
- if(guest()&&S.phase=='idle')h=`<h2>${S.res?esc(S.res):'곧 시작해요'}</h2><p>방장이 다음 판을 시작하면 이어집니다.</p>`+(N.board?invite():'');
+ if(guest()&&S.phase=='idle')h=`<h2>${S.res?esc(S.res):'곧 시작해요'}</h2><p>방장이 다음 판을 시작하면 이어집니다.</p>`+bust()+(N.board?invite():'');
  if(guest()&&S.phase=='show')h='<h2>쇼다운</h2><p>패를 공개하세요. 방장이 승자를 고르면 칩이 지급돼요.</p>'+S.pots.map((q,i)=>`<h2>${i?'사이드 팟 '+i:'메인 팟'} ${n(q.amt)}</h2><p>${q.el.map(j=>esc(S.P[j].name)).join(', ')}</p>`).join('');
  const clk=b=>O.time?`${b}<div id="time" role="timer"></div>`:'',bar=O.time?'<div class="bar" id="bar"><i></i></div>':'';
  if(S.phase=='hula'){const p=S.P[S.turn],me=canPress();h=`<div class="who"><div><h2>${mine()?'내 차례':esc(p.name)+' 차례'}</h2><p style="margin:2px 0 0">땡큐를 하면 그 사람 자리를 누르세요</p></div>${clk(me&&O.time?'<button data-a="plus">+30초</button>'+(guest()?'':`<button data-a="pause">${paused?'계속':'멈춤'}</button>`):'')}</div>${bar}`+(me?`<button class="wide" data-a="pass">차례 넘기기</button><div class="pre" style="margin-top:8px"><button data-a="won">${mine()?'내가 이겼어요':'이 사람이 이겼어요'}</button><button data-a="stop">스톱, 점수 비교</button></div>`:N.role=='host'?'<div class="pre"><button data-a="proxy">대신 누르기</button><button data-a="stop">이번 판 끝내기</button></div>':'')}
@@ -305,6 +316,7 @@ function tick(d){
 let grace='';let lastT=performance.now();setInterval(()=>{const t=performance.now(),d=(t-lastT)/1e3;lastT=t;tick(d)},200);
 $('panel').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;awake();if(busy())return;
  if(a=='share')return share();if(a=='seat'){$('addP').onclick();toast('이름은 설정에서 바꿀 수 있어요');return draw()}if(b.dataset.up){moveUp(+b.dataset.up);return draw()}if(b.dataset.kick){kick(+b.dataset.kick);return draw()}
+ for(const k of['rb','ub'])if(b.dataset[k]!=null){const i=+b.dataset[k];if(guest())return conn&&conn.open?tx(conn,{t:k,i}):toast('연결을 기다리는 중이에요');k=='rb'?rebuy(i):unbuy(i);return draw()}
  if(a=='proxy'){proxy=key();return draw()}
  if(guest()&&a&&a!='clear'){if(conn&&conn.open)tx(conn,{t:'do',a,r:raise,key:key()});else toast('연결을 기다리는 중이에요');return}
  if(b.dataset.c||b.dataset.r){const p=S.P[S.turn],room=p.stack-Math.min(S.cur-p.bet,p.stack);raise=Math.min(room,b.dataset.c?raise+ +b.dataset.c:+b.dataset.r);splash(b.dataset.c?1:3,0,.09);return draw()}
@@ -317,17 +329,19 @@ $('panel').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
 const busy=()=>{if(N.role=='host'&&tries>0){toast('방장이 바뀌었는지 확인하는 중이에요. 잠시만요.');return true}return false};
 $('table').onclick=e=>{const b=e.target.closest('[data-seat]');if(busy())return;if(b&&S.phase=='hula'){const i=+b.dataset.seat;if(i==S.turn)return;return guest()?tx(conn,{t:'boss',i,key:key()}):passTo(i)}if(!b||S.phase!='boss')return;boss(+b.dataset.seat)};
 function boss(i){if(!S.P[i]||!live(S.P[i]))return;if(guest())return tx(conn,{t:'boss',i,key:key()});push();step(i-1);draw()}
-$('undo').onclick=()=>{if(!busy()&&H.length&&!guest()){S=JSON.parse(H.pop());clock();draw()}};
+$('undo').onclick=()=>{if(!guest())return undo();if(conn&&conn.open){tx(conn,{t:'undo'});toast('되돌리기를 요청했어요')}else toast('연결을 기다리는 중이에요')};
+$('ayes').onclick=()=>{$('ask').close();undo()};$('ano').onclick=()=>$('ask').close();
 /* 설정 창 */
-function plist(){const idle=rest(),g=guest();document.querySelectorAll('.host').forEach(e=>e.hidden=g);$('dinv').innerHTML=N.role?invite()+(g?'':'<p>자기 자리 이름과 같은 이름으로 들어오면 그 자리의 칩을 이어서 써요. 폰이 없는 자리는 이 기기에서 눌러요.</p>'):'';$('cv').hidden=!!N.role;if(!resetArm)$('reset').textContent=g?'방 나가기':N.role?'방 닫고 새 게임':'처음부터 새 게임';$('lUnit2').textContent=UN(S.g);$('oGame').value=S.g;$('oGame').disabled=!idle;$('oUnit').value=S.unit;$('oUnit').disabled=!idle;$('oTime').value=O.time;$('oAuto').checked=O.auto;$('oSnd').checked=O.snd;$('oVoice').checked=O.voice;$('addP').disabled=!idle||S.P.length>=max();
- $('plist').innerHTML=(idle||g?'':'<p>칩과 자리는 이번 판이 끝나면 바꿀 수 있어요.</p>')+S.P.map((p,i)=>{const d=p.stack+p.total-p.buy;return `<div class="row"><p><b>${n(p.stack)}</b>, 받은 칩 ${n(p.buy)}, 손익 <b>${d>0?'+':''}${n(d)}</b></p>${g?`<b>${esc(p.name)}</b>`:`<div><input id="pn${i}" data-n="${i}" aria-label="이름" maxlength="10" value="${esc(p.name)}"><button data-b="${i}" ${idle?'':'disabled'}>+${short(S.start)}</button><button data-s="${i}" ${idle?'':'disabled'}>${p.sit?'복귀':'쉬기'}</button></div><div><button data-u="${i}" ${idle&&i?'':'disabled'}>한 자리 앞으로</button><button data-k="${i}" ${idle&&S.P.length>2&&!(N.role&&p.id=='host')?'':'disabled'}>빼기</button></div>`}</div>`}).join('');
+function plist(){const idle=rest(),g=guest();document.querySelectorAll('.host').forEach(e=>e.hidden=g);$('dinv').innerHTML=N.role?invite()+(g?'':'<p>자기 자리 이름과 같은 이름으로 들어오면 그 자리의 칩을 이어서 써요. 폰이 없는 자리는 이 기기에서 눌러요.</p>'):'';$('cv').hidden=!!N.role;if(!resetArm)$('reset').textContent=g?'방 나가기':N.role?'방 닫고 새 게임':'처음부터 새 게임';$('lUnit2').textContent=UN(S.g);$('oGame').value=S.g;$('oGame').disabled=!idle;$('oUnit').value=S.unit;$('oRe').value=RE();$('oUnit').disabled=!idle;$('oTime').value=O.time;$('oAuto').checked=O.auto;$('oSnd').checked=O.snd;$('oVoice').checked=O.voice;$('addP').disabled=!idle||S.P.length>=max();
+ $('plist').innerHTML=(idle||g?'':'<p>칩과 자리는 이번 판이 끝나면 바꿀 수 있어요.</p>')+S.P.map((p,i)=>{const d=p.stack+p.total-p.buy;return `<div class="row"><p><b>${n(p.stack)}</b>, 받은 칩 ${n(p.buy)}${p.re?` (리바인 ${p.re}회)`:''}, 손익 <b>${d>0?'+':''}${n(d)}</b></p>${g?`<b>${esc(p.name)}</b>`:`<div><input id="pn${i}" data-n="${i}" aria-label="이름" maxlength="10" value="${esc(p.name)}"><button data-b="${i}" ${idle?'':'disabled'}>+${short(RE())}</button><button data-s="${i}" ${idle?'':'disabled'}>${p.sit?'복귀':'쉬기'}</button></div><div><button data-u="${i}" ${idle&&i?'':'disabled'}>한 자리 앞으로</button><button data-k="${i}" ${idle&&S.P.length>2&&!(N.role&&p.id=='host')?'':'disabled'}>빼기</button></div>`}</div>`}).join('');
  $('log').innerHTML=S.log.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>아직 없어요</li>'}
 $('menu').onclick=()=>{resetArm=0;plist();$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();$('dlg').onclose=()=>draw();
-$('plist').onclick=e=>{const d=e.target.dataset;if(d.b){push();const p=S.P[d.b];p.stack+=S.start;p.buy+=S.start}else if(d.s){push();S.P[d.s].sit=!S.P[d.s].sit}else if(d.u)moveUp(+d.u);else if(d.k)kick(+d.k);else return;plist();save()};
+$('plist').onclick=e=>{const d=e.target.dataset;if(d.b){push();const p=S.P[d.b];{const a=RE();p.stack+=a;p.buy+=a;p.re=(p.re||0)+1}}else if(d.s){push();S.P[d.s].sit=!S.P[d.s].sit}else if(d.u)moveUp(+d.u);else if(d.k)kick(+d.k);else return;plist();save()};
 $('plist').onchange=e=>{const i=e.target.dataset.n;if(i){S.P[i].name=e.target.value.trim()||S.P[i].name;save()}};
 $('conv').onclick=()=>{const c=newCode();Object.assign(N,{role:'host',id:'host',name:'',map:{},on:['host','board'],board:true,code:c});hostOpen();plist();save();draw();$('dlg').scrollTop=0};
 $('addP').onclick=()=>{push();S.P.push(seat('플레이어 '+(S.P.length+1),S.start));plist();save()};
+$('oRe').onchange=e=>{const v=num(e.target);if(v>=S.unit)S.re=v;else toast('기본 배팅보다 크게 적어주세요');plist();save()};
 $('oGame').onchange=e=>{const g=e.target.value;if(S.P.length>MX[g])toast(`${GN[g]}는 ${MX[g]}명까지예요`);else{push();S.g=g}plist();save()};
 $('oUnit').onchange=e=>{const v=num(e.target);if(v){push();S.unit=v}plist();save()};
 $('oTime').onchange=e=>{O.time=+e.target.value;left=O.time;save()};$('oAuto').onchange=e=>{O.auto=e.target.checked;save()};$('oVoice').onchange=e=>{O.voice=e.target.checked;save()};$('oSnd').onchange=e=>{O.snd=e.target.checked;save()};
@@ -414,12 +428,15 @@ function hear(c,m){try{m=clean(typeof m=='string'?JSON.parse(m):m)}catch(e){retu
   if(!p){if(S.P.length>=max())return tx(c,{t:'no',m:'자리가 꽉 찼어요'});let k=nm,i=2;while(S.P.some(p=>p.name==k))k=nm.slice(0,8)+i++;p=seat(k,S.start);S.P.push(p);H=[];toast(k+' 입장')}
   if(!p.id){p.id=rid();H=[]}N.map['t'+m.tok]=p.id;for(const[o,id]of[...conns])if(o!=c&&id==p.id){conns.delete(o);o.close()}
   conns.set(c,p.id);online();tx(c,{t:'you',id:p.id,name:p.name});force=true;return draw()}
- const id=conns.get(c);if(!id||m.key!=key())return;
+ const id=conns.get(c);if(!id)return;
+ if(m.t=='rb'||m.t=='ub'){const p=S.P[m.i];if(p&&(id=='board'||p.id==id)){m.t=='rb'?rebuy(m.i):unbuy(m.i);draw()}return}
+ if(m.t=='undo'){const p=S.P.find(p=>p.id==id);if(!p||!H.length||S.phase=='lobby')return;if(S.by==id){undo();return toast(p.name+'님이 방금 누른 걸 되돌렸어요')}if(!$('ask').open){$('aname').textContent=p.name+'님이 되돌리기를 요청했어요';$('ask').showModal();audio(t=>ring(t,880,.25,.3))}return}
+ if(m.key!=key())return;
  if(m.t=='boss'&&S.phase=='hula')return passTo(m.i);
  if(m.t=='boss'){if(S.phase=='boss')boss(m.i);return}
  if(m.t!='do')return;if(m.a=='deal'){if(S.phase=='deal'){dealt();draw()}return}
  if((S.phase!='bet'&&S.phase!='hula')||(id=='board'?S.P[S.turn].id:S.P[S.turn].id!=id))return;
- if(m.a=='plus'){left+=30;beeped=99;force=true;draw()}else if(S.phase=='hula'){if(m.a=='pass')passTo(next(S.turn,p=>p.in));else if(m.a=='won')hulaEnd(S.turn);else if(m.a=='stop')hulaEnd(-1)}else if(['fold','call','raise'].includes(m.a))act(m.a,m.r)}
+ if(m.a=='plus'){left+=30;beeped=99;force=true;draw()}else if(S.phase=='hula'){if(m.a=='pass')passTo(next(S.turn,p=>p.in));else if(m.a=='won')hulaEnd(S.turn);else if(m.a=='stop')hulaEnd(-1)}else if(['fold','call','raise'].includes(m.a)){const h=H.length;act(m.a,m.r);if(H.length!=h||H.length>=60)S.by=id}}
 /* 친구 */
 function guestOpen(){shut();linked=false;if(!lost0)lost0=Date.now();heard=Date.now();note('방에 연결하는 중이에요');clearTimeout(relT);if(rel||N.relay)relGuest();else relT=setTimeout(()=>{if(guest()&&!linked){relGuest();note('다른 경로로 연결하는 중이에요')}},3500);
  const p=peer=new Peer(window.PEER_OPTS||{}),retry=t=>{if(p!=peer)return;if(!linked)relGuest();linked=false;note(t||'다시 연결하는 중이에요');if(!lost)lost=Date.now();later(guestOpen,2500)};
