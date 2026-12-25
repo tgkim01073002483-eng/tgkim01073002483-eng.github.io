@@ -1,5 +1,5 @@
 // 인터넷이 끊긴 채 새로고침해도 앱이 열리도록 파일을 보관한다 (칩 기록은 여기 저장하지 않음)
-const C='pokerchips-app-v4',F=['./','peerjs.min.js','qrcode.js','mqtt.min.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='pokerchips-app-v5',F=['./','peerjs.min.js','qrcode.js','mqtt.min.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pokerchips-app-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;
