@@ -110,7 +110,12 @@ body.board #panel{padding:20px}body.board #panel h2{font-size:clamp(34px,5vmin,5
 .win{align-items:center}.hl{width:42px;font:22px var(--big);color:#ffe2a8}#panel .win button{min-height:44px}
 #panel .who+.bar+.wide{margin-top:6px}.seat:active{transform:translate(-50%,-50%) scale(.96)}#net button{margin:6px auto 2px;display:block;background:#fff;color:#1a100c}#busy{position:fixed;inset:0;z-index:20;background:var(--bg);padding:30vh 24px 0;text-align:center}#busy .go{max-width:420px}
 #kakao{background:var(--brass);color:#1a100c;padding:10px 16px;text-align:center;font-weight:600}#kakao button{background:#1a100c;color:#fff;margin-left:8px}#exit button{width:100%;margin-top:8px}
-</style><script src="peerjs.min.js"></script><script src="qrcode.js"></script></head><body>
+.steps{display:flex;gap:4px;margin:-2px 0 12px}.steps span{flex:1;text-align:center;font-size:13px;font-weight:600;padding:5px 0;border-radius:6px;background:#2b1f1a;color:#b9a596}.steps .past{background:#4a3528;color:#e8d6bd}.steps .now{background:var(--brass);color:#1a100c}
+.dealing{display:flex;gap:16px;align-items:center;min-height:76px}.tag{display:inline-block;font-size:14px;font-weight:600;color:#1a100c;background:#f8ecd9;border-radius:6px;padding:3px 9px;margin-bottom:7px}
+.cards{display:flex;flex:none;padding-left:26px}.cards i{width:42px;height:60px;margin-left:-26px;border-radius:5px;background:#fff;border:1px solid #0006;box-shadow:-2px 2px 5px #0007}.cards .dn{background:repeating-linear-gradient(45deg,#a3142b 0 4px,#c8324a 4px 8px);border:3px solid #fff}
+.how{margin:6px 0 8px;padding-left:22px}.how li{margin:5px 0}body.board .how,body.board .tag{font-size:19px}body.board .steps span{font-size:17px;padding:8px 0}
+@media(min-width:900px){body.board .dealing{flex-direction:column;align-items:flex-start}}
+</style><script src="peerjs.min.js"></script><script src="qrcode.js"></script><script src="mqtt.min.js"></script></head><body>
 <div id="busy" hidden><h2>이 기기의 다른 탭에서 열려 있어요</h2><p>다른 폰이나 태블릿과는 상관없어요. 여기서 이어서 하려면 아래를 누르세요.</p><button class="go" id="here">여기서 열기</button></div>
 <div id="kakao" hidden>카톡 안에서는 연결이 자주 끊겨요.<button id="kgo">크롬·사파리로 열기</button></div>
 <main id="setup">
@@ -141,6 +146,7 @@ body.board #panel{padding:20px}body.board #panel h2{font-size:clamp(34px,5vmin,5
 <label>게임<select id="oGame"><option value="h">홀덤</option><option value="s">세븐포커</option><option value="l">하이로우</option><option value="u">훌라</option></select></label><label><span id="lUnit2"></span><input id="oUnit" inputmode="numeric"></label></div>
 <label class="chk host"><input type="checkbox" id="oAuto">시간이 다 되면 자동으로 체크 또는 폴드</label>
 <label class="chk"><input type="checkbox" id="oSnd">효과음</label>
+<label class="chk"><input type="checkbox" id="oVoice">패 돌리기 음성 안내 (전광판에서 나와요)</label>
 <div id="plist"></div><p id="cv"><button id="conv" style="width:100%">각자 폰 연결하기 (이 기기는 전광판이 돼요)</button></p><p class="host"><button id="addP">폰 없는 플레이어 앉히기</button></p>
 <h2>지난 판</h2><ol id="log"></ol>
 <p><button id="reset">처음부터 새 게임</button></p></dialog>
@@ -151,15 +157,15 @@ const $=i=>document.getElementById(i),KEY='pokerroom1',COL=['#d8cdbc','#c8102e',
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>x.toLocaleString('ko-KR');
 const short=x=>x>=1e4&&x%1e3==0?x/1e4+'만':x>=1e3&&x%1e3==0?x/1e3+'천':n(x);
 const num=e=>Math.max(0,Math.floor(+String(e.value).replace(/[^\d]/g,'')||0));
-const STR={h:['프리플랍','플랍','턴','리버'],s:['4구','5구','6구','히든']};STR.l=STR.s;const GN={h:'홀덤',s:'세븐포커',l:'하이로우',u:'훌라'},MX={h:9,s:7,l:7,u:6},UN=g=>g=='h'?'스몰 블라인드':g=='u'?'기본 금액 (1등 차이당)':'앤티',UU=g=>g=='h'?'블라인드':g=='u'?'기본 금액':'앤티',DEAL=['','플랍 3장을 펴세요','턴 1장을 펴세요','리버 1장을 펴세요'];
+const STR={h:['프리플랍','플랍','턴','리버'],s:['4구','5구','6구','히든']};STR.l=STR.s;STR.u=Array(4).fill('패 돌리기');const GN={h:'홀덤',s:'세븐포커',l:'하이로우',u:'훌라'},MX={h:9,s:7,l:7,u:6},UN=g=>g=='h'?'스몰 블라인드':g=='u'?'기본 금액 (1등 차이당)':'앤티',UU=g=>g=='h'?'블라인드':g=='u'?'기본 금액':'앤티',DEAL=['','플랍 3장을 펴세요','턴 1장을 펴세요','리버 1장을 펴세요'];
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(36)).join('');
 const N={role:'',code:'',id:'',map:{},name:'',board:false,tok:rid()+rid(),on:[],skew:0};let EV=[],lastJ='',force=false,proxy='',ding='',multi=true,joining=false;
 const guest=()=>N.role=='guest',meI=()=>Math.max(0,S.P.findIndex(p=>p.id&&p.id==N.id)),rest=()=>S.phase=='idle'||S.phase=='lobby',key=()=>[S.no,S.phase,S.street,S.turn,S.cur].join('_');
 const mine=()=>(S.phase=='bet'||S.phase=='hula')&&!!N.role&&S.P[S.turn].id==N.id,canPress=()=>!N.role||mine()||(!S.P[S.turn].id&&(N.role=='host'||N.board))||(N.role=='host'&&proxy==key());
 let bak=null,noSave=0,dead=false;
-let S=null,O={time:30,auto:false,snd:true},H=[],D={g:'h',names:['플레이어 1','플레이어 2','플레이어 3','플레이어 4']},raise=0,left=0,paused=false,beeped=99,resetArm=0;
-const save=()=>{if(dead)return;try{localStorage.setItem(KEY,JSON.stringify({S:guest()?null:S,B:guest()?S||bak:null,O,H:guest()?[]:H.slice(-15),N:{role:N.role,code:N.code,id:N.id,map:N.map,name:N.name,board:N.board,tok:N.tok}}))}catch(e){if(!noSave){noSave=1;toast('이 브라우저는 저장이 막혀 있어요. 시크릿 모드를 끄고 열어주세요.')}}sync()};
+let S=null,O={time:30,auto:false,snd:true,voice:true},H=[],D={g:'h',names:['플레이어 1','플레이어 2','플레이어 3','플레이어 4']},raise=0,left=0,paused=false,beeped=99,resetArm=0;
+const save=()=>{if(dead)return;try{localStorage.setItem(KEY,JSON.stringify({S:guest()?null:S,B:guest()?S||bak:null,O,H:guest()?[]:H.slice(-15),N:{role:N.role,code:N.code,id:N.id,map:N.map,name:N.name,board:N.board,relay:N.relay,tok:N.tok}}))}catch(e){if(!noSave){noSave=1;toast('이 브라우저는 저장이 막혀 있어요. 시크릿 모드를 끄고 열어주세요.')}}sync()};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
 let AC;const beep=(f,d)=>{if(!O.snd)return;try{AC=AC||new AudioContext();AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
 /* 효과음: 녹음 파일 없이 칩, 노크, 카드 소리를 합성 */
@@ -196,12 +202,14 @@ function hand(){
  const ok=p=>p.stack>0&&!p.sit;if(S.P.filter(ok).length<2)return toast('칩이 있는 사람이 2명 이상 필요해요');
  push();if(S.up&&Date.now()-S.lvl>=S.up*6e4){S.unit*=2;S.lvl=Date.now();toast(S.g=='h'?`블라인드 ${n(S.unit)}/${n(S.unit*2)}로 올랐어요`:`${UU(S.g)} ${n(S.unit)}로 올랐어요`)}
  S.P.forEach(p=>Object.assign(p,{in:ok(p),fold:false,acted:false,bet:0,total:0,last:''}));
- if(S.phase=='lobby')S.lvl=Date.now();S.no++;S.street=0;S.res=null;if(S.g=='u'){S.dealer=S.dealer>=0&&S.P[S.dealer]&&S.P[S.dealer].in?S.dealer:next(S.dealer,p=>p.in);S.turn=S.dealer;S.cur=0;S.phase='hula';return clock()}
+ if(S.phase=='lobby')S.lvl=Date.now();S.no++;S.street=0;S.res=null;if(S.g=='u'){S.dealer=S.dealer>=0&&S.P[S.dealer]&&S.P[S.dealer].in?S.dealer:next(S.dealer,p=>p.in);S.turn=S.dealer;S.cur=0;S.phase='deal';return}
  S.dealer=next(S.dealer,p=>p.in);S.min=big();
  if(S.g=='h'){const hu=S.P.filter(p=>p.in).length==2,sb=hu?S.dealer:next(S.dealer,p=>p.in),bb=next(sb,p=>p.in);
-  pay(S.P[sb],S.unit);S.P[sb].last='SB';pay(S.P[bb],S.unit*2);S.P[bb].last='BB';S.cur=S.unit*2;S.phase='bet';ev('in',sb,S.unit);ev('in',bb,S.unit*2);step(bb)}
+  pay(S.P[sb],S.unit);S.P[sb].last='SB';pay(S.P[bb],S.unit*2);S.P[bb].last='BB';S.cur=S.unit*2;S.phase='deal';S.from=bb;ev('in',sb,S.unit);ev('in',bb,S.unit*2)}
  else{S.P.forEach(p=>{if(p.in){pay(p,S.unit);p.bet=0;}});ev('ante');S.cur=0;if(S.P.filter(able).length<2)show();else S.phase='boss'}
 }
+/* 패를 다 돌린 뒤에만 배팅과 타이머가 시작된다 */
+function dealt(){if(S.phase!='deal')return;push();if(S.g=='u'){S.phase='hula';clock()}else step(S.street?S.dealer:S.from)}
 function passTo(i){if(!S.P[i]||!S.P[i].in)return;push();S.turn=i;S.street++;ev('muck');clock();draw()}
 function hulaEnd(w){push();S.phase='hset';S.rank=w>=0?[w]:[];S.x={hula:false,no:[],all:-1,flat:S.x.flat};draw()}
 /* 훌라 정산: 2등은 1배, 3등은 2배... 훌라와 미등록은 각각 2배, 독박은 한 사람이 전부 */
@@ -251,9 +259,10 @@ function draw(){
   const on=(S.phase=='bet'||S.phase=='hula')&&S.turn==i,pk=S.phase=='boss'&&live(p),off=p.fold||p.sit||(!p.in&&!rest())||(!p.stack&&!p.in);
   return `<button class="seat ${on?'on':''} ${off?'off':''} ${pk?'pick':''} ${N.role&&p.id==N.id?'me':''}" data-seat="${i}" style="left:${spot(i,1)[0]}%;top:${spot(i,1)[1]}%"><span>${N.role&&p.id?`<i class="dot ${N.on.includes(p.id)?'':'no'}"></i>`:''}${esc(p.name)}</span><b${p.stack>=1e6?` style="font-size:15px;line-height:22px"`:""}>${n(p.stack)}</b><small>${p.sit?'쉬는 중':[p.last,p.bet?n(p.bet):''].filter(Boolean).join(' ')||(!p.stack&&!p.in?'칩 없음':'&nbsp;')}</small>${S.g=='h'&&S.dealer==i?'<em title="딜러">D</em>':S.g=='u'&&S.dealer==i?'<em title="선">선</em>':''}</button>`}).join('');
  let h='';
- if(S.phase=='idle')h=`<h2>${S.res?esc(S.res):'자리에 앉으셨나요?'}</h2><p>${S.no?'카드를 섞고 다음 판을 시작하세요. 칩 추가와 자리 비움은 설정에서 바꿔요.':'시작하면 '+(S.g=='u'?'선부터 차례 타이머가 돌아요.':UU(S.g)+(S.g=='h'?'가':'가')+' 자동으로 나갑니다.')}</p><button class="wide" data-a="hand">${S.no?'다음 판':'첫 판 시작'}</button>`;
- if(S.phase=='deal')h=`<h2>${DEAL[S.street]}</h2><p>카드를 편 다음 누르면 배팅과 타이머가 시작돼요.</p><button class="wide" data-a="deal">${STR.h[S.street]} 배팅 시작</button>`;
- if(S.phase=='boss')h=`<h2>${STR.s[S.street]}: 보스를 누르세요</h2><p>${S.street==3?'마지막 장은 덮어서 돌리고':'카드를 돌리고'}, 오픈 패가 가장 높은 사람의 자리를 위에서 누르면 그 사람부터 배팅해요.</p>`;
+ if(S.phase=='idle')h=`<h2>${S.res?esc(S.res):'자리에 앉으셨나요?'}</h2><p>${S.no?'카드를 섞고 다음 판을 시작하세요. 칩 추가와 자리 비움은 설정에서 바꿔요.':'시작하면 패부터 돌리고, '+(S.g=='u'?'선부터 차례 타이머가 돌아요.':UU(S.g)+(S.g=='h'?'가':'가')+' 자동으로 나갑니다.')}</p><button class="wide" data-a="hand">${S.no?'다음 판':'첫 판 시작'}</button>`;
+ const cards=(up,down)=>`<div class="cards" aria-hidden="true">${'<i class="dn"></i>'.repeat(down)}${'<i></i>'.repeat(up)}</div>`,first=()=>{const i=next(S.dealer,p=>p.in);return i<0?'':esc(S.P[i].name)};
+ if(S.phase=='deal'){const pre=!S.street;h=`<div class="dealing">${S.g=='u'?cards(0,7):pre?cards(0,2):cards(S.street==1?3:1,0)}<div><span class="tag">패 돌리는 중, 타이머 멈춤</span><h2>${S.g=='u'?'한 사람당 7장씩':pre?'한 사람당 2장씩':DEAL[S.street]}</h2></div></div><p>${S.g=='u'?`선은 <b>${esc(S.P[S.dealer].name)}</b>님이에요. 남은 카드는 가운데에 두세요.`:pre?`딜러는 <b>${esc(S.P[S.dealer].name)}</b>님, <b>${first()}</b>님부터 시계 방향으로 덮어서 나눠주세요.`:'맨 위 1장은 버리고 가운데에 앞면으로 펴세요.'}</p><button class="wide" data-a="deal">${S.g=='u'?'다 돌렸어요, 게임 시작':pre?'다 돌렸어요, 배팅 시작':'폈어요, 배팅 시작'}</button>`}
+ if(S.phase=='boss')h=`<div class="dealing">${S.street==0?cards(2,2):S.street==3?cards(0,1):cards(1,0)}<div><span class="tag">패 돌리는 중, 타이머 멈춤</span><h2>${['한 사람당 4장까지','1장씩 펴서','1장씩 펴서','마지막 1장씩 덮어서'][S.street]}</h2></div></div><ol class="how"><li>${S.street?'살아 있는 사람에게만 돌리세요.':'2장은 덮고 2장은 보이게 하세요.'}</li><li>다 돌렸으면 <b>보이는 패가 가장 높은 사람(보스)</b>의 자리를 위 테이블에서 누르세요. 그 사람부터 배팅해요.</li></ol>`;
  if(S.phase=='lobby')h=lobby();
  if(S.phase=='show')h=`<h2>누가 이겼나요?</h2><p>${S.street<3?'남은 카드를 모두 돌린 뒤 고르세요. ':''}비겼으면 여러 명을 누르면 나눠 줍니다.</p>`+S.pots.map((q,i)=>`<b>${S.pots.length>1?(i?'사이드 팟 '+i:'메인 팟'):'팟'} ${n(q.amt)}</b>${(S.g=='l'&&q.el.length>1?['picks','lows']:['picks']).map(k=>`<div class="win">${S.g=='l'&&q.el.length>1?`<span class="hl">${k=='picks'?'하이':'로우'}</span>`:''}${q.el.map(j=>`<button data-w="${i},${j},${k}" aria-pressed="${S[k][i].includes(j)}">${esc(S.P[j].name)}</button>`).join('')}</div>`).join('')}`).join('')+(S.g=='l'?'<p>하이와 로우가 반씩 가져가요. 스윙에 성공하면 양쪽 모두 그 사람을, 한쪽만 이긴 사람이 있으면 그쪽만 고르세요.</p>':'')+`<button class="wide" data-a="pay" ${S.picks.every((x,i)=>x.length||S.lows[i].length)?'':'disabled'}>칩 지급</button>`;
  if(guest()&&S.phase=='idle')h=`<h2>${S.res?esc(S.res):'곧 시작해요'}</h2><p>방장이 다음 판을 시작하면 이어집니다.</p>`+(N.board?invite():'');
@@ -274,9 +283,14 @@ function draw(){
   <div class="act"><button class="fold" data-a="fold">${F}</button><button class="call" data-a="call">${need>0?(c==p.stack?'올인 콜 ':'콜 ')+n(c):'체크'}</button><button class="raise" data-a="raise" ${canGo(p,c,raise)?'':'disabled'}>${raise&&!canGo(p,c,raise)?'최소 '+n(S.min):raise&&raise==room?'올인 '+n(c+raise):S.cur?'레이즈':'베팅'}</button></div>`;
  }
  if(N.role&&S.phase!='lobby'){const m=S.P.find(p=>p.id==N.id);if(m)h+=`<div class="mine"><span>내 칩${m.last?', '+esc(m.last):''}</span><b>${n(m.stack)}</b></div>`}
- $('panel').innerHTML=h;tick(0);
+ if(S.g!='u'&&['deal','boss','bet','show'].includes(S.phase)){const now=S.phase=='show'?4:S.street;h=`<div class="steps">${[...(S.g=='h'?['2장','플랍','턴','리버']:STR.s),'쇼다운'].map((x,i)=>`<span class="${i==now?'now':i<now?'past':''}">${x}</span>`).join('')}</div>`+h}
+ $('panel').innerHTML=h;tick(0);say();
  if(mine()&&ding!=key()){ding=key();try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}audio(t=>{ring(t+.5,880,.25,.25);ring(t+.65,1320,.25,.4)})}
 }
+/* 음성 안내: 전광판(없으면 방장이나 혼자 쓰는 기기)에서만 */
+let said='';function say(){const k=[S.no,S.phase,S.phase=='bet'||S.phase=='hula'?'':S.street].join();if(said==k)return;const first=!said;said=k;if(first||!O.voice||!window.speechSynthesis||(N.role&&!N.board&&(guest()||N.on.includes('board'))))return;
+ const t=S.phase=='deal'?(S.g=='u'?'일곱 장씩 나눠 주세요':['두 장씩 나눠 주세요','플랍 세 장 펴 주세요','턴 카드 펴 주세요','리버 카드 펴 주세요'][S.street]):S.phase=='boss'?['네 장까지 나눠 주세요','한 장씩 펴서 주세요','한 장씩 펴서 주세요','마지막 장, 덮어서 주세요'][S.street]:S.phase=='show'?'패를 공개해 주세요':'';if(!t)return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.speak(u)}catch(e){}}
 function info(){let s=S.g=='h'?`블라인드 ${n(S.unit)}/${n(S.unit*2)}`:`${UU(S.g)} ${n(S.unit)}`;
  if(S.up&&S.phase!='lobby'){const r=Math.max(0,Math.ceil((S.lvl+S.up*6e4-Date.now()-N.skew)/1e3));s+=r?`, ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')} 뒤 2배`:', 다음 판부터 2배'}
  $('info').innerHTML=`<b>${GN[S.g]}${S.no?' '+S.no+'판':''}</b>${s}`}
@@ -297,7 +311,7 @@ $('panel').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  if(b.dataset.w){const w=b.dataset.w.split(','),i=+w[0],j=+w[1],x=S[w[2]=='lows'?'lows':'picks'][i],k=x.indexOf(j);k<0?x.push(j):x.splice(k,1);return draw()}
  if(b.dataset.h){const[k,jj]=b.dataset.h.split(','),j=+jj,x=S.x,t=(l,v)=>{const i=l.indexOf(v);i<0?l.push(v):l.splice(i,1)};if(k=='rank')t(S.rank,j);else if(k=='no')t(x.no,j);else if(k=='all')x.all=x.all==j?-1:j;else x[k]=!x[k];if(k=='rank'){x.no=[];x.all=-1;const L=S.P.flatMap((p,i)=>p.in&&!S.rank.includes(i)?[i]:[]);if(L.length==1&&S.rank.includes(j))S.rank.push(L[0])}return draw()}
  if(a=='pass')return passTo(next(S.turn,p=>p.in));if(a=='won')return hulaEnd(S.turn);if(a=='stop')return hulaEnd(-1);if(a=='hpay')hulaPay();else
- if(a=='hand')hand();else if(a=='deal'){if(S.phase!='deal')return;push();step(S.dealer)}else if(a=='pay'){push();finish(S.pots,S.picks,S.g=='l'?S.lows:null)}
+ if(a=='hand')hand();else if(a=='deal')dealt();else if(a=='pay'){push();finish(S.pots,S.picks,S.g=='l'?S.lows:null)}
  else if(a=='clear')raise=0;else if(a=='plus'){left+=30;beeped=99;force=true}else if(a=='pause'){paused=!paused;force=true}else return act(a,raise);
  draw()};
 const busy=()=>{if(N.role=='host'&&tries>0){toast('방장이 바뀌었는지 확인하는 중이에요. 잠시만요.');return true}return false};
@@ -305,7 +319,7 @@ $('table').onclick=e=>{const b=e.target.closest('[data-seat]');if(busy())return;
 function boss(i){if(!S.P[i]||!live(S.P[i]))return;if(guest())return tx(conn,{t:'boss',i,key:key()});push();step(i-1);draw()}
 $('undo').onclick=()=>{if(!busy()&&H.length&&!guest()){S=JSON.parse(H.pop());clock();draw()}};
 /* 설정 창 */
-function plist(){const idle=rest(),g=guest();document.querySelectorAll('.host').forEach(e=>e.hidden=g);$('dinv').innerHTML=N.role?invite()+(g?'':'<p>자기 자리 이름과 같은 이름으로 들어오면 그 자리의 칩을 이어서 써요. 폰이 없는 자리는 이 기기에서 눌러요.</p>'):'';$('cv').hidden=!!N.role;if(!resetArm)$('reset').textContent=g?'방 나가기':N.role?'방 닫고 새 게임':'처음부터 새 게임';$('lUnit2').textContent=UN(S.g);$('oGame').value=S.g;$('oGame').disabled=!idle;$('oUnit').value=S.unit;$('oUnit').disabled=!idle;$('oTime').value=O.time;$('oAuto').checked=O.auto;$('oSnd').checked=O.snd;$('addP').disabled=!idle||S.P.length>=max();
+function plist(){const idle=rest(),g=guest();document.querySelectorAll('.host').forEach(e=>e.hidden=g);$('dinv').innerHTML=N.role?invite()+(g?'':'<p>자기 자리 이름과 같은 이름으로 들어오면 그 자리의 칩을 이어서 써요. 폰이 없는 자리는 이 기기에서 눌러요.</p>'):'';$('cv').hidden=!!N.role;if(!resetArm)$('reset').textContent=g?'방 나가기':N.role?'방 닫고 새 게임':'처음부터 새 게임';$('lUnit2').textContent=UN(S.g);$('oGame').value=S.g;$('oGame').disabled=!idle;$('oUnit').value=S.unit;$('oUnit').disabled=!idle;$('oTime').value=O.time;$('oAuto').checked=O.auto;$('oSnd').checked=O.snd;$('oVoice').checked=O.voice;$('addP').disabled=!idle||S.P.length>=max();
  $('plist').innerHTML=(idle||g?'':'<p>칩과 자리는 이번 판이 끝나면 바꿀 수 있어요.</p>')+S.P.map((p,i)=>{const d=p.stack+p.total-p.buy;return `<div class="row"><p><b>${n(p.stack)}</b>, 받은 칩 ${n(p.buy)}, 손익 <b>${d>0?'+':''}${n(d)}</b></p>${g?`<b>${esc(p.name)}</b>`:`<div><input id="pn${i}" data-n="${i}" aria-label="이름" maxlength="10" value="${esc(p.name)}"><button data-b="${i}" ${idle?'':'disabled'}>+${short(S.start)}</button><button data-s="${i}" ${idle?'':'disabled'}>${p.sit?'복귀':'쉬기'}</button></div><div><button data-u="${i}" ${idle&&i?'':'disabled'}>한 자리 앞으로</button><button data-k="${i}" ${idle&&S.P.length>2&&!(N.role&&p.id=='host')?'':'disabled'}>빼기</button></div>`}</div>`}).join('');
  $('log').innerHTML=S.log.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>아직 없어요</li>'}
 $('menu').onclick=()=>{resetArm=0;plist();$('dlg').showModal()};
@@ -316,7 +330,7 @@ $('conv').onclick=()=>{const c=newCode();Object.assign(N,{role:'host',id:'host',
 $('addP').onclick=()=>{push();S.P.push(seat('플레이어 '+(S.P.length+1),S.start));plist();save()};
 $('oGame').onchange=e=>{const g=e.target.value;if(S.P.length>MX[g])toast(`${GN[g]}는 ${MX[g]}명까지예요`);else{push();S.g=g}plist();save()};
 $('oUnit').onchange=e=>{const v=num(e.target);if(v){push();S.unit=v}plist();save()};
-$('oTime').onchange=e=>{O.time=+e.target.value;left=O.time;save()};$('oAuto').onchange=e=>{O.auto=e.target.checked;save()};$('oSnd').onchange=e=>{O.snd=e.target.checked;save()};
+$('oTime').onchange=e=>{O.time=+e.target.value;left=O.time;save()};$('oAuto').onchange=e=>{O.auto=e.target.checked;save()};$('oVoice').onchange=e=>{O.voice=e.target.checked;save()};$('oSnd').onchange=e=>{O.snd=e.target.checked;save()};
 $('reset').onclick=()=>{if(!resetArm){resetArm=1;$('reset').textContent=guest()?'한 번 더 누르면 방에서 나가요':'한 번 더 누르면 칩 기록이 모두 지워져요';return}if(N.role){$('dlg').close();return leave()}stash();D={g:S.g,names:S.P.map(p=>p.name)};S=null;H=[];$('dlg').close();draw()};
 /* 첫 화면 */
 $('art').innerHTML=[4,7,9,6,3].map((k,i)=>`<div style="--c:${COL[i]}">${'<i></i>'.repeat(k)}</div>`).join('');
@@ -354,16 +368,39 @@ function kick(i){if(!rest()||!S.P[i])return;const p=S.P[i];if(i<=S.dealer&&S.dea
 const online=()=>{N.on=['host',...(N.board?['board']:[]),...[...conns.values()].filter(Boolean)]};
 function sync(){if(N.role!='host'||!S){EV=[];return}const j=JSON.stringify([S,N.on,O.time]);if(j==lastJ&&!force&&!EV.length)return;lastJ=j;force=false;
  const m=JSON.stringify({t:'s',S,on:N.on,left,paused,time:O.time,now:Date.now(),ev:EV});EV=[];for(const[c,id]of conns)if(id)tx(c,m)}
+/* 중계 연결: 와이파이가 서로 달라 직접 연결이 막히면 공개 MQTT 서버를 거친다. 내용은 방 코드로 만든 키로 암호화 */
+const RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'],CID=rid();let rel=null,linked=false,lost0=0,relT=0;
+const b64=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+function relClose(ms){clearTimeout(relT);const r=rel;rel=null;if(r){r.dead=true;setTimeout(()=>r.cl.forEach(c=>c.end(true)),ms||0)}}
+async function relOpen(host,onmsg){if(rel&&rel.code==N.code&&rel.host==host){rel.onmsg=onmsg;return}relClose();if(!window.mqtt||!crypto.subtle)return;const r=rel={code:N.code,host,onmsg,cl:[],rc:new Map(),out:Promise.resolve(),dead:false},E=new TextEncoder();
+ try{const raw=await crypto.subtle.importKey('raw',E.encode(N.code),'PBKDF2',false,['deriveBits','deriveKey']),kd=x=>({name:'PBKDF2',hash:'SHA-256',salt:E.encode('pubchips-'+x),iterations:60000});
+ r.key=await crypto.subtle.deriveKey(kd('key'),raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);r.top='pubchips/'+b64(new Uint8Array(await crypto.subtle.deriveBits(kd('topic'),raw,128)))+'/'}catch(e){if(rel==r)rel=null;return}
+ if(r.dead)return;r.cl=RELAYS.map((u,b)=>{const c=mqtt.connect(u,{clientId:'pc'+rid(),clean:true,keepalive:25,reconnectPeriod:3000,connectTimeout:8000}),t=r.top+(host?'h':'g/'+CID);let q=Promise.resolve();
+  c.on('connect',()=>c.subscribe(t,{qos:0},()=>{if(!r.dead&&!host)relAsk()}));c.on('error',()=>{});
+  c.on('message',(_,d)=>{q=q.then(async()=>{const a=new Uint8Array(d);if(a.length<13||a.length>3e5||r.dead)return;const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},r.key,a.slice(12));if(!r.dead)r.onmsg(b,JSON.parse(new TextDecoder().decode(p)))}).catch(()=>{})});return c})}
+function relSend(r,b,to,o){if(!r||r.dead)return;r.out=r.out.then(async()=>{const c=r.cl[b];if(!c||!c.connected)return;const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},r.key,new TextEncoder().encode(JSON.stringify(o)))),m=new Uint8Array(12+x.length);m.set(iv);m.set(x,12);c.publish(r.top+to,m,{qos:0})}).catch(()=>{})}
+const relAsk=()=>{if(rel&&!rel.host)rel.cl.forEach((c,b)=>relSend(rel,b,'h',{c:CID,q:1}))};
+const relConn=(r,b,to,cid)=>{const c={open:true,seen:Date.now(),relay:true,send(m){if(c.open)relSend(r,b,to,{c:cid,m})},close(){if(c.open){relSend(r,b,to,{c:cid,x:1});c.open=false;r.rc.delete(b+cid)}}};return c};
+/* 방장: 중계로 온 친구를 직접 연결과 똑같이 다룬다 */
+const relHost=()=>relOpen(true,(b,o)=>{const r=rel;if(!o||typeof o.c!='string'||!/^[a-z0-9]{6,30}$/.test(o.c)||N.role!='host')return;if(o.q)return relSend(r,b,'g/'+o.c,{ok:1});const k=b+o.c;let c=r.rc.get(k);if(o.x){if(c){c.open=false;r.rc.delete(k);drop(c)}return}
+ if(!c){let y=o.m;try{if(typeof y=='string')y=JSON.parse(y)}catch(e){return}if(!y||y.t!='hi')return relSend(r,b,'g/'+o.c,{x:1});if(r.rc.size>40)return;c=relConn(r,b,'g/'+o.c,o.c);r.rc.set(k,c);conns.set(c,'')}
+ if(!conns.has(c))conns.set(c,'');c.seen=Date.now();hear(c,o.m)});
+/* 친구: 방장이 중계로 대답하면 그 길을 쓴다 */
+const relGuest=()=>relOpen(false,(b,o)=>{if(!guest()||!o)return;if(o.ok&&!linked){linked=true;N.relay=true;const p=peer;peer=null;clearTimeout(again);if(p)try{p.destroy()}catch(e){}conn=relConn(rel,b,'h',CID);conn.b=b;heard=Date.now();hi(conn);return}
+ if(!conn||!conn.relay||conn.b!=b)return;if(o.x){conn.open=false;if(linked){linked=false;if(!lost)lost=Date.now();later(guestOpen,800)}return}if(o.m){heard=Date.now();hearG(o.m)}});
+const hi=c=>tx(c,{t:'hi',tok:N.tok,name:N.name,board:N.board,take});
+setInterval(()=>{if(!guest()||linked)return;relAsk();if(lost0&&Date.now()-lost0>12000){const k=rel?rel.cl.filter(c=>c.connected).length:0;note(k?`방장 응답을 기다리는 중 (중계 서버 ${k}곳 연결됨). 태블릿도 새로고침했는지, 화면이 켜져 있는지, 코드가 ${N.code}인지 확인하세요.`:'인터넷이나 중계 서버에 닿지 못했어요. 와이파이나 데이터를 확인하세요.')}},1500);
 function hostOpen(){shut();lost=0;note('방을 여는 중이에요');const p=peer=new Peer(PRE+N.code,window.PEER_OPTS||{});
- p.on('open',()=>{if(p==peer){tries=0;note('')}});
+ p.on('open',()=>{if(p==peer){tries=0;note('');relHost()}});
  p.on('connection',c=>{conns.set(c,'');c.seen=Date.now();c.on('data',m=>{c.seen=Date.now();if(p==peer)hear(c,m)});c.on('close',()=>drop(c));c.on('error',()=>drop(c))});
  p.on('disconnected',()=>{if(p==peer){note('인터넷 연결을 확인하는 중이에요. 이미 들어온 친구는 계속할 수 있어요.');later(()=>{if(p==peer)p.destroyed?hostOpen():p.disconnected&&p.reconnect()},2500)}});
- p.on('error',e=>{if(p!=peer)return;if(p.destroyed||!p.open){if(e.type=='unavailable-id'&&++tries%2==0)return probe();note(e.type=='unavailable-id'?'방을 다시 여는 중이에요':'방 서버에 연결하지 못했어요. 다시 시도할게요.');later(()=>{if(p!=peer)return;if(p.destroyed||!conns.size)hostOpen();else if(p.disconnected)p.reconnect()},e.type=='unavailable-id'?1000:3500)}})}
+ p.on('error',e=>{if(p!=peer)return;if(p.destroyed||!p.open){if(e.type!='unavailable-id')relHost();else relClose();if(e.type=='unavailable-id'&&++tries%2==0)return probe();note(e.type=='unavailable-id'?'방을 다시 여는 중이에요':'방 서버에 연결하지 못했어요. 다시 시도할게요.');later(()=>{if(p!=peer)return;if(p.destroyed||!conns.size)hostOpen();else if(p.disconnected)p.reconnect()},e.type=='unavailable-id'?1000:3500)}})}
 /* 방 코드를 다른 기기가 쓰고 있으면 방장이 넘어간 것: 친구로 다시 들어간다 */
-function probe(){shut();const p=peer=new Peer(window.PEER_OPTS||{}),back=()=>{if(p==peer)hostOpen()};note('방 상태를 확인하는 중이에요');later(back,7000);p.on('error',()=>{if(p==peer)later(back,2000)});
- p.on('open',()=>{if(p!=peer)return;p.connect(PRE+N.code,{reliable:true,serialization:'json'}).on('open',()=>{if(p!=peer)return;stash();bak=S;S=null;H=[];N.role='guest';N.id='';N.map={};tries=0;joining=true;jform();toast('다른 기기가 방장을 이어받아서 친구로 들어가요');draw();guestOpen()})})}
+function probe(){shut();relClose();let done=false;const p=peer=new Peer(window.PEER_OPTS||{}),back=()=>{if(p==peer&&!done){relClose();hostOpen()}},found=()=>{if(p!=peer||done)return;done=true;relClose();stash();bak=S;S=null;H=[];N.role='guest';N.id='';N.map={};tries=0;joining=true;jform();toast('다른 기기가 방장을 이어받아서 친구로 들어가요');draw();guestOpen()};
+ note('방 상태를 확인하는 중이에요');later(back,7000);relOpen(false,(b,o)=>{if(o&&o.ok)found()});
+ p.on('open',()=>{if(p==peer)p.connect(PRE+N.code,{reliable:true,serialization:'json'}).on('open',found)});p.on('error',()=>{})}
 /* 방장 기기가 꺼졌을 때: 친구 기기에 남은 장부로 같은 방 코드를 다시 연다 */
-function takeover(){const s=S||bak;if(!s)return;S=s;S.P.forEach(p=>{if(p.id=='host')p.id=rid()});const m=S.P.find(p=>p.id&&p.id==N.id);if(m)m.id='host';else N.board=true;
+function takeover(){const s=S||bak;if(!s)return;relClose();linked=false;S=s;S.P.forEach(p=>{if(p.id=='host')p.id=rid()});const m=S.P.find(p=>p.id&&p.id==N.id);if(m)m.id='host';else N.board=true;
  Object.assign(N,{role:'host',id:'host',map:{},skew:0});bak=null;joining=false;H=[];EV=[];lost=0;tries=0;clock();online();hostOpen();draw();toast('이제 이 기기가 방장이에요')}
 const LAST=KEY+'_last',stash=()=>{try{if(S&&S.no)localStorage.setItem(LAST,JSON.stringify({S,N:N.role=='host'?{role:'host',code:N.code,id:'host',map:N.map,name:N.name,board:N.board}:null}))}catch(e){}};
 function old(){try{const o=JSON.parse(localStorage.getItem(LAST));return o&&o.S&&o.S.P&&GN[o.S.g]?o:null}catch(e){return null}}
@@ -380,30 +417,31 @@ function hear(c,m){try{m=clean(typeof m=='string'?JSON.parse(m):m)}catch(e){retu
  const id=conns.get(c);if(!id||m.key!=key())return;
  if(m.t=='boss'&&S.phase=='hula')return passTo(m.i);
  if(m.t=='boss'){if(S.phase=='boss')boss(m.i);return}
- if(m.t!='do')return;if(m.a=='deal'){if(S.phase=='deal'){push();step(S.dealer);draw()}return}
+ if(m.t!='do')return;if(m.a=='deal'){if(S.phase=='deal'){dealt();draw()}return}
  if((S.phase!='bet'&&S.phase!='hula')||(id=='board'?S.P[S.turn].id:S.P[S.turn].id!=id))return;
  if(m.a=='plus'){left+=30;beeped=99;force=true;draw()}else if(S.phase=='hula'){if(m.a=='pass')passTo(next(S.turn,p=>p.in));else if(m.a=='won')hulaEnd(S.turn);else if(m.a=='stop')hulaEnd(-1)}else if(['fold','call','raise'].includes(m.a))act(m.a,m.r)}
 /* 친구 */
-function guestOpen(){shut();heard=Date.now();note('방에 연결하는 중이에요');const p=peer=new Peer(window.PEER_OPTS||{}),retry=t=>{if(p!=peer)return;note(t||'연결이 끊겨 다시 연결하는 중이에요');if(!lost)lost=Date.now();later(guestOpen,2500)};
+function guestOpen(){shut();linked=false;if(!lost0)lost0=Date.now();heard=Date.now();note('방에 연결하는 중이에요');clearTimeout(relT);if(rel||N.relay)relGuest();else relT=setTimeout(()=>{if(guest()&&!linked){relGuest();note('다른 경로로 연결하는 중이에요')}},3500);
+ const p=peer=new Peer(window.PEER_OPTS||{}),retry=t=>{if(p!=peer)return;if(!linked)relGuest();linked=false;note(t||'다시 연결하는 중이에요');if(!lost)lost=Date.now();later(guestOpen,2500)};
  p.on('open',()=>{if(p!=peer||conn)return;const c=conn=p.connect(PRE+N.code,{reliable:true,serialization:'json'});
-  c.on('open',()=>tx(c,{t:'hi',tok:N.tok,name:N.name,board:N.board,take}));c.on('data',m=>{if(p==peer){heard=Date.now();hearG(m)}});c.on('close',()=>retry());c.on('error',()=>retry())});
+  c.on('open',()=>{if(p!=peer||linked)return;linked=true;clearTimeout(relT);relClose();hi(c)});c.on('data',m=>{if(p==peer){heard=Date.now();hearG(m)}});c.on('close',()=>retry());c.on('error',()=>retry())});
  p.on('error',e=>{if(!(conn&&conn.open))retry(e.type=='peer-unavailable'?'방을 찾는 중이에요. 코드와 방장 폰 화면이 켜져 있는지 확인하세요.':'')})}
 function hearG(m){try{m=clean(typeof m=='string'?JSON.parse(m):m)}catch(e){return}if(!m)return;
  if(m.t=='dup'){const c=N.code,n=N.name;leave(true);$('jcode').value=c;$('jname').value=n;$('jdup').hidden=false;$('jst').textContent=`'${n}' 이름이 이미 접속 중이에요. 본인이면 아래 버튼을, 아니면 다른 이름을 쓰세요.`;return}
  if(m.t=='you'){take=false;N.id=m.id;N.name=m.name;return save()}
  if(m.t=='no'){toast(m.m);leave(true);$('jst').textContent=m.m;return}
- if(m.t!='s')return;lost=0;bak=null;const was=S&&key();S=m.S;N.on=m.on;O.time=m.time;left=m.left;paused=m.paused;N.skew=m.now-Date.now();if(was!=key()){raise=0;beeped=99}joining=false;note('');draw();(m.ev||[]).forEach(([k,...a])=>{if(Object.hasOwn(FX,k))fire(k,a)})}
-function leave(toJoin){if(N.role=='host')stash();lost=0;bak=null;if(N.role=='host')for(const c of conns.keys())tx(c,{t:'no',m:'방장이 방을 닫았어요'});const p=peer;peer=conn=null;clearTimeout(again);conns=new Map();if(p)setTimeout(()=>p.destroy(),600);
+ if(m.t!='s')return;lost=lost0=0;bak=null;const was=S&&key();S=m.S;N.on=m.on;O.time=m.time;left=m.left;paused=m.paused;N.skew=m.now-Date.now();if(was!=key()){raise=0;beeped=99}joining=false;note('');draw();(m.ev||[]).forEach(([k,...a])=>{if(Object.hasOwn(FX,k))fire(k,a)})}
+function leave(toJoin){lost0=0;if(N.role=='host')stash();lost=0;bak=null;if(N.role=='host')for(const c of conns.keys())tx(c,{t:'no',m:'방장이 방을 닫았어요'});const p=peer;peer=conn=null;clearTimeout(again);conns=new Map();if(p)setTimeout(()=>p.destroy(),600);relClose(700);linked=false;
  Object.assign(N,{role:'',board:false,code:'',id:'',map:{},on:[],skew:0});S=null;H=[];joining=!!toJoin;$('jgo').disabled=false;if($('dlg').open)$('dlg').close();note('');history.replaceState(null,'',location.pathname+location.search);draw()}
-setInterval(()=>{const t=Date.now();if(N.role=='host'){for(const c of[...conns.keys()]){tx(c,{t:'p'});if(t-c.seen>12000)drop(c)}}else if(guest()){tx(conn,{t:'p'});if(t-heard>11000){if(!lost)lost=t-11000;guestOpen()}
+setInterval(()=>{const t=Date.now();if(N.role=='host'){for(const c of[...conns.keys()]){tx(c,{t:'p'});if(t-c.seen>12000)drop(c)}}else if(guest()){tx(conn,{t:'p'});if(t-heard>(linked?11000:16000)){if(!lost)lost=t-11000;guestOpen()}
  const b=$('net').lastChild,can=lost&&t-lost>12000&&(S||bak);b.hidden=!can;if(!can)arm=0;if(!arm)b.textContent='방장 기기가 꺼졌나요? 내가 이어받기'}},3000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!N.role)return;awake();if(guest()&&Date.now()-heard>5000)guestOpen();if(N.role=='host'&&peer){for(const c of conns.keys())c.seen=Date.now();if(peer.destroyed)hostOpen();else if(peer.disconnected)peer.reconnect()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!N.role)return;awake();if(guest()&&Date.now()-heard>5000&&(linked||Date.now()-heard>16000))guestOpen();if(N.role=='host'&&peer){for(const c of conns.keys())c.seen=Date.now();if(peer.destroyed)hostOpen();else if(peer.disconnected)peer.reconnect()}});
 $('net').lastChild.onclick=e=>{if(!arm){arm=1;e.target.textContent='한 번 더 누르면 내 기기가 방장이 돼요';return}arm=0;takeover()};
 $('jdup').onclick=()=>{take=true;$('jgo').click()};$('jname').oninput=()=>$('jdup').hidden=true;
 $('jgo').onclick=()=>{$('jdup').hidden=true;const c=$('jcode').value.trim().toUpperCase(),m=$('jname').value.trim();if(!/^[A-Z2-9]{5}$/.test(c))return toast('방 코드 5자리를 확인해 주세요');const bd=$('jboard').checked;if(!m&&!bd)return toast('내 이름을 적어주세요');
  Object.assign(N,{role:'guest',board:bd,code:c,name:m});$('jgo').disabled=true;awake();audio(()=>{});save();guestOpen()};
 $('jback').onclick=()=>{if(guest())leave();joining=false;draw()};
-function boot(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){S=x.S;O=x.O||O;H=x.H||[];bak=x.B||null;Object.assign(N,x.N||{})}}catch(e){}
+function boot(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){S=x.S;O={...O,...x.O};H=x.H||[];bak=x.B||null;Object.assign(N,x.N||{})}}catch(e){}
  const h=location.hash.slice(1).toUpperCase(),inv=/^[A-Z2-9]{5}$/.test(h)?h:'';
  if(N.role=='host'&&S){online();hostOpen()}
  else if(guest()&&(!inv||inv==N.code)){joining=true;$('jcode').value=N.code;jform();guestOpen()}
@@ -423,7 +461,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){$('kakao').hidden=false;$('kgo').oncl
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 /* 같은 기기에서 두 탭이 장부를 서로 덮어쓰지 않게 한 탭만 연다 */
-const own=()=>new Promise(()=>{}),lose=()=>{dead=true;shut();S=null;H=[];N.role='';joining=false;note('');$('busy').hidden=false};
+const own=()=>new Promise(()=>{}),lose=()=>{dead=true;shut();relClose();S=null;H=[];N.role='';joining=false;note('');$('busy').hidden=false};
 function hold(steal){let got=false;return navigator.locks.request(KEY,steal?{steal:true}:{ifAvailable:true},l=>{if(!l)return false;got=true;$('busy').hidden=true;boot();return own()}).catch(e=>{if(got)lose();else throw e})}
 function single(k){if(!navigator.locks)return boot();hold(false).then(x=>{if(x!==false||dead)return;if(k==4)$('busy').hidden=false;if(!stolen)setTimeout(()=>single(k+1),500)}).catch(()=>boot())}
 let stolen=false;$('here').onclick=()=>{if(dead){try{sessionStorage.setItem('steal','1')}catch(e){}return location.reload()}stolen=true;hold(true)};
