@@ -108,8 +108,10 @@ body.board .pile div{width:36px}body.board .pile i{height:8px}body.board .pot .p
 body.board #panel{padding:20px}body.board #panel h2{font-size:clamp(34px,5vmin,56px);white-space:normal}body.board .who p,body.board #panel p{font-size:20px}body.board #time{font-size:clamp(80px,15vmin,160px);width:auto;min-width:1.2em}body.board .bar{height:16px}
 @media(min-width:900px){body.board #game{grid-template-columns:minmax(0,2.4fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr)}body.board #panel{max-height:calc(100% - 24px);overflow:auto}body.board .who{flex-direction:column;align-items:stretch}body.board #time{font-size:22vmin}}
 .win{align-items:center}.hl{width:42px;font:22px var(--big);color:#ffe2a8}#panel .win button{min-height:44px}
-#panel .who+.bar+.wide{margin-top:6px}.seat:active{transform:translate(-50%,-50%) scale(.96)}#net button{margin:6px auto 2px;display:block;background:#fff;color:#1a100c}#kakao{background:var(--brass);color:#1a100c;padding:10px 16px;text-align:center;font-weight:600}#kakao button{background:#1a100c;color:#fff;margin-left:8px}#exit button{width:100%;margin-top:8px}
+#panel .who+.bar+.wide{margin-top:6px}.seat:active{transform:translate(-50%,-50%) scale(.96)}#net button{margin:6px auto 2px;display:block;background:#fff;color:#1a100c}#busy{position:fixed;inset:0;z-index:20;background:var(--bg);padding:30vh 24px 0;text-align:center}#busy .go{max-width:420px}
+#kakao{background:var(--brass);color:#1a100c;padding:10px 16px;text-align:center;font-weight:600}#kakao button{background:#1a100c;color:#fff;margin-left:8px}#exit button{width:100%;margin-top:8px}
 </style><script src="peerjs.min.js"></script><script src="qrcode.js"></script></head><body>
+<div id="busy" hidden><h2>이 기기의 다른 탭에서 열려 있어요</h2><p>다른 폰이나 태블릿과는 상관없어요. 여기서 이어서 하려면 아래를 누르세요.</p><button class="go" id="here">여기서 열기</button></div>
 <div id="kakao" hidden>카톡 안에서는 연결이 자주 끊겨요.<button id="kgo">크롬·사파리로 열기</button></div>
 <main id="setup">
 <h1>포커 칩 테이블</h1><p>카드는 진짜 카드로, 칩 배팅은 여기서.</p>
@@ -155,9 +157,9 @@ const rid=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(3
 const N={role:'',code:'',id:'',map:{},name:'',board:false,tok:rid()+rid(),on:[],skew:0};let EV=[],lastJ='',force=false,proxy='',ding='',multi=true,joining=false;
 const guest=()=>N.role=='guest',meI=()=>Math.max(0,S.P.findIndex(p=>p.id&&p.id==N.id)),rest=()=>S.phase=='idle'||S.phase=='lobby',key=()=>[S.no,S.phase,S.street,S.turn,S.cur].join('_');
 const mine=()=>(S.phase=='bet'||S.phase=='hula')&&!!N.role&&S.P[S.turn].id==N.id,canPress=()=>!N.role||mine()||(!S.P[S.turn].id&&(N.role=='host'||N.board))||(N.role=='host'&&proxy==key());
-let bak=null,noSave=0;
+let bak=null,noSave=0,dead=false;
 let S=null,O={time:30,auto:false,snd:true},H=[],D={g:'h',names:['플레이어 1','플레이어 2','플레이어 3','플레이어 4']},raise=0,left=0,paused=false,beeped=99,resetArm=0;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S:guest()?null:S,B:guest()?S||bak:null,O,H:guest()?[]:H.slice(-15),N:{role:N.role,code:N.code,id:N.id,map:N.map,name:N.name,board:N.board,tok:N.tok}}))}catch(e){if(!noSave){noSave=1;toast('이 브라우저는 저장이 막혀 있어요. 시크릿 모드를 끄고 열어주세요.')}}sync()};
+const save=()=>{if(dead)return;try{localStorage.setItem(KEY,JSON.stringify({S:guest()?null:S,B:guest()?S||bak:null,O,H:guest()?[]:H.slice(-15),N:{role:N.role,code:N.code,id:N.id,map:N.map,name:N.name,board:N.board,tok:N.tok}}))}catch(e){if(!noSave){noSave=1;toast('이 브라우저는 저장이 막혀 있어요. 시크릿 모드를 끄고 열어주세요.')}}sync()};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
 let AC;const beep=(f,d)=>{if(!O.snd)return;try{AC=AC||new AudioContext();AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
 /* 효과음: 녹음 파일 없이 칩, 노크, 카드 소리를 합성 */
@@ -421,7 +423,10 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){$('kakao').hidden=false;$('kgo').oncl
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 /* 같은 기기에서 두 탭이 장부를 서로 덮어쓰지 않게 한 탭만 연다 */
-function single(k){if(!navigator.locks)return boot();navigator.locks.request(KEY,{ifAvailable:true},l=>{if(l){$('net').hidden=true;boot();return new Promise(()=>{})}
- if(k==4){$('setup').hidden=true;$('net').hidden=false;$('net').firstChild.textContent='이 앱이 다른 탭에서 이미 열려 있어요. 그 탭을 쓰거나 닫으면 여기서 이어져요.'}setTimeout(()=>single(k+1),500)}).catch(()=>boot())}
-single(0);
+const own=()=>new Promise(()=>{}),lose=()=>{dead=true;shut();S=null;H=[];N.role='';joining=false;note('');$('busy').hidden=false};
+function hold(steal){let got=false;return navigator.locks.request(KEY,steal?{steal:true}:{ifAvailable:true},l=>{if(!l)return false;got=true;$('busy').hidden=true;boot();return own()}).catch(e=>{if(got)lose();else throw e})}
+function single(k){if(!navigator.locks)return boot();hold(false).then(x=>{if(x!==false||dead)return;if(k==4)$('busy').hidden=false;if(!stolen)setTimeout(()=>single(k+1),500)}).catch(()=>boot())}
+let stolen=false;$('here').onclick=()=>{if(dead){try{sessionStorage.setItem('steal','1')}catch(e){}return location.reload()}stolen=true;hold(true)};
+let st0=null;try{st0=sessionStorage.getItem('steal');sessionStorage.removeItem('steal')}catch(e){}
+if(st0&&navigator.locks){stolen=true;hold(true)}else single(0);
 }</script></body></html>
