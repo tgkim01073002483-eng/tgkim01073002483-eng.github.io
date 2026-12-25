@@ -123,6 +123,16 @@ body.board #panel{padding:20px}body.board #panel h2{font-size:clamp(34px,5vmin,5
 body.board #tour:not([hidden]){font-size:14px;gap:4px 22px}body.board #tour b{font-size:clamp(18px,1.9vw,28px)}
 @media(min-width:900px){body.board #tour:not([hidden]){flex-wrap:nowrap}body.board header{flex-wrap:nowrap}body.board header p{flex:0 1 auto;white-space:nowrap}
 body.board #panel:has(.act) .who{flex-direction:row;flex-wrap:wrap;align-items:center}body.board #panel:has(.act) .who>div:first-child{flex:1 0 100%}body.board #panel:has(.act) .who button{flex:1}body.board #panel:has(.act) #time{font-size:11vmin}body.board .act button{font-size:19px}}
+body.tray #table{display:none}body.tray #game{grid-template-rows:auto 1fr;grid-template-columns:1fr;max-width:560px}body.tray #panel{display:flex;flex-direction:column;align-self:stretch;margin:0;border-radius:20px 20px 0 0}
+.pots{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;color:#d8c3ab}.pots b{font:34px/1 var(--big);color:#ffe2a8}
+#tray{flex:1;min-height:400px;display:flex;flex-direction:column;align-items:center;margin:0 -12px;padding:0 12px 14px;background:radial-gradient(ellipse at 50% 30%,#1a8a67,#0b523d 65%,#073527);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;position:relative}
+.line{align-self:stretch;height:84px;border-bottom:3px solid #ffffff80;display:grid;place-items:center;font:26px var(--big);transition:background .15s}#tray.over .line{background:#ffe2a844;border-color:#ffe2a8}#tray.drop{background:#33211c}
+#hand{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:6px;min-height:110px;padding:14px 0 10px;filter:drop-shadow(0 10px 8px #0007);will-change:transform}
+.tw{width:58px;display:flex;flex-direction:column;flex:none}.tw i{height:9px;margin-top:-1px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,#fff 10px 16px);box-shadow:inset 0 -2px #0005,0 1px #0006}.tw i:first-child{height:17px;border-radius:50%;background:radial-gradient(ellipse,var(--c) 0 48%,#fffc 50% 56%,var(--c) 58%);margin-bottom:-6px;z-index:1;box-shadow:inset 0 0 0 2px #fff8}
+#panel .word{font:32px/1.1 var(--big);margin:4px 0;text-align:center}#panel .tip{font-size:15px;margin:0 0 12px;text-align:center;color:#d5eadf}
+.rail{display:flex;align-items:flex-end;justify-content:space-around;align-self:stretch;min-height:118px;padding:10px 6px 6px;border-radius:14px;background:#1c1310;box-shadow:inset 0 5px 12px #000,inset 0 0 0 2px #5a3a28}.rail.off{opacity:.75;margin:8px 0}
+#panel .col{background:none;box-shadow:none;padding:0;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;touch-action:none;opacity:1}#panel .col:active{transform:translateY(-4px)}.col .tw{width:54px}.col span{font-size:14px}
+body.tray .rail.off{margin-top:auto}.soft{margin-top:10px}.sent #hand{opacity:0}@media(max-width:370px){.tw,.col .tw{width:48px}}
 </style><script src="peerjs.min.js"></script><script src="qrcode.js"></script><script src="mqtt.min.js"></script></head><body>
 <div id="busy" hidden><h2>이 기기의 다른 탭에서 열려 있어요</h2><p>다른 폰이나 태블릿과는 상관없어요. 여기서 이어서 하려면 아래를 누르세요.</p><button class="go" id="here">여기서 열기</button></div>
 <div id="kakao" hidden>카톡 안에서는 연결이 자주 끊겨요.<button id="kgo">크롬·사파리로 열기</button></div>
@@ -138,7 +148,7 @@ body.board #panel:has(.act) .who{flex-direction:row;flex-wrap:wrap;align-items:c
 <div class="seg sm" id="tseg" style="grid-column:1/-1;margin:0"><button id="pT">펍 토너먼트</button><button id="pC">자유 게임</button></div>
 <label id="fMin">레벨 시간<select id="iMin"><option value="5">5분</option><option value="7">7분</option><option value="10" selected>10분</option><option value="15">15분</option><option value="20">20분</option></select></label><label id="fReb">리바인 마감<select id="iReb"><option value="0">리바인 없음</option><option value="3">3레벨까지</option><option value="4">4레벨까지</option><option value="6" selected>6레벨까지</option><option value="8">8레벨까지</option></select></label>
 <label id="fUnit"><span id="lUnit">스몰 블라인드</span><input id="iUnit" inputmode="numeric" value="50"></label>
-<label>차례 타이머<select id="iTime"><option value="0">끄기</option><option value="15">15초</option><option value="30" selected>30초</option><option value="60">60초</option><option value="90">90초</option></select></label>
+<label>차례 타이머<select id="iTime"><option value="c" selected>클락 부를 때만 30초</option><option value="0">끄기</option><option value="15">15초</option><option value="30">30초</option><option value="60">60초</option><option value="90">90초</option></select></label>
 <label id="fUp"><span id="lUp">블라인드 올리기</span><select id="iUp"><option value="0">안 올림</option><option value="10">10분마다 2배</option><option value="15">15분마다 2배</option><option value="20">20분마다 2배</option><option value="30">30분마다 2배</option></select></label></div>
 <p id="tdesc" style="font-size:14px;margin:-4px 0 14px"></p>
 <label id="hn">내 이름<input id="iMe" maxlength="10" placeholder="이름"></label>
@@ -153,11 +163,12 @@ body.board #panel:has(.act) .who{flex-direction:row;flex-wrap:wrap;align-items:c
 <section id="table" aria-label="테이블"><div id="seats"></div><div id="fx" aria-hidden="true"></div></section><section id="panel"></section>
 </main>
 <dialog id="dlg"><div class="top"><h2>설정과 정산</h2><button id="close">닫기</button></div>
-<div id="dinv"></div><div class="f host"><label>차례 타이머<select id="oTime"><option value="0">끄기</option><option value="15">15초</option><option value="30">30초</option><option value="60">60초</option><option value="90">90초</option></select></label>
+<div id="dinv"></div><div class="f host"><label>차례 타이머<select id="oTime"><option value="c">클락 부를 때만 30초</option><option value="0">끄기</option><option value="15">15초</option><option value="30">30초</option><option value="60">60초</option><option value="90">90초</option></select></label>
 <label>게임<select id="oGame"><option value="h">홀덤</option><option value="s">세븐포커</option><option value="l">하이로우</option><option value="u">훌라</option></select></label><label><span id="lUnit2"></span><input id="oUnit" inputmode="numeric"></label><label>리바인 금액<input id="oRe" inputmode="numeric"></label></div>
 <label class="chk host"><input type="checkbox" id="oAuto">시간이 다 되면 자동으로 체크 또는 폴드</label>
 <label class="chk"><input type="checkbox" id="oSnd">효과음</label>
-<label class="chk"><input type="checkbox" id="oVoice">패 돌리기 음성 안내 (전광판에서 나와요)</label>
+<label class="chk"><input type="checkbox" id="oVoice">딜러 음성 (전광판이나 방장 기기에서 나와요)</label>
+<label class="chk"><input type="checkbox" id="oTray">내 폰은 칩 밀기로 배팅</label>
 <div id="tctl" class="host" hidden><label>토너먼트 진행</label><div class="pre"><button data-t="hold"></button><button data-t="-1">이전 레벨</button><button data-t="1">다음 레벨</button></div></div>
 <div id="plist"></div><p id="cv"><button id="conv" style="width:100%">각자 폰 연결하기 (이 기기는 전광판이 돼요)</button></p><p class="host"><button id="addP">폰 없는 플레이어 앉히기</button></p>
 <h2>지난 판</h2><ol id="log"></ol>
@@ -177,7 +188,7 @@ const N={role:'',code:'',id:'',map:{},name:'',board:false,tok:rid()+rid(),on:[],
 const guest=()=>N.role=='guest',meI=()=>Math.max(0,S.P.findIndex(p=>p.id&&p.id==N.id)),rest=()=>S.phase=='idle'||S.phase=='lobby',key=()=>[S.no,S.phase,S.street,S.turn,S.cur].join('_');
 const mine=()=>(S.phase=='bet'||S.phase=='hula')&&!!N.role&&S.P[S.turn].id==N.id,canPress=()=>!N.role||mine()||(!S.P[S.turn].id&&(N.role=='host'||N.board))||(N.role=='host'&&proxy==key());
 let bak=null,noSave=0,dead=false;
-let S=null,O={time:30,auto:false,snd:true,voice:true},H=[],D={g:'h',t:true,names:['플레이어 1','플레이어 2','플레이어 3','플레이어 4']},raise=0,left=0,paused=false,beeped=99,resetArm=0;
+let S=null,O={time:30,auto:false,snd:true,voice:true,cm:true,tray:true},run=false,sent='',drag=null,redraw=false,H=[],D={g:'h',t:true,names:['플레이어 1','플레이어 2','플레이어 3','플레이어 4']},raise=0,left=0,paused=false,beeped=99,resetArm=0;
 const save=()=>{if(dead)return;try{localStorage.setItem(KEY,JSON.stringify({S:guest()?null:S,B:guest()?S||bak:null,O,H:guest()?[]:H.slice(-15),N:{role:N.role,code:N.code,id:N.id,map:N.map,name:N.name,board:N.board,relay:N.relay,tok:N.tok}}))}catch(e){if(!noSave){noSave=1;toast('이 브라우저는 저장이 막혀 있어요. 시크릿 모드를 끄고 열어주세요.')}}sync()};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
 let AC;const beep=(f,d)=>{if(!O.snd)return;try{AC=AC||new AudioContext();AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
@@ -202,6 +213,7 @@ const throwIn=(i,a)=>{if(a>0){const k=many(a);toss(spot(i,.95),spot(i,.55),k);sp
 const pile=a=>{if(!a)return'';let k=Math.min(26,Math.round(1+3.2*Math.log2(1+a/big()))),h='';for(let c=1;k>0;c++){const m=Math.min(k,6);h+=`<div style="--c:${COL[1+c%4]}">${'<i></i>'.repeat(m)}</div>`;k-=m}return h};
 const FX={in:throwIn,muck,knock,allin:()=>splash(16,.35,.5),ante:()=>{S.P.forEach((p,i)=>{if(p.in)toss(spot(i,.95),[50,54],2)});splash(S.P.length*2,.2)},sweep:w=>{w.forEach(i=>toss(spot(i,.55),[50,54],3,560));splash(9,.72)},win:w=>{w.forEach(i=>toss([50,54],spot(i,.95),12));rake()}};
 FX.buy=(i,a)=>{toss([50,50],spot(i,.95),many(a));splash(many(a),.2)};
+FX.say=t=>speak(String(t));
 const ev=(k,...a)=>{if(N.role)EV.push([k,...a]);fire(k,a)};
 const fire=(k,a)=>{quiet=!!N.role&&!N.board&&N.on.includes('board');try{FX[k](...a)}finally{quiet=false}};
 /* 규칙 */
@@ -211,17 +223,18 @@ const needs=p=>able(p)&&(p.bet<S.cur||(!p.acted&&S.P.some(q=>q!==p&&able(q))));
 const pay=(p,a)=>{a=Math.min(a,p.stack);p.stack-=a;p.bet+=a;p.total+=a};
 const seat=(name,chips)=>({name,stack:chips,buy:chips,bet:0,total:0,in:false,fold:false,acted:false,sit:false,last:'',id:''});
 const push=()=>{S.by='';H.push(JSON.stringify(S));if(H.length>60)H.shift()};
-function clock(){left=O.time;paused=false;beeped=99;raise=0;force=true}
+const setTime=v=>{O.cm=v=='c';O.time=O.cm?30:+v};
+function clock(){left=O.time;run=!O.cm;sent='';paused=false;beeped=99;raise=0;force=true}
 function hand(){
  const ok=p=>p.stack>0&&!p.sit;if(S.P.filter(ok).length<2)return toast('칩이 있는 사람이 2명 이상 필요해요');
  push();S.dead=0;S.agg=-1;if(T()){if(!S.no){S.lvl=Date.now();S.hold=0}else if(!lvLeft()&&S.level<LV.length-1){setLevel(S.level+1);S.lvUp=S.no+1;toast('블라인드 업! '+lvName(S.level));if(S.level==S.t.reb)toast('리바인 마감! 이제 칩을 다 잃으면 탈락이에요')}S.unit=LV[S.level];places();S.P.forEach(p=>p.h0=p.stack)}
  else if(S.up&&Date.now()-S.lvl>=S.up*6e4){S.unit*=2;S.lvl=Date.now();toast(S.g=='h'?`블라인드 ${n(S.unit)}/${n(S.unit*2)}로 올랐어요`:`${UU(S.g)} ${n(S.unit)}로 올랐어요`)}
  S.P.forEach(p=>Object.assign(p,{in:ok(p),fold:false,acted:false,bet:0,total:0,last:''}));
- if(S.phase=='lobby')S.lvl=Date.now();S.no++;S.street=0;S.res=null;if(S.g=='u'){S.dealer=S.dealer>=0&&S.P[S.dealer]&&S.P[S.dealer].in?S.dealer:next(S.dealer,p=>p.in);S.turn=S.dealer;S.cur=0;S.phase='deal';return}
+ if(S.phase=='lobby')S.lvl=Date.now();S.no++;S.street=0;S.res=null;if(S.g=='u'){S.dealer=S.dealer>=0&&S.P[S.dealer]&&S.P[S.dealer].in?S.dealer:next(S.dealer,p=>p.in);S.turn=S.dealer;S.cur=0;S.phase='deal';sayDeal();return}
  S.dealer=next(S.dealer,p=>p.in);S.min=big();
  if(S.g=='h'){const hu=S.P.filter(p=>p.in).length==2,sb=hu?S.dealer:next(S.dealer,p=>p.in),bb=next(sb,p=>p.in);
-  pay(S.P[sb],S.unit);S.P[sb].last='SB';pay(S.P[bb],S.unit*2);S.P[bb].last='BB';S.cur=S.unit*2;S.phase='deal';S.from=bb;ev('in',sb,S.unit);ev('in',bb,S.unit*2);if(T()&&anteAt(S.level)){const p=S.P[bb];S.dead=Math.min(anteAt(S.level),p.stack);p.stack-=S.dead}}
- else{S.P.forEach(p=>{if(p.in){pay(p,S.unit);p.bet=0;}});ev('ante');S.cur=0;if(S.P.filter(able).length<2)show();else S.phase='boss'}
+  pay(S.P[sb],S.unit);S.P[sb].last='SB';pay(S.P[bb],S.unit*2);S.P[bb].last='BB';S.cur=S.unit*2;S.phase='deal';S.from=bb;ev('in',sb,S.unit);ev('in',bb,S.unit*2);if(T()&&anteAt(S.level)){const p=S.P[bb];S.dead=Math.min(anteAt(S.level),p.stack);p.stack-=S.dead}if(T()&&S.lvUp==S.no)say(`블라인드 업. ${cash(S.unit)}, ${cash(S.unit*2)}`);sayDeal()}
+ else{S.P.forEach(p=>{if(p.in){pay(p,S.unit);p.bet=0;}});ev('ante');S.cur=0;if(S.P.filter(able).length<2)show();else{S.phase='boss';sayDeal()}}
 }
 /* 펍 토너먼트: 레벨표(스몰 블라인드), 레벨 시계, BB 앤티, 리바인 마감, 탈락 등수 */
 const T=()=>!!(S&&S.t&&S.g=='h'),closed=()=>T()&&(S.t.done||S.level>=S.t.reb),alive=()=>S.P.filter(p=>p.stack>0).length;
@@ -234,6 +247,12 @@ function newTour(){push();S.P.forEach(p=>Object.assign(p,{stack:S.start,buy:S.st
 function standings(){return S.P.filter(p=>p.out||(champ()&&p.stack)).sort((a,b)=>(a.out||1)-(b.out||1)).map(p=>`<div class="lob"><span>${p.out||1}등 ${esc(p.name)}</span></div>`).join('')}
 /* 타임칩: 토너먼트에서는 한 사람이 3번까지 */
 const tbank=p=>p.tb==null?3:p.tb;function plus(){const p=S.P[S.turn];if(T()&&S.phase=='bet'){if(tbank(p)<1)return toast('타임칩을 다 썼어요');p.tb=tbank(p)-1}left+=30;beeped=99;force=true}
+/* 딜러 음성: 장부를 가진 기기가 문장을 만들고, 전광판(없으면 방장 기기)이 말한다 */
+let sayQ=[],sayT=0;const say=t=>ev('say',t),nim=p=>p.name+' 님',cash=x=>x>=1e4?`${Math.floor(x/1e4)}만${x%1e4?' '+x%1e4:''}`:String(x);
+function speak(t){if(!O.voice||!window.speechSynthesis||(N.role&&!N.board&&(guest()||N.on.includes('board'))))return;sayQ.push(t);clearTimeout(sayT);sayT=setTimeout(()=>{const x=sayQ.join('. ');sayQ=[];try{if(speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='ko-KR';u.rate=1.1;speechSynthesis.speak(u)}catch(e){}},420)}
+const sayDeal=()=>say(S.g=='u'?`일곱 장씩 나눠 주세요. 선은 ${nim(S.P[S.dealer])}`:S.phase=='boss'?['네 장까지 나눠 주세요','오구 갑니다. 한 장씩 펴 주세요','육구 갑니다. 한 장씩 펴 주세요','히든 갑니다. 덮어서 주세요'][S.street]+'. 보스를 골라 주세요':['두 장씩 나눠 주세요','플랍 갑니다','턴 갑니다','리버 갑니다'][S.street]);
+const sayTurn=()=>{const p=S.P[S.turn],c=Math.min(S.cur-p.bet,p.stack);say(`${nim(p)}, ${S.phase=='hula'?'차례입니다':c>0?'콜 '+cash(c):'액션'}`)};
+function callClock(){if(run||!O.time||(S.phase!='bet'&&S.phase!='hula'))return;run=true;paused=false;left=O.time;beeped=99;force=true;say(`${nim(S.P[S.turn])}, 클락. ${O.time}초 드립니다`);draw()}
 /* 리바인: 판 사이에 칩이 0인 사람만. 다음 판 전까지는 취소할 수 있다 */
 const RE=()=>S.re||S.start,redone=p=>S.phase=='idle'&&p.rb&&p.rb.no==S.no&&p.stack>=p.rb.a;
 function rebuy(i){const p=S.P[i];if(!p||S.phase!='idle'||p.stack>0)return;if(closed())return toast('리바인이 마감됐어요');push();const a=RE();p.stack+=a;p.buy+=a;p.re=(p.re||0)+1;p.rb={no:S.no,a};p.sit=false;p.last='리바인';S.log.unshift(`${p.name} 리바인 +${n(a)}`);ev('buy',i,a)}
@@ -242,10 +261,10 @@ const mayBuy=p=>!guest()||N.board||p.id==N.id;
 function bust(){if(closed())return S.P.some(p=>p.out)?`<div class="bust"><h2>탈락</h2>${standings()}</div>`:'';const L=S.P.map((p,i)=>[p,i]).filter(([p])=>redone(p)||(!p.stack&&!p.sit));if(!L.length||!S.no)return'';
  return `<div class="bust"><h2>리바인</h2>${L.map(([p,i])=>`<div class="lob"><span>${esc(p.name)} ${redone(p)?`+${n(p.rb.a)} 완료`:'칩 없음'}</span>${!mayBuy(p)?(redone(p)?'':'<small>고르는 중</small>'):redone(p)?`<button data-ub="${i}">취소</button>`:`<button class="rb" data-rb="${i}">${n(RE())} 받기</button>`}</div>`).join('')}<p>${T()?`${S.t.reb}레벨이 끝날 때까지 리바인할 수 있어요.`:'리바인하지 않으면 다음 판은 쉬어요.'}</p>${T()&&!guest()&&alive()==1?'<button data-a="tend" style="width:100%;margin-top:8px">리바인 없이 대회 끝내기</button>':''}</div>`}
 const opener=()=>{if(S.g!='h')return'';const i=S.agg>=0&&live(S.P[S.agg])?S.agg:next(S.dealer,live);return i<0?'':`<b>${esc(S.P[i].name)}</b>님부터 패를 공개하세요. `};
-function undo(){if(!H.length||busy())return false;const was=S;S=JSON.parse(H.pop());/* 되돌려도 지금 접속 정보는 유지 */if(S.P.length==was.P.length)S.P.forEach((p,i)=>{p.id=was.P[i].id;p.name=was.P[i].name});clock();draw();toast('한 단계 되돌렸어요');return true}
+function undo(){if(!H.length||busy())return false;const was=S;S=JSON.parse(H.pop());/* 되돌려도 지금 접속 정보는 유지 */if(S.P.length==was.P.length)S.P.forEach((p,i)=>{p.id=was.P[i].id;p.name=was.P[i].name});clock();say('정정합니다');draw();toast('한 단계 되돌렸어요');return true}
 /* 패를 다 돌린 뒤에만 배팅과 타이머가 시작된다 */
-function dealt(){if(S.phase!='deal')return;push();if(S.g=='u'){S.phase='hula';clock()}else step(S.street?S.dealer:S.from)}
-function passTo(i){if(!S.P[i]||!S.P[i].in)return;push();S.turn=i;S.street++;ev('muck');clock();draw()}
+function dealt(){if(S.phase!='deal')return;push();if(S.g=='u'){S.phase='hula';clock();sayTurn()}else step(S.street?S.dealer:S.from)}
+function passTo(i){if(!S.P[i]||!S.P[i].in)return;push();S.turn=i;S.street++;ev('muck');clock();sayTurn();draw()}
 function hulaEnd(w){push();S.phase='hset';S.rank=w>=0?[w]:[];S.x={hula:false,no:[],all:-1,flat:S.x.flat};draw()}
 /* 훌라 정산: 2등은 1배, 3등은 2배... 훌라와 미등록은 각각 2배, 독박은 한 사람이 전부 */
 function dues(){const o=S.P.map(()=>0),R=S.rank;R.forEach((j,k)=>{if(k)o[j]=S.unit*(S.x.flat?1:k)*(S.x.hula?2:1)*(S.x.no.includes(j)?2:1)});
@@ -255,18 +274,18 @@ function hulaPay(){if(!ranked())return;push();const o=dues(),w=S.rank[0],t=o.red
  S.res=`${S.P[w].name} +${n(t)}`;S.log.unshift(`${S.no}판 훌라: ${S.res}`);S.log.length=Math.min(S.log.length,50);S.P.forEach(p=>p.in=false);S.phase='idle'}
 function step(from){
  const L=S.P.filter(live);if(L.length==1){finish([{amt:pot(),el:[S.P.indexOf(L[0])]}],[[S.P.indexOf(L[0])]]);return}
- const t=next(from,needs);if(t>=0){S.turn=t;S.phase='bet';clock();return}
+ const t=next(from,needs);if(t>=0){S.turn=t;S.phase='bet';clock();sayTurn();return}
  if(S.P.some(p=>p.bet))ev('sweep',S.P.flatMap((p,i)=>p.bet?[i]:[]));
  S.P.forEach(p=>{p.bet=0;p.acted=false;if(live(p))p.last=p.stack?'':'올인'});S.cur=0;S.min=big();
  if(S.street==3||S.P.filter(able).length<2)return show();
- S.street++;S.agg=-1;S.phase=S.g=='h'?'deal':'boss';
+ S.street++;S.agg=-1;S.phase=S.g=='h'?'deal':'boss';say('팟 '+cash(pot()));sayDeal();
 }
 function show(){
  const T=S.P.map(p=>p.total),m=Math.max(...T),top=S.P.filter(p=>p.total==m);
  if(top.length==1&&live(top[0])){const r=m-Math.max(...S.P.filter(p=>p!==top[0]).map(p=>p.total));top[0].total-=r;top[0].stack+=r}
  const lv=[...new Set(S.P.filter(live).map(p=>p.total))].sort((a,b)=>a-b);let prev=0;
  S.pots=lv.map((l,i)=>{const hi=i==lv.length-1?Infinity:l,amt=S.P.reduce((a,p)=>a+Math.min(p.total,hi)-Math.min(p.total,prev),0);prev=l;return{amt,el:S.P.flatMap((p,j)=>live(p)&&p.total>=l?[j]:[])}});
- S.pots[0].amt+=S.dead||0;S.picks=S.pots.map(p=>p.el.length==1?[...p.el]:[]);S.lows=S.pots.map(()=>[]);S.phase='show';
+ S.pots[0].amt+=S.dead||0;S.picks=S.pots.map(p=>p.el.length==1?[...p.el]:[]);S.lows=S.pots.map(()=>[]);S.phase='show';{const i=S.g=='h'?(S.agg>=0&&live(S.P[S.agg])?S.agg:next(S.dealer,live)):-1;say((S.street<3?'올인입니다. 남은 카드 모두 펴 주세요. ':'쇼다운. ')+(S.pots.length>1?'사이드 팟 있습니다. ':'')+(i>=0?`${nim(S.P[i])}부터 보여 주세요`:'패를 공개해 주세요'))}
 }
 function finish(pots,picks,lows){
  if(lows){const a=[],b=[];pots.forEach((q,i)=>{const H=picks[i],L=lows[i];if(H.length&&L.length){const l=Math.floor(q.amt/2);a.push({amt:q.amt-l},{amt:l});b.push(H,L)}else{a.push(q);b.push(H.length?H:L)}});pots=a;picks=b}
@@ -275,20 +294,51 @@ function finish(pots,picks,lows){
   ord.forEach(j=>{const a=s+(r-->0?1:0);S.P[j].stack+=a;got[j]=(got[j]||0)+a})});
  ev('win',Object.keys(got).map(Number));
  S.res=Object.entries(got).map(([j,a])=>`${S.P[j].name} +${n(a)}`).join(', ');S.log.unshift(`${S.no}판: ${S.res}`);S.log.length=Math.min(S.log.length,50);
- S.P.forEach(p=>{p.bet=p.total=0;p.last='';p.in=false;p.fold=false});S.phase='idle';S.cur=0;S.dead=0;places();
+ S.P.forEach(p=>{p.bet=p.total=0;p.last='';p.in=false;p.fold=false});S.phase='idle';S.cur=0;S.dead=0;places();say(Object.entries(got).map(([j,a])=>`${nim(S.P[j])}, ${cash(a)} 가져갑니다`).join('. ')+(champ()?`. ${nim(champ())}, 우승을 축하합니다`:''));
 }
 function act(k,raise){if(S.phase!='bet')return;
  const p=S.P[S.turn],c=Math.min(S.cur-p.bet,p.stack);
  if(k=='raise'&&!canGo(p,c,raise))return;push();
- const had=p.stack;if(k=='fold'){ev('muck');p.fold=true;p.last=S.g=='h'?'폴드':'다이'}
+ const had=p.stack,was0=S.cur,c0=c;if(k=='fold'){ev('muck');p.fold=true;p.last=S.g=='h'?'폴드':'다이'}
  else if(k=='call'){pay(p,c);p.last=c?'콜':'체크'}
  else{const r=raise,was=S.cur;pay(p,c+r);S.cur=p.bet;if(r>=S.min){if(S.g=='h')S.min=r;S.P.forEach(q=>{if(q!==p)q.acted=false})}p.last=was?'레이즈':'베팅';S.agg=S.turn}
- if(!p.stack&&!p.fold)p.last='올인';p.acted=true;if(k!='fold'){if(had>p.stack){ev('in',S.turn,had-p.stack);if(!p.stack)ev('allin')}else ev('knock')}step(S.turn);draw();
+ if(!p.stack&&!p.fold)p.last='올인';p.acted=true;if(k!='fold'){if(had>p.stack){ev('in',S.turn,had-p.stack);if(!p.stack)ev('allin')}else ev('knock')}{const o=S.g!='h';say(nim(p)+', '+(k=='fold'?p.last:!p.stack?'올인! '+cash(p.bet):k=='call'?p.last:!was0?(o?'':'벳 ')+cash(p.bet):o?`${c0?cash(c0)+' 받고 ':''}${cash(had-p.stack-c0)} 더`:'레이즈 '+cash(p.bet)))}step(S.turn);draw();
 }
 const canGo=(p,c,raise)=>Number.isInteger(raise)&&raise>0&&raise<=p.stack-c&&!p.acted&&S.P.some(q=>q!==p&&able(q))&&(raise>=S.min||raise==p.stack-c);
 /* 화면 */
+/* 칩 트레이: 위로 밀면 배팅, 두 번 두드리면 체크, 아래로 쓸면 폴드 */
+const trayOn=()=>!!(S&&N.role&&!N.board&&O.tray&&S.g!='u'&&S.phase!='lobby'),chipSet=()=>T()?DEN.slice(Math.min(DEN.length-5,Math.max(0,DEN.filter(d=>d<=S.unit).length-1))).slice(0,5):MUL.map(m=>m*S.unit);
+function split(v){const d=chipSet(),k=d.map(()=>0);d.forEach((x,i)=>{if(i<d.length-1){k[i]=Math.min(8,Math.floor(v/x));v-=k[i]*x}});for(let i=d.length-1;i>=0;i--){const q=Math.floor(v/d[i]);k[i]+=q;v-=q*d[i]}return k}
+const tower=(k,i,m)=>`<div class="tw" style="--c:${COL[i]}">${'<i></i>'.repeat(Math.min(k,m))}</div>`;
+function greedy(v){const d=chipSet(),k=d.map(()=>0);for(let i=d.length-1;i>=0;i--){k[i]=Math.floor(v/d[i]);v-=k[i]*d[i]}if(v>0)k[0]++;return k}
+const rail=(v,on)=>{const d=chipSet(),k=split(v);return `<div class="rail ${on?'':'off'}">${d.map((x,i)=>`<button class="col" data-col="${x}" ${on?'':'disabled'} aria-label="${n(x)} 칩 올리기">${tower(k[i],i,12)}<span>${short(x)}</span></button>`).join('')}</div>`};
+function bet(){const p=S.P[S.turn],need=S.cur-p.bet,c=Math.min(need,p.stack),room=p.stack-c;return{p,need,c,room,no:p.acted||room<=0||!S.P.some(q=>q!==p&&able(q))}}
+function trayView(){const{p,need,c,room,no}=bet(),amt=c+raise,wait=sent==key(),b=pot()+c,cur=S.cur;
+ const R=S.g=='h'?[['하프',b/2],['풀',b]]:[cur?['따당',cur]:['삥',S.unit],['쿼터',b/4],['하프',b/2],['풀',b]];
+ const word=raise?(raise==room?'올인 ':cur?(S.g=='h'?'레이즈 ':''):'벳 ')+(S.g=='h'?n(p.bet+amt):cur?`${n(c)} 받고 ${n(raise)} 더`:n(amt)):c?(c==p.stack?'올인 콜 ':'콜 ')+n(c):'';
+ return `<div id="tray" class="${wait?'sent':''}"><div class="line"><span>${mine()?'내 차례':esc(p.name)+' 차례'}</span></div><div id="hand">${amt?greedy(amt).map((k,i)=>k?tower(k,i,14):'').join(''):cardsBack()}</div><p class="word">${wait?'냈어요':word||'두 번 두드리면 체크'}</p><p class="tip" id="tip">${wait?'':word?`위로 밀어서 내기, 아래로 쓸어서 ${S.g=='h'?'폴드':'다이'}`:`아래로 쓸면 ${S.g=='h'?'폴드':'다이'}, 칩을 올리고 밀면 배팅`}</p>${rail(p.stack-amt,!no&&!wait)}</div>
+ <div class="pre soft">${no||wait?'':R.map(([t,v])=>`<button data-r="${T()?Math.max(S.min,Math.floor(v/100)*100):Math.max(S.unit,Math.floor(v/S.unit)*S.unit)}">${t}</button>`).join('')+(raise?'<button data-a="clear">칩 내리기</button>':'')}<button data-a="mode">버튼 모드</button></div>`}
+const cardsBack=()=>'<div class="cards"><i class="dn"></i><i class="dn"></i></div>';
+/* 배팅 라인을 넘기면 확정: 방장이 장부로 다시 확인한다 */
+function commit(a){if(sent==key()||busy())return;if(guest()&&!(conn&&conn.open))return toast('연결을 기다리는 중이에요');sent=key();const k=sent,v=raise;const h=$('hand');if(h&&a!='fold'&&!calm.matches){h.style.transition='transform .18s ease-in,opacity .18s';h.style.transform='translateY(-46vh)';h.style.opacity=0}
+ setTimeout(()=>{if(key()!=k)return draw();if(guest()){tx(conn,{t:'do',a,r:v,key:k});draw();setTimeout(()=>{if(sent==k){sent='';if(S)draw()}},4000)}else{sent='';act(a,v)}},calm.matches?0:180)}
+function lift(x){const{room,no}=bet();if(no)return toast('지금은 콜이나 폴드만 할 수 있어요');raise=Math.min(room,raise+x);splash(1);draw()}
+{const P=$('panel');let tap=0;const end=()=>{const d=drag;drag=null;if(d)clearTimeout(d.long);if(redraw){redraw=false;draw()}return d};
+P.addEventListener('pointerdown',e=>{const t=e.target.closest('#tray');if(!t||drag||!canPress()||S.phase!='bet'||sent==key())return;const col=e.target.closest('[data-col]');if(col&&col.disabled)return;awake();audio(()=>{});drag={id:e.pointerId,y:e.clientY,x:e.clientX,dy:0,far:0,tick:0,col:col?+col.dataset.col:0,k:key()};try{P.setPointerCapture(e.pointerId)}catch(_){}
+ if(col)drag.long=setTimeout(()=>{if(!drag||drag.far>14)return;const b=bet();if(b.no)return;drag.col=0;drag.used=true;raise=b.room;splash(14,0,.45);const keep=drag;drag=null;draw();drag=keep;$('tip').textContent='전부 올렸어요. 위로 밀면 올인!'},600)});
+P.addEventListener('pointermove',e=>{const d=drag;if(!d||d.id!=e.pointerId)return;d.dy=e.clientY-d.y;d.far=Math.max(d.far,Math.hypot(d.dy,e.clientX-d.x));const h=$('hand'),t=$('tray');if(!h||d.far<14)return;const b=bet(),amt=b.c+raise;
+ if(d.dy<0&&amt){h.style.transform=`translateY(${d.dy}px)`;if(Math.abs(d.dy-d.tick)>34){d.tick=d.dy;splash(1)}t.classList.toggle('over',d.dy<-95);t.classList.remove('drop')}
+ else if(d.dy>0){h.style.transform=`translateY(${d.dy*.6}px)`;t.classList.toggle('drop',d.dy>105);t.classList.remove('over')}
+ $('tip').textContent=d.dy<-95&&amt?'놓으면 냅니다':d.dy>105?`놓으면 ${S.g=='h'?'폴드':'다이'}`:'되돌아오면 취소'});
+P.addEventListener('pointercancel',()=>{if(end()&&S)draw()});
+P.addEventListener('pointerup',e=>{if(!drag||drag.id!=e.pointerId)return;const pend=redraw;redraw=false;const d=end();if(!S||S.phase!='bet'||key()!=d.k||!canPress())return draw();const b=bet(),amt=b.c+raise;
+ if(d.far<14){if(d.used)return;if(d.col)return lift(d.col);const t=Date.now();if(t-tap<480){tap=0;if(b.need<=0&&!raise)return commit('call');if(!raise)toast('체크할 수 없어요. 밀어서 콜하거나 아래로 쓸어 폴드하세요')}else tap=t;if(pend)draw();return}
+ if(d.dy<-95&&amt){if(raise&&!canGo(b.p,b.c,raise)){toast(`최소 ${n(S.min)}은 더 올려야 해요`);return draw()}return commit(raise?'raise':'call')}
+ if(d.dy>105)return commit('fold');draw()});
+P.addEventListener('click',e=>{const c=e.target.closest('[data-col]');if(c&&!c.disabled&&e.detail===0)lift(+c.dataset.col)})}
 function draw(){
- save();document.body.classList.toggle('board',!!((N.role&&N.board)||(S&&!N.role&&Math.min(innerWidth,innerHeight)>=700)));$('full').hidden=!(N.board&&document.documentElement.requestFullscreen);$('setup').hidden=!!S||joining;$('join').hidden=!!S||!joining;$('game').hidden=!S;if(!S)return setup();
+ if(drag&&S&&S.phase=='bet'){redraw=true;save();return}
+ save();document.body.classList.toggle('tray',trayOn());document.body.classList.toggle('board',!!((N.role&&N.board)||(S&&!N.role&&Math.min(innerWidth,innerHeight)>=700)));$('full').hidden=!(N.board&&document.documentElement.requestFullscreen);$('setup').hidden=!!S||joining;$('join').hidden=!!S||!joining;$('game').hidden=!S;if(!S)return setup();
  const L=S.P.length,F=S.g=='h'?'폴드':'다이';$('undo').hidden=guest()&&N.board;$('undo').disabled=guest()?!S.no||S.phase=='lobby':!H.length||S.phase=='lobby';info();if(N.role&&$('dlg').open&&!$('dlg').querySelector('input:focus'))plist();
  $('seats').innerHTML=`<div class="pot">${S.phase=='hula'||S.phase=='hset'?UU('u'):S.phase=='lobby'?'앉은 사람':S.phase=='idle'?'다음 판 준비':STR[S.g][S.street]}<b>${S.phase=='hula'||S.phase=='hset'?n(S.unit):S.phase=='lobby'?L+'명':n(pot())}</b><div class="pile">${pile(pot()-S.P.reduce((a,p)=>a+p.bet,0))}</div></div>`+S.P.map((p,i)=>p.bet?`<div class="pile" style="left:${spot(i,.55)[0]}%;top:${spot(i,.55)[1]}%">${pile(p.bet)}</div>`:'').join('')+S.P.map((p,i)=>{
   const on=(S.phase=='bet'||S.phase=='hula')&&S.turn==i,pk=S.phase=='boss'&&live(p),off=p.fold||p.sit||(!p.in&&!rest())||(!p.stack&&!p.in);
@@ -298,21 +348,22 @@ function draw(){
  const cards=(up,down)=>`<div class="cards" aria-hidden="true">${'<i class="dn"></i>'.repeat(down)}${'<i></i>'.repeat(up)}</div>`,first=()=>{const i=next(S.dealer,p=>p.in);return i<0?'':esc(S.P[i].name)};
  if(S.phase=='idle'&&champ())h=`<div class="champ"><span class="tag">우승</span><h2>${esc(champ().name)}</h2></div>${standings()}${guest()?'':'<button class="wide" data-a="again">같은 멤버로 새 토너먼트</button>'}`;
  if(S.phase=='deal'){const pre=!S.street;h=`<div class="dealing">${S.g=='u'?cards(0,7):pre?cards(0,2):cards(S.street==1?3:1,0)}<div><span class="tag">패 돌리는 중, 타이머 멈춤</span><h2>${S.g=='u'?'한 사람당 7장씩':pre?'한 사람당 2장씩':DEAL[S.street]}</h2></div></div><p>${S.g=='u'?`선은 <b>${esc(S.P[S.dealer].name)}</b>님이에요. 남은 카드는 가운데에 두세요.`:pre?`딜러는 <b>${esc(S.P[S.dealer].name)}</b>님, <b>${first()}</b>님부터 시계 방향으로 덮어서 나눠주세요.`:'맨 위 1장은 버리고 가운데에 앞면으로 펴세요.'}</p><button class="wide" data-a="deal">${S.g=='u'?'다 돌렸어요, 게임 시작':pre?'다 돌렸어요, 배팅 시작':'폈어요, 배팅 시작'}</button>`}
- if(S.phase=='boss')h=`<div class="dealing">${S.street==0?cards(2,2):S.street==3?cards(0,1):cards(1,0)}<div><span class="tag">패 돌리는 중, 타이머 멈춤</span><h2>${['한 사람당 4장까지','1장씩 펴서','1장씩 펴서','마지막 1장씩 덮어서'][S.street]}</h2></div></div><ol class="how"><li>${S.street?'살아 있는 사람에게만 돌리세요.':'2장은 덮고 2장은 보이게 하세요.'}</li><li>다 돌렸으면 <b>보이는 패가 가장 높은 사람(보스)</b>의 자리를 위 테이블에서 누르세요. 그 사람부터 배팅해요.</li></ol>`;
+ if(S.phase=='boss')h=`<div class="dealing">${S.street==0?cards(2,2):S.street==3?cards(0,1):cards(1,0)}<div><span class="tag">패 돌리는 중, 타이머 멈춤</span><h2>${['한 사람당 4장까지','1장씩 펴서','1장씩 펴서','마지막 1장씩 덮어서'][S.street]}</h2></div></div><ol class="how"><li>${S.street?'살아 있는 사람에게만 돌리세요.':'2장은 덮고 2장은 보이게 하세요.'}</li><li>다 돌렸으면 <b>보이는 패가 가장 높은 사람(보스)</b>을 누르세요. 그 사람부터 배팅해요.</li></ol>`;
  if(S.phase=='lobby')h=lobby();
  if(S.phase=='show')h=`<h2>누가 이겼나요?</h2><p>${S.street<3?'남은 카드를 모두 돌린 뒤 고르세요. ':''}${opener()}비겼으면 여러 명을 누르면 나눠 줍니다.</p>`+S.pots.map((q,i)=>`<b>${S.pots.length>1?(i?'사이드 팟 '+i:'메인 팟'):'팟'} ${n(q.amt)}</b>${(S.g=='l'&&q.el.length>1?['picks','lows']:['picks']).map(k=>`<div class="win">${S.g=='l'&&q.el.length>1?`<span class="hl">${k=='picks'?'하이':'로우'}</span>`:''}${q.el.map(j=>`<button data-w="${i},${j},${k}" aria-pressed="${S[k][i].includes(j)}">${esc(S.P[j].name)}</button>`).join('')}</div>`).join('')}`).join('')+(S.g=='l'?'<p>하이와 로우가 반씩 가져가요. 스윙에 성공하면 양쪽 모두 그 사람을, 한쪽만 이긴 사람이 있으면 그쪽만 고르세요.</p>':'')+`<button class="wide" data-a="pay" ${S.picks.every((x,i)=>x.length||S.lows[i].length)?'':'disabled'}>칩 지급</button>`;
  if(guest()&&S.phase=='idle')h=`<h2>${S.res?esc(S.res):'곧 시작해요'}</h2><p>방장이 다음 판을 시작하면 이어집니다.</p>`+bust()+(N.board?invite():'');
  if(guest()&&S.phase=='show')h='<h2>쇼다운</h2><p>'+opener()+'패를 공개하세요. 방장이 승자를 고르면 칩이 지급돼요.</p>'+S.pots.map((q,i)=>`<h2>${i?'사이드 팟 '+i:'메인 팟'} ${n(q.amt)}</h2><p>${q.el.map(j=>esc(S.P[j].name)).join(', ')}</p>`).join('');
- const clk=b=>O.time?`${b}<div id="time" role="timer"></div>`:'',bar=O.time?'<div class="bar" id="bar"><i></i></div>':'';
+ const ck=()=>mine()?'':'<button data-a="clk">클락</button>',clk=b=>!O.time?'':run?`${b}<div id="time" role="timer"></div>`:ck(),bar=O.time&&run?'<div class="bar" id="bar"><i></i></div>':'';
  if(S.phase=='hula'){const p=S.P[S.turn],me=canPress();h=`<div class="who"><div><h2>${mine()?'내 차례':esc(p.name)+' 차례'}</h2><p style="margin:2px 0 0">땡큐를 하면 그 사람 자리를 누르세요</p></div>${clk(me&&O.time?'<button data-a="plus">+30초</button>'+(guest()?'':`<button data-a="pause">${paused?'계속':'멈춤'}</button>`):'')}</div>${bar}`+(me?`<button class="wide" data-a="pass">차례 넘기기</button><div class="pre" style="margin-top:8px"><button data-a="won">${mine()?'내가 이겼어요':'이 사람이 이겼어요'}</button><button data-a="stop">스톱, 점수 비교</button></div>`:N.role=='host'?'<div class="pre"><button data-a="proxy">대신 누르기</button><button data-a="stop">이번 판 끝내기</button></div>':'')}
  if(S.phase=='hset'){if(guest())h='<h2>훌라 정산</h2><p>남은 패를 공개하세요. 방장이 등수를 고르면 칩이 정산돼요.</p>'+S.rank.map((j,k)=>`<div class="lob"><span>${k+1}등 ${esc(S.P[j].name)}</span></div>`).join('');
   else{const o=ranked()?dues():null,L=S.P.flatMap((p,j)=>p.in?[j]:[]),bt=(a,j,on,t)=>`<button data-h="${a},${j}" aria-pressed="${on}">${t}</button>`;
   h=`<h2>1등부터 차례로 누르세요</h2><div class="win">${L.map(j=>{const k=S.rank.indexOf(j);return bt('rank',j,k>=0,(k>=0?k+1+'등 ':'')+esc(S.P[j].name)+(o&&k>0?' '+(o[j]?'-'+n(o[j]):'0'):''))}).join('')}</div>`+(ranked()?`<div class="win">${bt('hula',0,S.x.hula,'훌라 2배')}${bt('flat',0,S.x.flat,'등수 상관없이 같은 금액')}</div><p>등록 못 한 사람 (2배)</p><div class="win">${S.rank.slice(1).map(j=>bt('no',j,S.x.no.includes(j),esc(S.P[j].name))).join('')}</div><p>독박 (혼자 전부 내기)</p><div class="win">${S.rank.slice(1).map(j=>bt('all',j,S.x.all==j,esc(S.P[j].name))).join('')}</div><button class="wide" data-a="hpay">${esc(S.P[S.rank[0]].name)}에게 ${n(o.reduce((a,b)=>a+b,0))} 정산</button>`:'')}}
  if(S.phase=='bet'&&!canPress()){const p=S.P[S.turn];h=`<div class="who"><div><h2>${esc(p.name)} 차례</h2><p style="margin:2px 0 0">${N.on.includes(p.id)||!p.id?(S.cur>p.bet?`콜 ${n(Math.min(S.cur-p.bet,p.stack))}`:'체크 가능'):'연결이 끊겼어요'}</p></div>${clk('')}</div>${bar}${N.role=='host'?'<button data-a="proxy" style="width:100%">방장이 대신 누르기</button>':''}`}
+ else if(S.phase=='bet'&&trayOn()){h=trayView();if(run&&O.time)h=`<div class="who"><div><b>클락이 불렸어요</b></div><button data-a="plus" ${T()&&tbank(S.P[S.turn])<1?'disabled':''}>${T()?`타임칩 ${tbank(S.P[S.turn])}`:'+30초'}</button><div id="time" role="timer"></div></div>${bar}`+h}
  else if(S.phase=='bet'){
   const p=S.P[S.turn],need=S.cur-p.bet,c=Math.min(need,p.stack),room=p.stack-c,no=p.acted||room<=0||!S.P.some(q=>q!==p&&able(q)),b=pot()+c;
   const R=S.g=='h'?[['최소',S.min],['하프',b/2],['풀',b],['올인',room]]:[S.cur?['따당',S.cur]:['삥',S.unit],['쿼터',b/4],['하프',b/2],['풀',b],['올인',room]];
-  h=`<div class="who"><div><h2>${mine()?'내 차례':esc(p.name)}</h2><p style="margin:2px 0 0">${need>0?`콜 ${n(c)}`:'체크 가능'}</p></div>${O.time?`<button data-a="plus" ${T()&&tbank(p)<1?'disabled':''}>${T()?`타임칩 ${tbank(p)}`:'+30초'}</button>${guest()?'':`<button id="pz" data-a="pause">${paused?'계속':'멈춤'}</button>`}<div id="time" role="timer"></div>`:''}</div>${O.time?'<div class="bar" id="bar"><i></i></div>':''}
+  h=`<div class="who"><div><h2>${mine()?'내 차례':esc(p.name)}</h2><p style="margin:2px 0 0">${need>0?`콜 ${n(c)}`:'체크 가능'}</p></div>${O.time&&!run?ck():O.time?`<button data-a="plus" ${T()&&tbank(p)<1?'disabled':''}>${T()?`타임칩 ${tbank(p)}`:'+30초'}</button>${guest()?'':`<button id="pz" data-a="pause">${paused?'계속':'멈춤'}</button>`}<div id="time" role="timer"></div>`:''}</div>${bar}
   <div class="chips">${(T()?DEN.slice(Math.min(DEN.length-5,Math.max(0,DEN.filter(d=>d<=S.unit).length-1))).slice(0,5):MUL.map(m=>m*S.unit)).map((v,i)=>`<button class="chip" style="--c:${COL[i]}" data-c="${v}" ${no?'disabled':''} aria-label="${n(v)} 추가"><span>${short(v)}</span></button>`).join('')}</div>
   <div class="pre">${R.map(([t,v])=>`<button data-r="${t=='올인'?room:T()?Math.max(S.min,Math.floor(v/100)*100):Math.max(S.unit,Math.floor(v/S.unit)*S.unit)}" ${no?'disabled':''}>${t}</button>`).join('')}</div>
   <div class="sum"><span>${raise?`${c?`콜 ${n(c)} + `:''}${S.cur?'레이즈':'베팅'} ${n(raise)} = <b>${n(c+raise)}</b>`:no?'지금은 올릴 수 없어요':'칩을 눌러 금액을 쌓으세요'}</span>${raise?'<button data-a="clear">지우기</button>':''}</div>
@@ -320,13 +371,11 @@ function draw(){
  }
  if(N.role&&S.phase!='lobby'){const m=S.P.find(p=>p.id==N.id);if(m)h+=`<div class="mine"><span>내 칩${m.last?', '+esc(m.last):''}</span><b>${n(m.stack)}${T()&&m.stack?` <small>${Math.round(m.stack/big()*10)/10}BB</small>`:''}</b></div>`}
  if(S.g!='u'&&['deal','boss','bet','show'].includes(S.phase)){const now=S.phase=='show'?4:S.street;h=`<div class="steps">${[...(S.g=='h'?['2장','플랍','턴','리버']:STR.s),'쇼다운'].map((x,i)=>`<span class="${i==now?'now':i<now?'past':''}">${x}</span>`).join('')}</div>`+h}
- $('panel').innerHTML=h;tick(0);say();
- if(mine()&&ding!=key()){ding=key();try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}audio(t=>{ring(t+.5,880,.25,.25);ring(t+.65,1320,.25,.4)})}
+ if(trayOn()){if(S.phase=='boss')h+=`<div class="win">${S.P.map((p,i)=>live(p)?`<button data-boss="${i}">${esc(p.name)}</button>`:'').join('')}</div>`;const m=S.P.find(p=>p.id==N.id);if(m&&S.phase=='bet'&&!canPress())h+=rail(m.stack,false);if(S.phase!='idle')h=`<div class="pots"><span>팟</span><b>${n(pot())}</b></div>`+h}
+ else if(N.role&&!N.board&&S.phase=='bet'&&canPress()&&S.g!='u')h+='<button data-a="mode" style="margin-top:8px;width:100%">칩 밀기 모드</button>';
+ $('panel').innerHTML=h;tick(0);
+ if(mine()&&ding!=key()){ding=key();try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}if(!O.voice||!N.on.includes('board'))audio(t=>{ring(t+.5,880,.25,.25);ring(t+.65,1320,.25,.4)})}
 }
-/* 음성 안내: 전광판(없으면 방장이나 혼자 쓰는 기기)에서만 */
-let said='';function say(){const k=[S.no,S.phase,S.phase=='bet'||S.phase=='hula'?'':S.street].join();if(said==k)return;const first=!said;said=k;if(first||!O.voice||!window.speechSynthesis||(N.role&&!N.board&&(guest()||N.on.includes('board'))))return;
- const t=(S.phase=='deal'&&!S.street&&S.lvUp==S.no&&T()?`블라인드 업. ${LV[S.level]}, ${LV[S.level]*2}. `:'')+(champ()&&S.phase=='idle'?`${champ().name}님, 우승을 축하합니다`:'')+(S.phase=='deal'?(S.g=='u'?'일곱 장씩 나눠 주세요':['두 장씩 나눠 주세요','플랍 세 장 펴 주세요','턴 카드 펴 주세요','리버 카드 펴 주세요'][S.street]):S.phase=='boss'?['네 장까지 나눠 주세요','한 장씩 펴서 주세요','한 장씩 펴서 주세요','마지막 장, 덮어서 주세요'][S.street]:S.phase=='show'?'패를 공개해 주세요':'');if(!t)return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.speak(u)}catch(e){}}
 function info(){const tour=T()&&S.phase!='lobby';$('tour').hidden=!tour;
  if(T()){const e=lvLeft(),nx=Math.min(LV.length-1,S.level+1),tot=S.P.reduce((a,p)=>a+p.stack+p.total,0)+(S.dead||0),al=S.P.filter(p=>p.stack+p.total>0).length||1,av=Math.round(tot/al/100)*100,ck=!S.no?'시작 전':S.hold?'멈춤':e?mmss(e):'다음 판 업';
   $('info').innerHTML=`<b>레벨 ${S.level+1}${S.no?', '+S.no+'판':''}</b>${lvName(S.level)}${document.body.classList.contains('board')?'':` <span class="ck">${ck}</span>`}`;
@@ -335,15 +384,17 @@ function info(){const tour=T()&&S.phase!='lobby';$('tour').hidden=!tour;
  if(S.up&&S.phase!='lobby'){const r=Math.max(0,Math.ceil((S.lvl+S.up*6e4-Date.now()-N.skew)/1e3));s+=r?`, ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')} 뒤 2배`:', 다음 판부터 2배'}
  $('info').innerHTML=`<b>${GN[S.g]}${S.no?' '+S.no+'판':''}</b>${s}`}
 function tick(d){
- if(!S)return;if(N.role=='host'&&tries>0)d=0;info();if((S.phase!='bet'&&S.phase!='hula')||!O.time||!$('time'))return;
+ if(!S)return;if(N.role=='host'&&tries>0)d=0;info();if((S.phase!='bet'&&S.phase!='hula')||!O.time||!run||!$('time'))return;
  if(!paused&&(N.role||!$('dlg').open)&&left>0){left=Math.max(0,left-d);const s=Math.ceil(left);
   if(s<=5&&s<beeped){beeped=s;if(!canPress()){}else if(s)audio(t=>{ring(t,1900,.3,.03);hiss(t,'bandpass',2600,3,.3,.001,.02)});else beep(330,.7)}
-  if(!left&&d){if(guest()){}else if(O.auto&&N.role=='host'&&S.P[S.turn].id&&!N.on.includes(S.P[S.turn].id)&&grace!=key()){grace=key();left=30;beeped=99;force=true;toast(S.P[S.turn].name+' 연결 끊김, 30초 더 기다려요');draw();return}else if(O.auto){const p=S.P[S.turn];toast(`${p.name} 시간 초과`);S.phase=='hula'?passTo(next(S.turn,p=>p.in)):act(S.cur>p.bet?'fold':'call',0);return}toast('시간 초과!')}}
+  if(!left&&d){if(guest()){}else if((O.auto||O.cm)&&N.role=='host'&&S.P[S.turn].id&&!N.on.includes(S.P[S.turn].id)&&grace!=key()){grace=key();left=30;beeped=99;force=true;toast(S.P[S.turn].name+' 연결 끊김, 30초 더 기다려요');draw();return}else if(O.auto||O.cm){const p=S.P[S.turn];toast(`${p.name} 시간 초과`);S.phase=='hula'?passTo(next(S.turn,p=>p.in)):act(S.cur>p.bet?'fold':'call',0);return}toast('시간 초과!')}}
  $('time').textContent=Math.ceil(left);const low=left<=5;$('time').className=$('bar').className='';$('bar').className='bar'+(low?' low':'');if(low)$('time').className='low';
  $('bar').firstChild.style.width=Math.min(100,left/O.time*100)+'%';
 }
 let grace='';let lastT=performance.now();setInterval(()=>{const t=performance.now(),d=(t-lastT)/1e3;lastT=t;tick(d)},200);
 $('panel').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;awake();if(busy())return;
+ if(a=='mode'){O.tray=!O.tray;return draw()}if(b.dataset.boss)return boss(+b.dataset.boss);if(b.dataset.col)return;
+ if(a=='clk')return guest()?conn&&conn.open&&tx(conn,{t:'clk',key:key()}):callClock();
  if(a=='share')return share();if(a=='seat'){$('addP').onclick();toast('이름은 설정에서 바꿀 수 있어요');return draw()}if(b.dataset.up){moveUp(+b.dataset.up);return draw()}if(b.dataset.kick){kick(+b.dataset.kick);return draw()}
  for(const k of['rb','ub'])if(b.dataset[k]!=null){const i=+b.dataset[k];if(guest())return conn&&conn.open?tx(conn,{t:k,i}):toast('연결을 기다리는 중이에요');k=='rb'?rebuy(i):unbuy(i);return draw()}
  if(a=='proxy'){proxy=key();return draw()}
@@ -362,7 +413,7 @@ function boss(i){if(!S.P[i]||!live(S.P[i]))return;if(guest())return tx(conn,{t:'
 $('undo').onclick=()=>{if(!guest())return undo();if(conn&&conn.open){tx(conn,{t:'undo'});toast('되돌리기를 요청했어요')}else toast('연결을 기다리는 중이에요')};
 $('ayes').onclick=()=>{$('ask').close();undo()};$('ano').onclick=()=>$('ask').close();
 /* 설정 창 */
-function plist(){const idle=rest(),g=guest();document.querySelectorAll('.host').forEach(e=>e.hidden=g);$('dinv').innerHTML=N.role?invite()+(g?'':'<p>자기 자리 이름과 같은 이름으로 들어오면 그 자리의 칩을 이어서 써요. 폰이 없는 자리는 이 기기에서 눌러요.</p>'):'';$('cv').hidden=!!N.role;if(!resetArm)$('reset').textContent=g?'방 나가기':N.role?'방 닫고 새 게임':'처음부터 새 게임';$('lUnit2').textContent=UN(S.g);$('oGame').value=S.g;$('tctl').hidden=g||!T();$('tctl').querySelector('[data-t=hold]').textContent=S.hold?'시계 계속':'휴식 (시계 멈춤)';$('oGame').disabled=!idle;$('oUnit').value=S.unit;$('oRe').value=RE();$('oUnit').disabled=!idle||T();$('oTime').value=O.time;$('oAuto').checked=O.auto;$('oSnd').checked=O.snd;$('oVoice').checked=O.voice;$('addP').disabled=!idle||S.P.length>=max();
+function plist(){const idle=rest(),g=guest();document.querySelectorAll('.host').forEach(e=>e.hidden=g);$('dinv').innerHTML=N.role?invite()+(g?'':'<p>자기 자리 이름과 같은 이름으로 들어오면 그 자리의 칩을 이어서 써요. 폰이 없는 자리는 이 기기에서 눌러요.</p>'):'';$('cv').hidden=!!N.role;if(!resetArm)$('reset').textContent=g?'방 나가기':N.role?'방 닫고 새 게임':'처음부터 새 게임';$('lUnit2').textContent=UN(S.g);$('oGame').value=S.g;$('tctl').hidden=g||!T();$('tctl').querySelector('[data-t=hold]').textContent=S.hold?'시계 계속':'휴식 (시계 멈춤)';$('oGame').disabled=!idle;$('oUnit').value=S.unit;$('oRe').value=RE();$('oUnit').disabled=!idle||T();$('oTime').value=O.cm?'c':O.time;$('oTray').checked=O.tray;$('oAuto').checked=O.auto;$('oSnd').checked=O.snd;$('oVoice').checked=O.voice;$('addP').disabled=!idle||S.P.length>=max();
  $('plist').innerHTML=(idle||g?'':'<p>칩과 자리는 이번 판이 끝나면 바꿀 수 있어요.</p>')+S.P.map((p,i)=>{const d=p.stack+p.total-p.buy;return `<div class="row"><p><b>${n(p.stack)}</b>, 받은 칩 ${n(p.buy)}${p.re?` (리바인 ${p.re}회)`:''}, 손익 <b>${d>0?'+':''}${n(d)}</b></p>${g?`<b>${esc(p.name)}</b>`:`<div><input id="pn${i}" data-n="${i}" aria-label="이름" maxlength="10" value="${esc(p.name)}"><button data-b="${i}" ${idle?'':'disabled'}>+${short(RE())}</button><button data-s="${i}" ${idle?'':'disabled'}>${p.sit?'복귀':'쉬기'}</button></div><div><button data-u="${i}" ${idle&&i?'':'disabled'}>한 자리 앞으로</button><button data-k="${i}" ${idle&&S.P.length>2&&!(N.role&&p.id=='host')?'':'disabled'}>빼기</button></div>`}</div>`}).join('');
  $('log').innerHTML=S.log.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>아직 없어요</li>'}
 $('menu').onclick=()=>{resetArm=0;plist();$('dlg').showModal()};
@@ -375,7 +426,7 @@ $('tctl').onclick=e=>{const d=e.target.dataset.t;if(!d)return;if(d=='hold'){if(S
 $('oRe').onchange=e=>{const v=num(e.target);if(v>=S.unit)S.re=v;else toast('기본 배팅보다 크게 적어주세요');plist();save()};
 $('oGame').onchange=e=>{const g=e.target.value;if(S.P.length>MX[g])toast(`${GN[g]}는 ${MX[g]}명까지예요`);else{push();S.g=g;if(T())S.unit=LV[S.level]}plist();save()};
 $('oUnit').onchange=e=>{const v=num(e.target);if(v){push();S.unit=v}plist();save()};
-$('oTime').onchange=e=>{O.time=+e.target.value;left=O.time;save()};$('oAuto').onchange=e=>{O.auto=e.target.checked;save()};$('oVoice').onchange=e=>{O.voice=e.target.checked;save()};$('oSnd').onchange=e=>{O.snd=e.target.checked;save()};
+$('oTray').onchange=e=>{O.tray=e.target.checked;save()};$('oTime').onchange=e=>{setTime(e.target.value);left=O.time;run=!O.cm;force=true;save()};$('oAuto').onchange=e=>{O.auto=e.target.checked;save()};$('oVoice').onchange=e=>{O.voice=e.target.checked;save()};$('oSnd').onchange=e=>{O.snd=e.target.checked;save()};
 $('reset').onclick=()=>{if(!resetArm){resetArm=1;$('reset').textContent=guest()?'한 번 더 누르면 방에서 나가요':'한 번 더 누르면 칩 기록이 모두 지워져요';return}if(N.role){$('dlg').close();return leave()}stash();D={g:S.g,t:!!S.t,names:S.P.map(p=>p.name)};S=null;H=[];$('dlg').close();draw()};
 /* 첫 화면 */
 $('art').innerHTML=[4,7,9,6,3].map((k,i)=>`<div style="--c:${COL[i]}">${'<i></i>'.repeat(k)}</div>`).join('');
@@ -391,7 +442,7 @@ Object.entries(GB).forEach(([g,i])=>$(i).onclick=()=>pick(g));
 $('names').oninput=e=>D.names[e.target.dataset.n]=e.target.value;$('names').onclick=e=>{const x=e.target.dataset.x;if(x){D.names.splice(x,1);setup()}};
 $('addN').onclick=()=>{D.names.push('플레이어 '+(D.names.length+1));setup()};
 $('start').onclick=()=>{const st=num($('iStart')),tm=D.g=='h'&&D.t,u=tm?LV[0]:num($('iUnit'));if(!u||st<u*10)return toast('시작 칩은 '+UU(D.g)+'의 10배 이상으로 해주세요');
- const nm=$('iMe').value.trim();const bd=multi&&$('iBoard').checked;if(multi&&!nm&&!bd)return toast('내 이름을 적어주세요');O.time=+$('iTime').value;H=[];S={g:D.g,start:st,unit:u,up:tm?0:+$('iUp').value,t:tm?{min:+$('iMin').value,reb:+$('iReb').value,done:false}:null,level:0,hold:0,dead:0,agg:-1,lvl:Date.now(),P:bd?[]:multi?[{...seat(nm,st),id:'host'}]:D.names.map((x,i)=>seat(x.trim()||'플레이어 '+(i+1),st)),dealer:-1,no:0,street:0,phase:multi?'lobby':'idle',cur:0,min:0,turn:0,log:[],res:null,pots:[],picks:[],lows:[],rank:[],x:{hula:false,no:[],all:-1,flat:false}};if(multi){Object.assign(N,{role:'host',id:'host',name:nm,map:{},on:bd?['host','board']:['host'],board:bd,code:newCode()});hostOpen()}awake();scrollTo(0,0);draw()};
+ const nm=$('iMe').value.trim();const bd=multi&&$('iBoard').checked;if(multi&&!nm&&!bd)return toast('내 이름을 적어주세요');setTime($('iTime').value);H=[];S={g:D.g,start:st,unit:u,up:tm?0:+$('iUp').value,t:tm?{min:+$('iMin').value,reb:+$('iReb').value,done:false}:null,level:0,hold:0,dead:0,agg:-1,lvl:Date.now(),P:bd?[]:multi?[{...seat(nm,st),id:'host'}]:D.names.map((x,i)=>seat(x.trim()||'플레이어 '+(i+1),st)),dealer:-1,no:0,street:0,phase:multi?'lobby':'idle',cur:0,min:0,turn:0,log:[],res:null,pots:[],picks:[],lows:[],rank:[],x:{hula:false,no:[],all:-1,flat:false}};if(multi){Object.assign(N,{role:'host',id:'host',name:nm,map:{},on:bd?['host','board']:['host'],board:bd,code:newCode()});hostOpen()}awake();scrollTo(0,0);draw()};
 /* 각자 폰 연결: 방장 폰이 장부를 들고, 친구 폰은 버튼 입력만 보낸다 */
 const PRE='pubchips-kr-',tx=(c,m)=>{try{if(c&&c.open)c.send(m)}catch(e){}};let peer=null,conn=null,tries=0,lost=0,arm=0,take=false,conns=new Map(),heard=0,again=0,wl=null;
 const clean=x=>typeof x=='string'?x.replace(/[<>&"'`]/g,''):Array.isArray(x)?x.map(clean):x&&typeof x=='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,clean(v)])):x;
@@ -412,8 +463,8 @@ function kick(i){if(!rest()||!S.P[i])return;const p=S.P[i];if(i<=S.dealer&&S.dea
  for(const[c,id]of[...conns])if(p.id&&id==p.id){tx(c,{t:'no',m:'방장이 자리를 뺐어요'});conns.delete(c);setTimeout(()=>c.close(),500)}online()}
 /* 방장 */
 const online=()=>{N.on=['host',...(N.board?['board']:[]),...[...conns.values()].filter(Boolean)]};
-function sync(){if(N.role!='host'||!S){EV=[];return}const j=JSON.stringify([S,N.on,O.time]);if(j==lastJ&&!force&&!EV.length)return;lastJ=j;force=false;
- const m=JSON.stringify({t:'s',S,on:N.on,left,paused,time:O.time,now:Date.now(),ev:EV});EV=[];for(const[c,id]of conns)if(id)tx(c,m)}
+function sync(){if(N.role!='host'||!S){EV=[];return}const j=JSON.stringify([S,N.on,O.time,O.cm]);if(j==lastJ&&!force&&!EV.length)return;lastJ=j;force=false;
+ const m=JSON.stringify({t:'s',S,on:N.on,left,paused,time:O.time,cm:O.cm,run,now:Date.now(),ev:EV});EV=[];for(const[c,id]of conns)if(id)tx(c,m)}
 /* 중계 연결: 와이파이가 서로 달라 직접 연결이 막히면 공개 MQTT 서버를 거친다. 내용은 방 코드로 만든 키로 암호화 */
 const RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'],CID=rid();let rel=null,linked=false,lost0=0,relT=0;
 const b64=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -464,6 +515,7 @@ function hear(c,m){try{m=clean(typeof m=='string'?JSON.parse(m):m)}catch(e){retu
  if(m.t=='rb'||m.t=='ub'){const p=S.P[m.i];if(p&&(id=='board'||p.id==id)){m.t=='rb'?rebuy(m.i):unbuy(m.i);draw()}return}
  if(m.t=='undo'){const p=S.P.find(p=>p.id==id);if(!p||!H.length||S.phase=='lobby')return;if(S.by==id){undo();return toast(p.name+'님이 방금 누른 걸 되돌렸어요')}if(!$('ask').open){$('aname').textContent=p.name+'님이 되돌리기를 요청했어요';$('ask').showModal();audio(t=>ring(t,880,.25,.3))}return}
  if(m.key!=key())return;
+ if(m.t=='clk')return callClock();
  if(m.t=='boss'&&S.phase=='hula')return passTo(m.i);
  if(m.t=='boss'){if(S.phase=='boss')boss(m.i);return}
  if(m.t!='do')return;if(m.a=='deal'){if(S.phase=='deal'){dealt();draw()}return}
@@ -479,7 +531,7 @@ function hearG(m){try{m=clean(typeof m=='string'?JSON.parse(m):m)}catch(e){retur
  if(m.t=='dup'){const c=N.code,n=N.name;leave(true);$('jcode').value=c;$('jname').value=n;$('jdup').hidden=false;$('jst').textContent=`'${n}' 이름이 이미 접속 중이에요. 본인이면 아래 버튼을, 아니면 다른 이름을 쓰세요.`;return}
  if(m.t=='you'){take=false;N.id=m.id;N.name=m.name;return save()}
  if(m.t=='no'){toast(m.m);leave(true);$('jst').textContent=m.m;return}
- if(m.t!='s')return;lost=lost0=0;bak=null;const was=S&&key();S=m.S;N.on=m.on;O.time=m.time;left=m.left;paused=m.paused;N.skew=m.now-Date.now();if(was!=key()){raise=0;beeped=99}joining=false;note('');draw();(m.ev||[]).forEach(([k,...a])=>{if(Object.hasOwn(FX,k))fire(k,a)})}
+ if(m.t!='s')return;lost=lost0=0;bak=null;const was=S&&key();S=m.S;N.on=m.on;O.time=m.time;O.cm=!!m.cm;run=m.run!==false;left=m.left;paused=m.paused;N.skew=m.now-Date.now();if(was!=key()){raise=0;beeped=99;sent=''}joining=false;note('');draw();(m.ev||[]).forEach(([k,...a])=>{if(Object.hasOwn(FX,k))fire(k,a)})}
 function leave(toJoin){lost0=0;if(N.role=='host')stash();lost=0;bak=null;if(N.role=='host')for(const c of conns.keys())tx(c,{t:'no',m:'방장이 방을 닫았어요'});const p=peer;peer=conn=null;clearTimeout(again);conns=new Map();if(p)setTimeout(()=>p.destroy(),600);relClose(700);linked=false;
  Object.assign(N,{role:'',board:false,code:'',id:'',map:{},on:[],skew:0});S=null;H=[];joining=!!toJoin;$('jgo').disabled=false;if($('dlg').open)$('dlg').close();note('');history.replaceState(null,'',location.pathname+location.search);draw()}
 setInterval(()=>{const t=Date.now();if(N.role=='host'){for(const c of[...conns.keys()]){tx(c,{t:'p'});if(t-c.seen>12000)drop(c)}}else if(guest()){tx(conn,{t:'p'});if(t-heard>(linked?11000:16000)){if(!lost)lost=t-11000;guestOpen()}
@@ -499,7 +551,8 @@ function boot(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){
  try{draw()}catch(e){try{localStorage.setItem(KEY+'_broken',localStorage.getItem(KEY))}catch(_){}shut();S=null;H=[];N.role='';joining=false;draw();toast('저장된 기록을 읽지 못해 처음 화면으로 왔어요')}if(S)awake()}
 /* 뒤로가기: 게임 중에는 바로 나가지 않고 먼저 묻는다 */
 let guard=false;const lock=()=>{if((S||guest())&&!guard){guard=true;history.pushState({g:1},'')}};
-addEventListener('click',lock);let going=false;$('exit').onclose=()=>{if(!going)lock();going=false};
+addEventListener('click',lock);
+addEventListener('pointerup',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true});let going=false;$('exit').onclose=()=>{if(!going)lock();going=false};
 addEventListener('popstate',()=>{if(!guard)return;guard=false;if(!S&&!guest())return;if($('dlg').open){$('dlg').close();return}
  $('extext').textContent=N.role=='host'?'기록은 이 기기에 저장돼 있어 같은 주소로 다시 열면 이어져요. 하지만 이 화면이 닫힌 동안에는 모두의 게임이 멈춰요.':guest()?'나가도 내 자리와 칩은 남아 있어요. 같은 주소로 다시 열면 이어져요.':'기록은 이 기기에 저장돼 있어 다시 열면 이어져요.';if(!$('exit').open)$('exit').showModal()});
 $('exno').onclick=()=>$('exit').close();$('exyes').onclick=e=>{e.stopPropagation();going=true;$('exit').close();toast('창을 닫으셔도 돼요. 기록은 저장돼 있어요.');history.back()};
