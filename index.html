@@ -1,3 +1,60 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>태경이네 앱</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0712;color:#f4eef8;font-family:system-ui,sans-serif}main{display:grid;gap:14px;width:min(420px,90vw)}h1{text-align:center;font-size:22px}a{display:block;padding:18px 20px;border-radius:16px;text-decoration:none;font-size:18px;font-weight:700}a small{display:block;font-weight:400;font-size:13px;opacity:.75;margin-top:4px}.t{background:#3a0d18;color:#ffd9de;box-shadow:inset 0 0 0 1px #ff4d5e88}.p{background:#14254f;color:#d9e4ff;box-shadow:inset 0 0 0 1px #5e8cff88}</style></head>
-<body><main><h1>태경이네 앱</h1><a class="t" href="taekyung/">🧠 태경쓰 플랜<small>두뇌 대결 파티 게임</small></a><a class="p" href="piano-app/">🎹 건반 친구<small>어린이 피아노 연습</small></a></main></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>태경이네 앱</title>
+<meta name="theme-color" content="#0b0712">
+<style>
+:root{color-scheme:dark;--bg:#0b0712;--card:#17111f;--line:#2c2338;--mute:#b3a6c2;--fg:#f4eef8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,#2a1640 0%,var(--bg) 60%);color:var(--fg);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{width:min(560px,92vw);margin:0 auto;padding:36px 0 48px;display:grid;gap:14px}
+h1{margin:0 0 4px;text-align:center;font-size:26px;letter-spacing:-.5px}
+.sub{margin:0 0 10px;text-align:center;color:var(--mute);font-size:14px}
+h2{margin:18px 4px 2px;font-size:15px;color:var(--mute);font-weight:700}
+.app{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 16px;border-radius:18px;text-decoration:none;color:inherit;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .12s,box-shadow .12s;min-height:84px}
+.app:hover,.app:focus-visible{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--c)}
+.app:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.app b{display:block;font-size:18px}
+.app small{display:block;margin-top:3px;color:var(--mute);font-size:13.5px;line-height:1.4}
+.go{color:var(--c);font-size:22px;font-weight:800}
+.row{display:grid;gap:6px}
+.bk{justify-self:end;margin-right:6px;font-size:12.5px;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.bk:hover,.bk:focus-visible{color:var(--fg)}
+.note{margin:22px 4px 0;padding:14px 16px;border-radius:14px;background:#140e1b;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font-size:13px;line-height:1.6}
+.note b{color:var(--fg)}
+</style>
+</head>
+<body>
+<main>
+  <h1>태경이네 앱</h1>
+  <p class="sub">누르면 바로 그 앱으로 들어가요</p>
+
+  <h2>우리 가족 생활</h2>
+  <div class="row">
+    <a class="app" style="--c:#2f9bff" href="https://claude.ai/artifact/MWtASsPjzohpRqNp7UajdX"><span class="ic">🧳</span><span><b>태경쓰 여행 플래너</b><small>여행·모임 일정, N빵 정산, 사진, 요약북</small></span><span class="go">›</span></a>
+    <a class="bk" href="backup/trip/">백업본 열기</a>
+  </div>
+  <div class="row">
+    <a class="app" style="--c:#2ecc8f" href="https://claude.ai/artifact/GE8ntVQVUsiXTEz9ZPUE2P"><span class="ic">💰</span><span><b>부부 가계부 플래너</b><small>리리네 가족플래너 · 가계부, 일정, 학원, 할 일</small></span><span class="go">›</span></a>
+    <a class="bk" href="backup/family/">백업본 열기</a>
+  </div>
+  <div class="row">
+    <a class="app" style="--c:#a78bfa" href="https://claude.ai/artifact/MMvinpZhE7cDunNvpt8ZL1"><span class="ic">✈️</span><span><b>길도영 승무원 스케줄</b><small>도영 근무표 · 비행·휴무 스케줄</small></span><span class="go">›</span></a>
+    <a class="bk" href="backup/duty/">백업본 열기</a>
+  </div>
+  <div class="row">
+    <a class="app" style="--c:#ff9f43" href="https://claude.ai/artifact/1LcEjy5B3Wke58BGcCQj1Y"><span class="ic">🍳</span><span><b>태경쓰 쿠킹</b><small>레시피와 요리 배우기</small></span><span class="go">›</span></a>
+    <a class="bk" href="backup/cooking/">백업본 열기</a>
+  </div>
+
+  <h2>놀이</h2>
+  <a class="app" style="--c:#ff4d5e" href="taekyung/"><span class="ic">🧠</span><span><b>태경쓰 플랜</b><small>두뇌 대결 파티 게임</small></span><span class="go">›</span></a>
+  <a class="app" style="--c:#5e8cff" href="piano-app/"><span class="ic">🎹</span><span><b>건반 친구</b><small>어린이 피아노 연습</small></span><span class="go">›</span></a>
+
+  <p class="note"><b>위 네 앱</b>은 Claude에서 열려서 가족이 같이 쓰는 데이터가 그대로 보여요. 공유받지 않은 앱은 Claude에 로그인하고 초대받아야 열려요.<br><b>백업본</b>은 앱 화면만 복사해 둔 거예요. 같이 쓰는 데이터는 안 보이고, 입력한 내용은 그 기기에만 저장돼요.</p>
+</main>
+</body>
+</html>
