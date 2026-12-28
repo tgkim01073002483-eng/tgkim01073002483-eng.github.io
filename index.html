@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>태경이네 앱</title>
 <meta name="theme-color" content="#0b0712">
+<meta name="description" content="여행 · 가계부 · 근무표 · 쿠킹, 우리 가족 앱을 한 곳에서">
+<meta property="og:type" content="website">
+<meta property="og:title" content="태경이네 앱">
+<meta property="og:description" content="여행 · 가계부 · 근무표 · 쿠킹, 우리 가족 앱을 한 곳에서">
+<meta property="og:url" content="https://tgkim01073002483-eng.github.io/">
+<meta property="og:image" content="https://tgkim01073002483-eng.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="태경이네 앱">
 <style>
 :root{color-scheme:dark;--bg:#0b0712;--card:#17111f;--line:#2c2338;--mute:#b3a6c2;--fg:#f4eef8}
 *{box-sizing:border-box}
@@ -23,6 +38,7 @@ h2{margin:18px 4px 2px;font-size:15px;color:var(--mute);font-weight:700}
 .row{display:grid;gap:6px}
 .bk{justify-self:end;margin-right:6px;font-size:12.5px;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
 .bk:hover,.bk:focus-visible{color:var(--fg)}
+.inst{display:none;width:100%;margin:2px 0 6px;padding:14px;border:0;border-radius:16px;background:#ffd23f;color:#1b1024;font:800 17px system-ui,sans-serif;cursor:pointer;min-height:52px}.inst.on{display:block}.ios{display:none;margin:0 0 6px;padding:12px 14px;border-radius:14px;background:#2a1f12;box-shadow:inset 0 0 0 1px #6b4f1d;color:#ffe2a8;font-size:14px;line-height:1.55}.ios.on{display:block}
 .note{margin:22px 4px 0;padding:14px 16px;border-radius:14px;background:#140e1b;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font-size:13px;line-height:1.6}
 .note b{color:var(--fg)}
 </style>
@@ -31,6 +47,8 @@ h2{margin:18px 4px 2px;font-size:15px;color:var(--mute);font-weight:700}
 <main>
   <h1>태경이네 앱</h1>
   <p class="sub">누르면 바로 그 앱으로 들어가요</p>
+  <button type="button" class="inst" id="inst">📲 휴대폰에 앱으로 설치하기</button>
+  <p class="ios" id="ios">📲 <b>아이폰은</b> 사파리 아래쪽 <b>공유 버튼(□↑)</b>을 누르고 <b>"홈 화면에 추가"</b>를 누르면 앱처럼 설치돼요.</p>
 
   <h2>우리 가족 생활</h2>
   <div class="row">
@@ -56,5 +74,14 @@ h2{margin:18px 4px 2px;font-size:15px;color:var(--mute);font-weight:700}
 
   <p class="note"><b>위 네 앱</b>은 Claude에서 열려서 가족이 같이 쓰는 데이터가 그대로 보여요. 공유받지 않은 앱은 Claude에 로그인하고 초대받아야 열려요.<br><b>백업본</b>은 앱 화면만 복사해 둔 거예요. 같이 쓰는 데이터는 안 보이고, 입력한 내용은 그 기기에만 저장돼요.</p>
 </main>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{}));
+const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let dp=null;const ib=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!solo)ib.classList.add('on')});
+ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;ib.classList.remove('on')});
+addEventListener('appinstalled',()=>ib.classList.remove('on'));
+if(!solo&&/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById('ios').classList.add('on');
+</script>
 </body>
 </html>
